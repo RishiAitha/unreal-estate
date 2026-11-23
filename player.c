@@ -38,7 +38,7 @@ void updatePlayer(void) {
     if (BUTTON_HELD(BUTTON_UP)) {
         player.direction = UP;
         player.isAnimating = 1;
-        if (((player.y > 0)
+        if (((upY - vOff > 0)
             && (colorAt(leftX, upY - player.yVel, collisionMap, COLLISION_MAP_WIDTH))
             && (colorAt(rightX, upY - player.yVel, collisionMap, COLLISION_MAP_WIDTH))
             && (colorAt(centerX, upY - player.yVel, collisionMap, COLLISION_MAP_WIDTH)))) {
@@ -48,7 +48,7 @@ void updatePlayer(void) {
     if (BUTTON_HELD(BUTTON_DOWN)) {
         player.direction = DOWN;
         player.isAnimating = 1;
-        if (((player.y + player.height - vOff < SCREENHEIGHT)
+        if (((downY - vOff < SCREENHEIGHT)
             && (colorAt(leftX, downY + player.yVel, collisionMap, COLLISION_MAP_WIDTH)) 
             && (colorAt(rightX, downY + player.yVel, collisionMap, COLLISION_MAP_WIDTH))
             && (colorAt(centerX, downY + player.yVel, collisionMap, COLLISION_MAP_WIDTH)))) {
@@ -58,7 +58,7 @@ void updatePlayer(void) {
     if (BUTTON_HELD(BUTTON_LEFT)) {
         player.direction = LEFT;
         player.isAnimating = 1;
-        if (((player.x > 0)
+        if (((leftX - hOff > 0)
             && (colorAt(leftX - player.xVel, upY, collisionMap, COLLISION_MAP_WIDTH))
             && (colorAt(leftX - player.xVel, downY, collisionMap, COLLISION_MAP_WIDTH))
             && (colorAt(leftX - player.xVel, centerY, collisionMap, COLLISION_MAP_WIDTH)))) {
@@ -68,7 +68,7 @@ void updatePlayer(void) {
     if (BUTTON_HELD(BUTTON_RIGHT)) {
         player.direction = RIGHT;
         player.isAnimating = 1;
-        if (((player.x + player.width - hOff < SCREENWIDTH)
+        if (((rightX - hOff < SCREENWIDTH)
             && (colorAt(rightX + player.xVel, upY, collisionMap, COLLISION_MAP_WIDTH))
             && (colorAt(rightX + player.xVel, downY, collisionMap, COLLISION_MAP_WIDTH))
             && (colorAt(rightX + player.xVel, centerY, collisionMap, COLLISION_MAP_WIDTH)))) {
@@ -76,22 +76,22 @@ void updatePlayer(void) {
         }
     }
 
-    if ((player.x - hOff) < SCREENWIDTH / 4) {
+    if ((player.x - hOff) < SCREENWIDTH / 8) {
         if (hOff > 0) {
             hOff -= player.xVel;
         }
-    } else if ((rightX - hOff + 1) > (SCREENWIDTH - 64)) {
-        if (hOff < 512) {
+    } else if ((rightX - hOff + 1) > ((SCREENWIDTH * 7 / 8) - 64)) {
+        if (hOff < 72) {
             hOff += player.xVel;
         }
     }
 
-    if ((player.y - vOff) < SCREENHEIGHT / 4) {
+    if ((player.y - vOff) < SCREENHEIGHT / 8) {
         if (vOff > 0) {
             vOff -= player.yVel;
         }
-    } else if ((player.y - vOff) > (SCREENHEIGHT * 3 / 4)) {
-        if (vOff < 512) {
+    } else if ((player.y - vOff) > (SCREENHEIGHT * 7 / 8)) {
+        if (vOff < 104) {
             vOff += player.yVel;
         }
     }

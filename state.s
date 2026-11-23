@@ -210,14 +210,9 @@ doGame:
 	ldr	r5, .L47+20
 	ldr	r4, .L47+24
 .L21:
-	mov	r3, #67108864
-	ldrh	r1, [r4]
-	ldrh	r0, [r5]
-	ldr	r2, .L47+28
-	strh	r0, [r3, #16]	@ movhi
-	strh	r1, [r3, #18]	@ movhi
+	ldr	r3, .L47+28
 	mov	lr, pc
-	bx	r2
+	bx	r3
 	ldr	r3, .L47+32
 	mov	lr, pc
 	bx	r3
@@ -230,13 +225,18 @@ doGame:
 	ldr	r3, .L47+44
 	mov	lr, pc
 	bx	r3
-	ldr	r4, .L47+48
+	ldr	r6, .L47+48
 	mov	r3, #512
 	mov	r2, #117440512
-	mov	r0, #3
 	ldr	r1, .L47+52
+	mov	r0, #3
 	mov	lr, pc
-	bx	r4
+	bx	r6
+	mov	r3, #67108864
+	ldrh	r1, [r5]
+	ldrh	r2, [r4]
+	strh	r1, [r3, #16]	@ movhi
+	strh	r2, [r3, #18]	@ movhi
 .L14:
 	add	sp, sp, #8
 	@ sp needed
@@ -256,9 +256,9 @@ doGame:
 	ldr	r0, .L47+60
 	ldr	r2, [r4]
 	ldr	r1, [r5]
-	ldr	ip, .L47+64
+	ldr	r6, .L47+64
 	mov	lr, pc
-	bx	ip
+	bx	r6
 	b	.L21
 .L45:
 	ldr	r5, .L47+56
@@ -266,9 +266,9 @@ doGame:
 	ldm	r5, {r0, r1}
 	add	r3, r3, r3, lsr #31
 	add	r0, r0, r3, asr #1
-	ldr	r2, .L47+68
+	ldr	r6, .L47+68
 	mov	r3, #512
-	ldr	r6, .L47+72
+	ldr	r2, .L47+72
 	add	r1, r1, #1
 	mov	lr, pc
 	bx	r6
@@ -278,7 +278,7 @@ doGame:
 	ldr	r0, [r5, #16]
 	ldr	r1, [r5, #4]
 	add	r0, r0, r3
-	ldr	r2, .L47+68
+	ldr	r2, .L47+72
 	mov	r3, #512
 	add	r1, r1, #1
 	sub	r0, r0, #1
@@ -312,7 +312,7 @@ doGame:
 .L46:
 	ldr	r1, [r5, #4]
 	mov	r3, #512
-	ldr	r2, .L47+68
+	ldr	r2, .L47+72
 	ldr	r0, [r5]
 	add	r1, r1, #1
 	mov	lr, pc
@@ -367,8 +367,8 @@ doGame:
 	.word	player
 	.word	.LC0
 	.word	mgba_printf
-	.word	gameCollisionMapBitmap
 	.word	colorAt
+	.word	gameCollisionMapBitmap
 	.word	715827883
 	.word	correctHouse
 	.word	.LANCHOR1
@@ -660,7 +660,7 @@ initGame:
 	bx	r4
 	mov	r1, #36
 	mov	r3, #67108864
-	mov	r2, #30
+	mov	r2, #52
 	mov	r0, #4352
 	ldr	ip, .L110+24
 	ldr	lr, .L110+28

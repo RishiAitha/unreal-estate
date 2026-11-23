@@ -544,7 +544,7 @@ void initGame(void) {
         DMANow(3, collisionBGMap, ((SB*) 0x6000000), 8192 / 2);
 
         hOff = 36;
-        vOff = 30;
+        vOff = 52;
 
         (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
         (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (3 << 14);
@@ -597,9 +597,6 @@ void doGame(void) {
         mgba_printf("%d, %d, %d, %d", hOff, vOff, player.x, player.y);
     }
 
-    (*(volatile unsigned short*) 0x04000010) = hOff;
-    (*(volatile unsigned short*) 0x04000012) = vOff;
-
     drawPlayer();
     drawHouses();
     drawUI();
@@ -608,6 +605,9 @@ void doGame(void) {
     waitForVBlank();
 
     DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
+
+    (*(volatile unsigned short*) 0x04000010) = hOff;
+    (*(volatile unsigned short*) 0x04000012) = vOff;
 }
 
 void initPause(void) {

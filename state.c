@@ -156,9 +156,6 @@ void doGame(void) {
         mgba_printf("%d, %d, %d, %d", hOff, vOff, player.x, player.y);
     }
 
-    REG_BG0HOFF = hOff;
-    REG_BG0VOFF = vOff;
-
     drawPlayer();
     drawHouses();
     drawUI();
@@ -167,6 +164,9 @@ void doGame(void) {
     waitForVBlank();
 
     DMANow(3, shadowOAM, OAM, 128 * 4);
+
+    REG_BG0HOFF = hOff;
+    REG_BG0VOFF = vOff;
 }
 
 void initPause(void) {

@@ -2,7 +2,7 @@
 #define STATE_H
 
 #define STARTINGHOFF 36
-#define STARTINGVOFF 30
+#define STARTINGVOFF 52
 
 typedef void (*void_fn_t)(void);
 

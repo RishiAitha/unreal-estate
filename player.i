@@ -1147,7 +1147,7 @@ void updatePlayer(void) {
     if ((~(buttons) & ((1<<6)))) {
         player.direction = UP;
         player.isAnimating = 1;
-        if (((player.y > 0)
+        if (((upY - vOff > 0)
             && (colorAt(leftX, upY - player.yVel, collisionMap, 512))
             && (colorAt(rightX, upY - player.yVel, collisionMap, 512))
             && (colorAt(centerX, upY - player.yVel, collisionMap, 512)))) {
@@ -1157,7 +1157,7 @@ void updatePlayer(void) {
     if ((~(buttons) & ((1<<7)))) {
         player.direction = DOWN;
         player.isAnimating = 1;
-        if (((player.y + player.height - vOff < 160)
+        if (((downY - vOff < 160)
             && (colorAt(leftX, downY + player.yVel, collisionMap, 512))
             && (colorAt(rightX, downY + player.yVel, collisionMap, 512))
             && (colorAt(centerX, downY + player.yVel, collisionMap, 512)))) {
@@ -1167,7 +1167,7 @@ void updatePlayer(void) {
     if ((~(buttons) & ((1<<5)))) {
         player.direction = LEFT;
         player.isAnimating = 1;
-        if (((player.x > 0)
+        if (((leftX - hOff > 0)
             && (colorAt(leftX - player.xVel, upY, collisionMap, 512))
             && (colorAt(leftX - player.xVel, downY, collisionMap, 512))
             && (colorAt(leftX - player.xVel, centerY, collisionMap, 512)))) {
@@ -1177,7 +1177,7 @@ void updatePlayer(void) {
     if ((~(buttons) & ((1<<4)))) {
         player.direction = RIGHT;
         player.isAnimating = 1;
-        if (((player.x + player.width - hOff < 240)
+        if (((rightX - hOff < 240)
             && (colorAt(rightX + player.xVel, upY, collisionMap, 512))
             && (colorAt(rightX + player.xVel, downY, collisionMap, 512))
             && (colorAt(rightX + player.xVel, centerY, collisionMap, 512)))) {
@@ -1185,22 +1185,22 @@ void updatePlayer(void) {
         }
     }
 
-    if ((player.x - hOff) < 240 / 4) {
+    if ((player.x - hOff) < 240 / 8) {
         if (hOff > 0) {
             hOff -= player.xVel;
         }
-    } else if ((rightX - hOff + 1) > (240 - 64)) {
-        if (hOff < 512) {
+    } else if ((rightX - hOff + 1) > ((240 * 7 / 8) - 64)) {
+        if (hOff < 72) {
             hOff += player.xVel;
         }
     }
 
-    if ((player.y - vOff) < 160 / 4) {
+    if ((player.y - vOff) < 160 / 8) {
         if (vOff > 0) {
             vOff -= player.yVel;
         }
-    } else if ((player.y - vOff) > (160 * 3 / 4)) {
-        if (vOff < 512) {
+    } else if ((player.y - vOff) > (160 * 7 / 8)) {
+        if (vOff < 104) {
             vOff += player.yVel;
         }
     }
