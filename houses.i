@@ -1291,13 +1291,14 @@ _putchar_unlocked(int _c)
 House houses[25];
 
 int correctHouse;
+int oldCorrectHouse;
 
 void initializeHouses(void) {
     int oamIndex = 27 + (25 * 4);
     int startX = 24;
     int startY = 24;
     int count = 0;
-# 31 "houses.c"
+# 32 "houses.c"
     int bitset[256 / 32];
     int houseChoices[25];
 
@@ -1338,6 +1339,7 @@ void initializeHouses(void) {
         }
     }
 
+    correctHouse = rand() % 25 - 1;
     chooseCorrectHouse();
 }
 
@@ -1358,7 +1360,11 @@ void drawHouses(void) {
 }
 
 void chooseCorrectHouse(void) {
-    correctHouse = rand() % 19;
+    oldCorrectHouse = correctHouse;
+    correctHouse = rand() % 25 - 1;
+    while (correctHouse == oldCorrectHouse) {
+        correctHouse = rand() % 25 - 1;
+    }
 }
 
 void drawCorrectHouse(void) {

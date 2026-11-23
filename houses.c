@@ -8,6 +8,7 @@
 House houses[HOUSES_COUNT];
 
 int correctHouse;
+int oldCorrectHouse;
 
 void initializeHouses(void) {
     int oamIndex = HOUSES_STARTING_OAMINDEX + (HOUSES_COUNT * HOUSES_COMPONENTS);
@@ -68,6 +69,7 @@ void initializeHouses(void) {
         }
     }
 
+    correctHouse = rand() % HOUSES_COUNT - 1;
     chooseCorrectHouse();
 }
 
@@ -88,7 +90,11 @@ void drawHouses(void) {
 }
 
 void chooseCorrectHouse(void) {
-    correctHouse = rand() % 19;
+    oldCorrectHouse = correctHouse;
+    correctHouse = rand() % HOUSES_COUNT - 1;
+    while (correctHouse == oldCorrectHouse) {
+        correctHouse = rand() % HOUSES_COUNT - 1;
+    }
 }
 
 void drawCorrectHouse(void) {

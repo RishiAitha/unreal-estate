@@ -433,9 +433,9 @@ extern const unsigned short spritesheetPal[256];
 # 15 "state.c" 2
 
 # 1 "player.h" 1
-# 13 "player.h"
+# 15 "player.h"
 void initializePlayer(void);
-void updatePlayer(void);
+void updatePlayer(int);
 void drawPlayer(void);
 # 17 "state.c" 2
 # 1 "houses.h" 1
@@ -477,6 +477,9 @@ int fromPause = 0;
 
 
 int score = 0;
+
+
+int playerDelay = 0;
 
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
@@ -565,7 +568,7 @@ void doGame(void) {
         current_state = game_states[3];
     }
 
-    updatePlayer();
+    updatePlayer(playerDelay < 1);
     updateUI();
 
     if ((!(~(oldButtons) & ((1<<0))) && (~(buttons) & ((1<<0))))) {
@@ -593,14 +596,12 @@ void doGame(void) {
         }
     }
 
-    if ((!(~(oldButtons) & ((1<<1))) && (~(buttons) & ((1<<1))))) {
-        mgba_printf("%d, %d, %d, %d", hOff, vOff, player.x, player.y);
-    }
-
     drawPlayer();
     drawHouses();
     drawUI();
     drawCorrectHouse();
+
+    playerDelay = (playerDelay + 1) % 2;
 
     waitForVBlank();
 

@@ -13,6 +13,132 @@
 	.file	"houses.c"
 	.text
 	.align	2
+	.global	drawHouses
+	.syntax unified
+	.arm
+	.type	drawHouses, %function
+drawHouses:
+	@ Function supports interworking.
+	@ args = 0, pretend = 0, frame = 0
+	@ frame_needed = 0, uses_anonymous_args = 0
+	push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+	mov	r7, #512
+	ldr	r4, .L11
+	ldr	r2, .L11+4
+	ldr	r3, .L11+8
+	add	lr, r4, #5184
+	ldr	r5, [r2]
+	ldr	r8, [r3]
+	ldr	r6, .L11+12
+	add	lr, lr, #16
+.L2:
+	mov	r3, r4
+	mov	r0, #48
+	add	r9, r4, #192
+.L6:
+	ldr	r2, [r3]
+	ldr	r1, [r3, #16]
+	ldrb	ip, [r3, #44]	@ zero_extendqisi2
+	add	r1, r2, r1
+	cmp	r1, r5
+	lsl	fp, ip, #3
+	blt	.L3
+	ldr	r1, [r3, #4]
+	ldr	r10, [r3, #20]
+	add	r10, r1, r10
+	cmp	r10, r8
+	sub	r2, r2, r5
+	blt	.L3
+	lsl	r2, r2, #23
+	lsr	r2, r2, #23
+	mvn	r2, r2, lsl #17
+	mvn	r2, r2, lsr #17
+	ldr	r10, [r9]
+	add	r10, r0, r10
+	sub	r1, r1, r8
+	lsl	r10, r10, #2
+	add	fp, r6, ip, lsl #3
+	and	r1, r1, #255
+	lsl	ip, ip, #3
+	and	r10, r10, #1020
+	strh	r1, [r6, ip]	@ movhi
+	strh	r2, [fp, #2]	@ movhi
+	strh	r10, [fp, #4]	@ movhi
+.L5:
+	add	r0, r0, #32
+	cmp	r0, #176
+	add	r3, r3, #48
+	add	r9, r9, #4
+	bne	.L6
+	add	r4, r4, #208
+	cmp	lr, r4
+	bne	.L2
+	pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+	bx	lr
+.L3:
+	strh	r7, [r6, fp]	@ movhi
+	b	.L5
+.L12:
+	.align	2
+.L11:
+	.word	houses
+	.word	hOff
+	.word	vOff
+	.word	shadowOAM
+	.size	drawHouses, .-drawHouses
+	.align	2
+	.global	chooseCorrectHouse
+	.syntax unified
+	.arm
+	.type	chooseCorrectHouse, %function
+chooseCorrectHouse:
+	@ Function supports interworking.
+	@ args = 0, pretend = 0, frame = 0
+	@ frame_needed = 0, uses_anonymous_args = 0
+	push	{r4, r5, r6, lr}
+	ldr	r6, .L18
+	ldr	r3, [r6, #4]
+	ldr	r5, .L18+4
+	str	r3, [r6]
+	mov	lr, pc
+	bx	r5
+	ldr	r4, .L18+8
+	smull	r3, r2, r4, r0
+	asr	r3, r0, #31
+	rsb	r3, r3, r2, asr #3
+	add	r3, r3, r3, lsl #2
+	add	r3, r3, r3, lsl #2
+	sub	r0, r0, r3
+	ldr	r3, [r6]
+	sub	r0, r0, #1
+	cmp	r0, r3
+	str	r0, [r6, #4]
+	bne	.L13
+.L15:
+	mov	lr, pc
+	bx	r5
+	smull	r3, r1, r4, r0
+	asr	r3, r0, #31
+	rsb	r3, r3, r1, asr #3
+	add	r3, r3, r3, lsl #2
+	add	r3, r3, r3, lsl #2
+	ldr	r2, [r6]
+	sub	r0, r0, r3
+	sub	r0, r0, #1
+	cmp	r0, r2
+	str	r0, [r6, #4]
+	beq	.L15
+.L13:
+	pop	{r4, r5, r6, lr}
+	bx	lr
+.L19:
+	.align	2
+.L18:
+	.word	.LANCHOR0
+	.word	rand
+	.word	1374389535
+	.size	chooseCorrectHouse, .-chooseCorrectHouse
+	.align	2
 	.global	initializeHouses
 	.syntax unified
 	.arm
@@ -25,10 +151,10 @@ initializeHouses:
 	mov	r6, #231
 	mov	r4, #1
 	sub	sp, sp, #212
-	ldr	r5, .L13
+	ldr	r5, .L31
 	add	r7, sp, #104
-.L3:
-	ldr	r3, .L13+4
+.L22:
+	ldr	r3, .L31+4
 	mov	lr, pc
 	bx	r3
 	smull	r3, r2, r5, r0
@@ -53,13 +179,13 @@ initializeHouses:
 	cmp	r6, #256
 	str	r1, [r2, #-184]
 	str	r3, [r7, #4]!
-	bne	.L3
+	bne	.L22
 	mov	r3, #123
 	mov	r10, #0
-	ldr	fp, .L13+8
+	ldr	fp, .L31+8
 	add	r2, sp, #104
-.L5:
-	ldr	r1, .L13+12
+.L24:
+	ldr	r1, .L31+12
 	umull	r0, r1, r10, r1
 	bic	r7, r1, #3
 	add	r7, r7, r1, lsr #2
@@ -81,7 +207,7 @@ initializeHouses:
 	add	r5, r3, #4
 	str	r2, [sp, #20]
 	and	r5, r5, #255
-.L4:
+.L23:
 	mov	ip, r6
 	ldmia	ip!, {r0, r1, r2, r3}
 	add	lr, sp, #56
@@ -112,7 +238,7 @@ initializeHouses:
 	stm	ip, {r0, r1, r2, r3}
 	mov	r0, fp
 	mov	r1, r4
-	ldr	r3, .L13+16
+	ldr	r3, .L31+16
 	mov	lr, pc
 	bx	r3
 	sub	r5, r5, #1
@@ -121,7 +247,7 @@ initializeHouses:
 	mov	fp, r1
 	str	r0, [r9, #4]!
 	add	r6, r6, #48
-	bne	.L4
+	bne	.L23
 	add	r10, sp, #12
 	ldm	r10, {r10, fp}
 	add	r10, r10, #1
@@ -130,139 +256,35 @@ initializeHouses:
 	ldr	r2, [sp, #20]
 	add	fp, fp, #208
 	and	r3, r3, #255
-	bne	.L5
-	ldr	r3, .L13+4
+	bne	.L24
+	ldr	r3, .L31+4
 	mov	lr, pc
 	bx	r3
-	ldr	r2, .L13+20
+	ldr	r2, .L31+20
 	smull	r3, r2, r0, r2
 	asr	r3, r0, #31
 	rsb	r3, r3, r2, asr #3
-	add	r2, r3, r3, lsl #3
-	ldr	r1, .L13+24
-	add	r3, r3, r2, lsl #1
-	sub	r0, r0, r3
-	str	r0, [r1]
+	add	r3, r3, r3, lsl #2
+	add	r3, r3, r3, lsl #2
+	ldr	r1, .L31+24
+	sub	r3, r0, r3
+	sub	r3, r3, #1
+	str	r3, [r1, #4]
 	add	sp, sp, #212
 	@ sp needed
 	pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
-	bx	lr
-.L14:
+	b	chooseCorrectHouse
+.L32:
 	.align	2
-.L13:
+.L31:
 	.word	-2139062143
 	.word	rand
 	.word	houses
 	.word	-858993459
 	.word	__aeabi_idivmod
-	.word	1808407283
+	.word	1374389535
 	.word	.LANCHOR0
 	.size	initializeHouses, .-initializeHouses
-	.align	2
-	.global	drawHouses
-	.syntax unified
-	.arm
-	.type	drawHouses, %function
-drawHouses:
-	@ Function supports interworking.
-	@ args = 0, pretend = 0, frame = 0
-	@ frame_needed = 0, uses_anonymous_args = 0
-	push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
-	mov	r7, #512
-	ldr	r4, .L24
-	ldr	r2, .L24+4
-	ldr	r3, .L24+8
-	add	lr, r4, #5184
-	ldr	r5, [r2]
-	ldr	r8, [r3]
-	ldr	r6, .L24+12
-	add	lr, lr, #16
-.L16:
-	mov	r3, r4
-	mov	r0, #48
-	add	r9, r4, #192
-.L20:
-	ldr	r2, [r3]
-	ldr	r1, [r3, #16]
-	ldrb	ip, [r3, #44]	@ zero_extendqisi2
-	add	r1, r2, r1
-	cmp	r1, r5
-	lsl	fp, ip, #3
-	blt	.L17
-	ldr	r1, [r3, #4]
-	ldr	r10, [r3, #20]
-	add	r10, r1, r10
-	cmp	r10, r8
-	sub	r2, r2, r5
-	blt	.L17
-	lsl	r2, r2, #23
-	lsr	r2, r2, #23
-	mvn	r2, r2, lsl #17
-	mvn	r2, r2, lsr #17
-	ldr	r10, [r9]
-	add	r10, r0, r10
-	sub	r1, r1, r8
-	lsl	r10, r10, #2
-	add	fp, r6, ip, lsl #3
-	and	r1, r1, #255
-	lsl	ip, ip, #3
-	and	r10, r10, #1020
-	strh	r1, [r6, ip]	@ movhi
-	strh	r2, [fp, #2]	@ movhi
-	strh	r10, [fp, #4]	@ movhi
-.L19:
-	add	r0, r0, #32
-	cmp	r0, #176
-	add	r3, r3, #48
-	add	r9, r9, #4
-	bne	.L20
-	add	r4, r4, #208
-	cmp	lr, r4
-	bne	.L16
-	pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
-	bx	lr
-.L17:
-	strh	r7, [r6, fp]	@ movhi
-	b	.L19
-.L25:
-	.align	2
-.L24:
-	.word	houses
-	.word	hOff
-	.word	vOff
-	.word	shadowOAM
-	.size	drawHouses, .-drawHouses
-	.align	2
-	.global	chooseCorrectHouse
-	.syntax unified
-	.arm
-	.type	chooseCorrectHouse, %function
-chooseCorrectHouse:
-	@ Function supports interworking.
-	@ args = 0, pretend = 0, frame = 0
-	@ frame_needed = 0, uses_anonymous_args = 0
-	ldr	r3, .L28
-	push	{r4, lr}
-	mov	lr, pc
-	bx	r3
-	ldr	r2, .L28+4
-	smull	r3, r2, r0, r2
-	asr	r3, r0, #31
-	rsb	r3, r3, r2, asr #3
-	add	r2, r3, r3, lsl #3
-	ldr	r1, .L28+8
-	add	r3, r3, r2, lsl #1
-	sub	r0, r0, r3
-	str	r0, [r1]
-	pop	{r4, lr}
-	bx	lr
-.L29:
-	.align	2
-.L28:
-	.word	rand
-	.word	1808407283
-	.word	.LANCHOR0
-	.size	chooseCorrectHouse, .-chooseCorrectHouse
 	.align	2
 	.global	drawCorrectHouse
 	.syntax unified
@@ -275,15 +297,15 @@ drawCorrectHouse:
 	push	{r4, r5, r6, lr}
 	mov	r0, #0
 	mov	r4, #704
-	ldr	r3, .L34
-	ldr	r3, [r3]
-	ldr	ip, .L34+4
+	ldr	r3, .L37
+	ldr	r3, [r3, #4]
+	ldr	ip, .L37+4
 	add	r2, r3, r3, lsl #1
 	add	r3, r3, r2, lsl #2
-	ldr	r1, .L34+8
-	ldr	lr, .L34+12
+	ldr	r1, .L37+8
+	ldr	lr, .L37+12
 	add	ip, ip, r3, lsl #4
-.L31:
+.L34:
 	bic	r3, r0, #1
 	add	r3, r3, r0, asr #1
 	lsl	r5, r0, #5
@@ -310,22 +332,27 @@ drawCorrectHouse:
 	strh	r3, [r1, #154]	@ movhi
 	strh	r4, [r1, #156]	@ movhi
 	sub	r1, r1, #8
-	bne	.L31
+	bne	.L34
 	pop	{r4, r5, r6, lr}
 	bx	lr
-.L35:
+.L38:
 	.align	2
-.L34:
+.L37:
 	.word	.LANCHOR0
 	.word	houses+188
 	.word	shadowOAM
 	.word	-32768
 	.size	drawCorrectHouse, .-drawCorrectHouse
+	.global	oldCorrectHouse
 	.global	correctHouse
 	.global	houses
 	.bss
 	.align	2
 	.set	.LANCHOR0,. + 0
+	.type	oldCorrectHouse, %object
+	.size	oldCorrectHouse, 4
+oldCorrectHouse:
+	.space	4
 	.type	correctHouse, %object
 	.size	correctHouse, 4
 correctHouse:

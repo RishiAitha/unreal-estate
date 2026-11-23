@@ -10,8 +10,10 @@
 #define PLAYER_STARTINGX 124
 #define PLYAER_STARTINGY 100
 
+#define PLAYER_FRAMEDELAY 1
+
 void initializePlayer(void);
-void updatePlayer(void);
+void updatePlayer(int);
 void drawPlayer(void);
 
 #endif

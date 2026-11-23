@@ -3,9 +3,9 @@
 # 0 "<command-line>"
 # 1 "player.c"
 # 1 "player.h" 1
-# 13 "player.h"
+# 15 "player.h"
 void initializePlayer(void);
-void updatePlayer(void);
+void updatePlayer(int);
 void drawPlayer(void);
 # 2 "player.c" 2
 # 1 "mode0.h" 1
@@ -1120,8 +1120,8 @@ Sprite player;
 void initializePlayer(void) {
     player.x = 124;
     player.y = 100;
-    player.xVel = 1;
-    player.yVel = 1;
+    player.xVel = 3;
+    player.yVel = 3;
     player.width = 16;
     player.height = 16;
     player.timeUntilNextFrame = 10;
@@ -1132,76 +1132,79 @@ void initializePlayer(void) {
     player.oamIndex = 1;
 }
 
-void updatePlayer(void) {
-    player.isAnimating = 0;
-    player.direction = NONE;
+void updatePlayer(int doMovement) {
 
-    int leftX = player.x + 2;
-    int rightX = player.x + player.width - 2 - 1;
-    int upY = player.y + 2;
-    int downY = player.y + player.height - 2 - 1;
-    int centerX = player.x + (player.width / 2);
-    int centerY = player.y + (player.height / 2);
-    u8 *collisionMap = (u8*) gameCollisionMapBitmap;
+    if (doMovement) {
+        player.isAnimating = 0;
+        player.direction = NONE;
 
-    if ((~(buttons) & ((1<<6)))) {
-        player.direction = UP;
-        player.isAnimating = 1;
-        if (((upY - vOff > 0)
-            && (colorAt(leftX, upY - player.yVel, collisionMap, 512))
-            && (colorAt(rightX, upY - player.yVel, collisionMap, 512))
-            && (colorAt(centerX, upY - player.yVel, collisionMap, 512)))) {
-            player.y -= player.yVel;
-        }
-    }
-    if ((~(buttons) & ((1<<7)))) {
-        player.direction = DOWN;
-        player.isAnimating = 1;
-        if (((downY - vOff < 160)
-            && (colorAt(leftX, downY + player.yVel, collisionMap, 512))
-            && (colorAt(rightX, downY + player.yVel, collisionMap, 512))
-            && (colorAt(centerX, downY + player.yVel, collisionMap, 512)))) {
-            player.y += player.yVel;
-        }
-    }
-    if ((~(buttons) & ((1<<5)))) {
-        player.direction = LEFT;
-        player.isAnimating = 1;
-        if (((leftX - hOff > 0)
-            && (colorAt(leftX - player.xVel, upY, collisionMap, 512))
-            && (colorAt(leftX - player.xVel, downY, collisionMap, 512))
-            && (colorAt(leftX - player.xVel, centerY, collisionMap, 512)))) {
-            player.x -= player.xVel;
-        }
-    }
-    if ((~(buttons) & ((1<<4)))) {
-        player.direction = RIGHT;
-        player.isAnimating = 1;
-        if (((rightX - hOff < 240)
-            && (colorAt(rightX + player.xVel, upY, collisionMap, 512))
-            && (colorAt(rightX + player.xVel, downY, collisionMap, 512))
-            && (colorAt(rightX + player.xVel, centerY, collisionMap, 512)))) {
-            player.x += player.xVel;
-        }
-    }
+        int leftX = player.x + 2;
+        int rightX = player.x + player.width - 2 - 1;
+        int upY = player.y + 2;
+        int downY = player.y + player.height - 2 - 1;
+        int centerX = player.x + (player.width / 2);
+        int centerY = player.y + (player.height / 2);
+        u8 *collisionMap = (u8*) gameCollisionMapBitmap;
 
-    if ((player.x - hOff) < 240 / 8) {
-        if (hOff > 0) {
-            hOff -= player.xVel;
+        if ((~(buttons) & ((1<<6)))) {
+            player.direction = UP;
+            player.isAnimating = 1;
+            if (((upY - vOff > 0)
+                && (colorAt(leftX, upY - player.yVel, collisionMap, 512))
+                && (colorAt(rightX, upY - player.yVel, collisionMap, 512))
+                && (colorAt(centerX, upY - player.yVel, collisionMap, 512)))) {
+                player.y -= player.yVel;
+            }
         }
-    } else if ((rightX - hOff + 1) > ((240 * 7 / 8) - 48)) {
-        if (hOff < 72) {
-            hOff += player.xVel;
+        if ((~(buttons) & ((1<<7)))) {
+            player.direction = DOWN;
+            player.isAnimating = 1;
+            if (((downY - vOff < 160)
+                && (colorAt(leftX, downY + player.yVel, collisionMap, 512))
+                && (colorAt(rightX, downY + player.yVel, collisionMap, 512))
+                && (colorAt(centerX, downY + player.yVel, collisionMap, 512)))) {
+                player.y += player.yVel;
+            }
         }
-    }
+        if ((~(buttons) & ((1<<5)))) {
+            player.direction = LEFT;
+            player.isAnimating = 1;
+            if (((leftX - hOff > 0)
+                && (colorAt(leftX - player.xVel, upY, collisionMap, 512))
+                && (colorAt(leftX - player.xVel, downY, collisionMap, 512))
+                && (colorAt(leftX - player.xVel, centerY, collisionMap, 512)))) {
+                player.x -= player.xVel;
+            }
+        }
+        if ((~(buttons) & ((1<<4)))) {
+            player.direction = RIGHT;
+            player.isAnimating = 1;
+            if (((rightX - hOff < 240)
+                && (colorAt(rightX + player.xVel, upY, collisionMap, 512))
+                && (colorAt(rightX + player.xVel, downY, collisionMap, 512))
+                && (colorAt(rightX + player.xVel, centerY, collisionMap, 512)))) {
+                player.x += player.xVel;
+            }
+        }
 
-    if ((player.y - vOff) < 160 / 8) {
-        if (vOff > 0) {
-            vOff -= player.yVel;
+        if ((player.x - hOff) < 240 / 8) {
+            if (hOff > 0) {
+                hOff -= player.xVel;
+            }
+        } else if ((rightX - hOff + 1) > ((240 * 7 / 8) - 48)) {
+            if (hOff < 72) {
+                hOff += player.xVel;
+            }
         }
-    } else if ((player.y - vOff) > ((160 * 7 / 8) - 16)) {
-        if (vOff < 104) {
-            vOff += player.yVel;
+
+        if ((player.y - vOff) < 160 / 8) {
+            if (vOff > 0) {
+                vOff -= player.yVel;
+            }
+        } else if ((player.y - vOff) > ((160 * 7 / 8) - 16)) {
+            if (vOff < 104) {
+                vOff += player.yVel;
+            }
         }
     }
 

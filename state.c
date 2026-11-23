@@ -37,6 +37,9 @@ int fromPause = 0;
 // Game Management
 int score = 0;
 
+// Fixed Point Delays
+int playerDelay = 0;
+
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
         current_state.initState();
@@ -124,7 +127,7 @@ void doGame(void) {
         current_state = game_states[3];
     }
 
-    updatePlayer();
+    updatePlayer(playerDelay < PLAYER_FRAMEDELAY);
     updateUI();
 
     if (BUTTON_PRESSED(BUTTON_A)) {
@@ -152,14 +155,12 @@ void doGame(void) {
         }
     }
 
-    if (BUTTON_PRESSED(BUTTON_B)) {
-        mgba_printf("%d, %d, %d, %d", hOff, vOff, player.x, player.y);
-    }
-
     drawPlayer();
     drawHouses();
     drawUI();
     drawCorrectHouse();
+
+    playerDelay = (playerDelay + 1) % 2;
 
     waitForVBlank();
 
