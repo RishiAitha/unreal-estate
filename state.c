@@ -15,6 +15,7 @@
 
 #include "player.h"
 #include "houses.h"
+#include "ui.h"
 
 #define PAUSE_OAMINDEX 0
 
@@ -33,10 +34,7 @@ State current_state = {START, 0, initStart, doStart};
 // Pause Management
 int fromPause = 0;
 
-// Sprites
-Sprite player;
-House houses[HOUSES_COUNT];
-
+// Game Management
 int score = 0;
 
 void driveStates(void) {
@@ -104,30 +102,16 @@ void initGame(void) {
         DMANow(3, collisionBGTiles, CHARBLOCK + 2, collisionBGTilesLen / 2);
         DMANow(3, collisionBGMap, SCREENBLOCK, collisionBGMapLen / 2);
 
-        REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
-        REG_BG1CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
-        REG_BG1HOFF = 0;
-        REG_BG1VOFF = 0;
+        REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
+        REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
+        REG_BG0HOFF = 0;
+        REG_BG0VOFF = 0;
 
-        REG_BG0CNT = BG_CHARBLOCK(3) | BG_SCREENBLOCK(4) | BG_SIZE_SMALL;
-
-        DMANow(3, overlayBGTiles, CHARBLOCK + 3, overlayBGTilesLen / 2);
-        DMANow(3, overlayBGMap, SCREENBLOCK + 4, overlayBGMapLen / 2);
-
-        player.x = 0;
-        player.y = 0;
-        player.xVel = 1;
-        player.yVel = 1;
-        player.width = 16;
-        player.height = 16;
-        player.timeUntilNextFrame = 10;
-        player.direction = NONE;
-        player.isAnimating = 0;
-        player.currentFrame = 0;
-        player.numFrames = 3;
-        player.oamIndex = 1;
+        initializePlayer();
 
         initializeHouses();
+
+        initializeUI();
     }
 }
 
@@ -138,6 +122,7 @@ void doGame(void) {
     }
 
     updatePlayer();
+    updateUI();
 
     if (BUTTON_PRESSED(BUTTON_A)) {
         if ((colorAt(player.x + (player.width / 2), player.y + 1, (u8*) gameCollisionMapBitmap, COLLISION_MAP_WIDTH) == 2)
@@ -155,8 +140,8 @@ void doGame(void) {
                     current_state = game_states[5];
                     hOff = 0;
                     vOff = 0;
-                    REG_BG1HOFF = 0;
-                    REG_BG1VOFF = 0;
+                    REG_BG0HOFF = 0;
+                    REG_BG0VOFF = 0;
                     hideSprites();
                     return;
                 }
@@ -164,11 +149,12 @@ void doGame(void) {
         }
     }
 
-    REG_BG1HOFF = hOff;
-    REG_BG1VOFF = vOff;
+    REG_BG0HOFF = hOff;
+    REG_BG0VOFF = vOff;
 
     drawPlayer();
     drawHouses();
+    drawUI();
     drawCorrectHouse();
 
     waitForVBlank();

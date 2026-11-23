@@ -96,26 +96,7 @@ extern int hOff;
 extern int vOff;
 # 3 "state.c" 2
 # 1 "sprites.h" 1
-
-
-
-
-# 1 "houses.h" 1
-# 11 "houses.h"
-extern int correctHouse;
-
-void initializeHouses(void);
-
-void drawHouses(void);
-
-void chooseCorrectHouse(void);
-void drawCorrectHouse(void);
-# 6 "sprites.h" 2
-
-
-
-
-
+# 10 "sprites.h"
 typedef struct {
   u16 attr0;
   u16 attr1;
@@ -126,7 +107,7 @@ typedef struct {
 
 
 extern OBJ_ATTR shadowOAM[128];
-# 65 "sprites.h"
+# 64 "sprites.h"
 void hideSprites();
 
 
@@ -154,8 +135,12 @@ typedef struct {
 } House;
 
 
+
+
+
 extern Sprite player;
 extern House houses[25];
+extern Sprite sidebarPanels[3];
 # 4 "state.c" 2
 # 1 "print.h" 1
 # 25 "print.h"
@@ -446,10 +431,29 @@ extern const unsigned short spritesheetPal[256];
 
 # 1 "player.h" 1
 # 10 "player.h"
+void initializePlayer(void);
 void updatePlayer(void);
 void drawPlayer(void);
 # 17 "state.c" 2
+# 1 "houses.h" 1
+# 10 "houses.h"
+extern int correctHouse;
 
+void initializeHouses(void);
+
+void drawHouses(void);
+
+void chooseCorrectHouse(void);
+void drawCorrectHouse(void);
+# 18 "state.c" 2
+# 1 "ui.h" 1
+
+
+
+void initializeUI(void);
+void updateUI(void);
+void drawUI(void);
+# 19 "state.c" 2
 
 
 
@@ -468,9 +472,6 @@ State current_state = {START, 0, initStart, doStart};
 
 int fromPause = 0;
 
-
-Sprite player;
-House houses[25];
 
 int score = 0;
 
@@ -539,30 +540,16 @@ void initGame(void) {
         DMANow(3, collisionBGTiles, ((CB*) 0x6000000) + 2, 96 / 2);
         DMANow(3, collisionBGMap, ((SB*) 0x6000000), 8192 / 2);
 
-        (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << 12);
-        (*(volatile unsigned short*) 0x400000A) = ((2) << 2) | ((0) << 8) | (3 << 14);
-        (*(volatile unsigned short*) 0x04000014) = 0;
-        (*(volatile unsigned short*) 0x04000016) = 0;
+        (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
+        (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (3 << 14);
+        (*(volatile unsigned short*) 0x04000010) = 0;
+        (*(volatile unsigned short*) 0x04000012) = 0;
 
-        (*(volatile unsigned short*) 0x4000008) = ((3) << 2) | ((4) << 8) | (0 << 14);
-
-        DMANow(3, overlayBGTiles, ((CB*) 0x6000000) + 3, 64 / 2);
-        DMANow(3, overlayBGMap, ((SB*) 0x6000000) + 4, 2048 / 2);
-
-        player.x = 0;
-        player.y = 0;
-        player.xVel = 1;
-        player.yVel = 1;
-        player.width = 16;
-        player.height = 16;
-        player.timeUntilNextFrame = 10;
-        player.direction = NONE;
-        player.isAnimating = 0;
-        player.currentFrame = 0;
-        player.numFrames = 3;
-        player.oamIndex = 1;
+        initializePlayer();
 
         initializeHouses();
+
+        initializeUI();
     }
 }
 
@@ -573,6 +560,7 @@ void doGame(void) {
     }
 
     updatePlayer();
+    updateUI();
 
     if ((!(~(oldButtons) & ((1<<0))) && (~(buttons) & ((1<<0))))) {
         if ((colorAt(player.x + (player.width / 2), player.y + 1, (u8*) gameCollisionMapBitmap, 512) == 2)
@@ -585,13 +573,13 @@ void doGame(void) {
                 score++;
                 chooseCorrectHouse();
 
-                if (score > 1) {
+                if (score > 10) {
                     current_state.initialized = 0;
                     current_state = game_states[5];
                     hOff = 0;
                     vOff = 0;
-                    (*(volatile unsigned short*) 0x04000014) = 0;
-                    (*(volatile unsigned short*) 0x04000016) = 0;
+                    (*(volatile unsigned short*) 0x04000010) = 0;
+                    (*(volatile unsigned short*) 0x04000012) = 0;
                     hideSprites();
                     return;
                 }
@@ -599,11 +587,12 @@ void doGame(void) {
         }
     }
 
-    (*(volatile unsigned short*) 0x04000014) = hOff;
-    (*(volatile unsigned short*) 0x04000016) = vOff;
+    (*(volatile unsigned short*) 0x04000010) = hOff;
+    (*(volatile unsigned short*) 0x04000012) = vOff;
 
     drawPlayer();
     drawHouses();
+    drawUI();
     drawCorrectHouse();
 
     waitForVBlank();

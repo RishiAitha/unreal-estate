@@ -7,6 +7,7 @@
 #define PLAYER_UMARGIN 2
 #define PLAYER_DMARGIN 2
 
+void initializePlayer(void);
 void updatePlayer(void);
 void drawPlayer(void);
 

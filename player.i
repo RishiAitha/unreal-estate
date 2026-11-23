@@ -4,6 +4,7 @@
 # 1 "player.c"
 # 1 "player.h" 1
 # 10 "player.h"
+void initializePlayer(void);
 void updatePlayer(void);
 void drawPlayer(void);
 # 2 "player.c" 2
@@ -108,8 +109,12 @@ typedef struct {
 } House;
 
 
+
+
+
 extern Sprite player;
-extern House houses[20];
+extern House houses[25];
+extern Sprite sidebarPanels[3];
 # 4 "player.c" 2
 # 1 "gameCollisionMap.h" 1
 # 21 "gameCollisionMap.h"
@@ -1110,6 +1115,23 @@ _putchar_unlocked(int _c)
 
 
 # 9 "player.c"
+Sprite player;
+
+void initializePlayer(void) {
+    player.x = 0;
+    player.y = 0;
+    player.xVel = 1;
+    player.yVel = 1;
+    player.width = 16;
+    player.height = 16;
+    player.timeUntilNextFrame = 10;
+    player.direction = NONE;
+    player.isAnimating = 0;
+    player.currentFrame = 0;
+    player.numFrames = 3;
+    player.oamIndex = 1;
+}
+
 void updatePlayer(void) {
     player.isAnimating = 0;
     player.direction = NONE;
@@ -1197,5 +1219,5 @@ void updatePlayer(void) {
 void drawPlayer(void) {
     shadowOAM[1].attr0 = (0<<13) | (0<<14) | ((player.y - vOff) & 0xFF);
     shadowOAM[1].attr1 = (1<<14) | ((player.x - hOff) & 0x1FF);
-    shadowOAM[1].attr2 = ((((player.currentFrame * 2) * (32) + (player.direction * 2))) & 0x3FF) | (((100) & 3) << 10);
+    shadowOAM[1].attr2 = ((((player.currentFrame * 2) * (32) + (player.direction * 2))) & 0x3FF);
 }

@@ -90,8 +90,12 @@ typedef struct {
 } House;
 
 
+
+
+
 extern Sprite player;
-extern House houses[20];
+extern House houses[25];
+extern Sprite sidebarPanels[3];
 # 2 "sprites.c" 2
 
 

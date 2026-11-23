@@ -2,7 +2,6 @@
 #define GBA_SPRITES_H
 
 #include "gba.h"
-#include "houses.h"
 
 // Sprite Palette
 #define SPRITE_PAL ((u16 *)0x5000200)
@@ -88,8 +87,12 @@ typedef struct {
   int choices[4];
 } House;
 
+#define HOUSES_COUNT 25
+#define SIDEBAR_PANELS_COUNT 3
+
 // Sprite Objects
 extern Sprite player;
 extern House houses[HOUSES_COUNT];
+extern Sprite sidebarPanels[SIDEBAR_PANELS_COUNT];
 
 #endif

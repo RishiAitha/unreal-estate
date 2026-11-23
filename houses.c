@@ -5,6 +5,8 @@
 #include "print.h"
 #include <stdio.h>
 
+House houses[HOUSES_COUNT];
+
 int correctHouse;
 
 void initializeHouses(void) {
@@ -73,8 +75,8 @@ void drawHouses(void) {
     for (int i = 0; i < HOUSES_COUNT; i++) {
         for (int j = 0; j < HOUSES_COMPONENTS; j++) {
             Sprite component = houses[i].components[j];
-            // TODO: running into issue where houses reappear on bottom
-            if (component.x - hOff > 170) { // TODO: this is an awful solution and i should just hide stuff with big sprites blocking the sides
+            
+            if (hOff > component.x + component.width || vOff > component.y + component.height) {
                 shadowOAM[component.oamIndex].attr0 = ATTR0_HIDE;
             } else {
                 shadowOAM[component.oamIndex].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(component.y - vOff);

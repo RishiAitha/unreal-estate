@@ -165,77 +165,72 @@ initializeHouses:
 	.type	drawHouses, %function
 drawHouses:
 	@ Function supports interworking.
-	@ args = 0, pretend = 0, frame = 16
+	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
-	mov	r9, #512
-	ldr	r3, .L23
-	ldr	r6, .L23+4
-	ldr	r7, [r3]
-	ldr	r3, .L23+8
-	add	r1, r6, #5184
-	ldrh	r10, [r3]
-	sub	sp, sp, #20
-	add	r1, r1, #16
-	lsl	r8, r7, #16
-	ldr	r5, .L23+12
-	ldr	fp, .L23+16
-	str	r10, [sp, #4]
-	str	r1, [sp, #12]
-	lsr	r8, r8, #16
+	mov	r7, #512
+	ldr	r4, .L24
+	ldr	r2, .L24+4
+	ldr	r3, .L24+8
+	add	lr, r4, #5184
+	ldr	r5, [r2]
+	ldr	r8, [r3]
+	ldr	r6, .L24+12
+	add	lr, lr, #16
 .L16:
-	mov	r2, r6
-	mov	ip, #48
-	str	r6, [sp, #8]
-	add	lr, r6, #192
+	mov	r3, r4
+	mov	r0, #48
+	add	r9, r4, #192
+.L20:
+	ldr	r2, [r3]
+	ldr	r1, [r3, #16]
+	ldrb	ip, [r3, #44]	@ zero_extendqisi2
+	add	r1, r2, r1
+	cmp	r1, r5
+	lsl	fp, ip, #3
+	blt	.L17
+	ldr	r1, [r3, #4]
+	ldr	r10, [r3, #20]
+	add	r10, r1, r10
+	cmp	r10, r8
+	sub	r2, r2, r5
+	blt	.L17
+	lsl	r2, r2, #23
+	lsr	r2, r2, #23
+	mvn	r2, r2, lsl #17
+	mvn	r2, r2, lsr #17
+	ldr	r10, [r9]
+	add	r10, r0, r10
+	sub	r1, r1, r8
+	lsl	r10, r10, #2
+	add	fp, r6, ip, lsl #3
+	and	r1, r1, #255
+	lsl	ip, ip, #3
+	and	r10, r10, #1020
+	strh	r1, [r6, ip]	@ movhi
+	strh	r2, [fp, #2]	@ movhi
+	strh	r10, [fp, #4]	@ movhi
 .L19:
-	ldr	r3, [r2]
-	ldrb	r0, [r2, #44]	@ zero_extendqisi2
-	sub	r1, r3, r7
-	cmp	r1, #170
-	lsl	r1, r0, #3
-	strhgt	r9, [r5, r1]	@ movhi
-	bgt	.L18
-	sub	r3, r3, r8
-	and	r3, r3, fp
-	mvn	r3, r3, lsl #17
-	mvn	r3, r3, lsr #17
-	ldr	r1, [lr]
-	ldr	r4, [r2, #4]
-	ldr	r6, [sp, #4]
-	add	r1, ip, r1
-	sub	r4, r4, r6
-	lsl	r1, r1, #2
-	add	r10, r5, r0, lsl #3
-	and	r4, r4, #255
-	lsl	r0, r0, #3
-	and	r1, r1, #1020
-	strh	r4, [r5, r0]	@ movhi
-	strh	r3, [r10, #2]	@ movhi
-	strh	r1, [r10, #4]	@ movhi
-.L18:
-	add	ip, ip, #32
-	cmp	ip, #176
-	add	r2, r2, #48
-	add	lr, lr, #4
-	bne	.L19
-	ldr	r6, [sp, #8]
-	ldr	r3, [sp, #12]
-	add	r6, r6, #208
-	cmp	r3, r6
+	add	r0, r0, #32
+	cmp	r0, #176
+	add	r3, r3, #48
+	add	r9, r9, #4
+	bne	.L20
+	add	r4, r4, #208
+	cmp	lr, r4
 	bne	.L16
-	add	sp, sp, #20
-	@ sp needed
 	pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
 	bx	lr
-.L24:
+.L17:
+	strh	r7, [r6, fp]	@ movhi
+	b	.L19
+.L25:
 	.align	2
-.L23:
-	.word	hOff
+.L24:
 	.word	houses
+	.word	hOff
 	.word	vOff
 	.word	shadowOAM
-	.word	511
 	.size	drawHouses, .-drawHouses
 	.align	2
 	.global	chooseCorrectHouse
@@ -246,24 +241,24 @@ chooseCorrectHouse:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	ldr	r3, .L27
+	ldr	r3, .L28
 	push	{r4, lr}
 	mov	lr, pc
 	bx	r3
-	ldr	r2, .L27+4
+	ldr	r2, .L28+4
 	smull	r3, r2, r0, r2
 	asr	r3, r0, #31
 	rsb	r3, r3, r2, asr #3
 	add	r2, r3, r3, lsl #3
-	ldr	r1, .L27+8
+	ldr	r1, .L28+8
 	add	r3, r3, r2, lsl #1
 	sub	r0, r0, r3
 	str	r0, [r1]
 	pop	{r4, lr}
 	bx	lr
-.L28:
+.L29:
 	.align	2
-.L27:
+.L28:
 	.word	rand
 	.word	1808407283
 	.word	.LANCHOR0
@@ -278,16 +273,16 @@ drawCorrectHouse:
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	mov	r1, #48
-	ldr	r3, .L33
+	ldr	r3, .L34
 	ldr	r3, [r3]
-	ldr	r0, .L33+4
+	ldr	r0, .L34+4
 	add	ip, r3, r3, lsl #1
 	str	lr, [sp, #-4]!
 	add	r3, r3, ip, lsl #2
-	ldr	r2, .L33+8
-	ldr	lr, .L33+12
+	ldr	r2, .L34+8
+	ldr	lr, .L34+12
 	add	r0, r0, r3, lsl #4
-.L30:
+.L31:
 	ldr	r3, [r0, #4]!
 	add	r3, r1, r3
 	sub	ip, r1, #16
@@ -299,18 +294,19 @@ drawCorrectHouse:
 	strh	lr, [r2, #2]	@ movhi
 	strh	r3, [r2, #4]	@ movhi
 	add	r2, r2, #8
-	bne	.L30
+	bne	.L31
 	ldr	lr, [sp], #4
 	bx	lr
-.L34:
+.L35:
 	.align	2
-.L33:
+.L34:
 	.word	.LANCHOR0
 	.word	houses+188
 	.word	shadowOAM+824
 	.word	-32560
 	.size	drawCorrectHouse, .-drawCorrectHouse
 	.global	correctHouse
+	.global	houses
 	.bss
 	.align	2
 	.set	.LANCHOR0,. + 0
@@ -318,5 +314,9 @@ drawCorrectHouse:
 	.size	correctHouse, 4
 correctHouse:
 	.space	4
+	.type	houses, %object
+	.size	houses, 5200
+houses:
+	.space	5200
 	.global	__aeabi_idivmod
 	.ident	"GCC: (devkitARM) 15.2.0"

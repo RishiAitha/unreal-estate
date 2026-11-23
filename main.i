@@ -100,8 +100,12 @@ typedef struct {
 } House;
 
 
+
+
+
 extern Sprite player;
-extern House houses[20];
+extern House houses[25];
+extern Sprite sidebarPanels[3];
 # 4 "main.c" 2
 # 1 "print.h" 1
 # 25 "print.h"

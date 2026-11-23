@@ -6,6 +6,23 @@
 #include "print.h"
 #include <stdio.h>
 
+Sprite player;
+
+void initializePlayer(void) {
+    player.x = 0;
+    player.y = 0;
+    player.xVel = 1;
+    player.yVel = 1;
+    player.width = 16;
+    player.height = 16;
+    player.timeUntilNextFrame = 10;
+    player.direction = NONE;
+    player.isAnimating = 0;
+    player.currentFrame = 0;
+    player.numFrames = 3;
+    player.oamIndex = 1;
+}
+
 void updatePlayer(void) {
     player.isAnimating = 0;
     player.direction = NONE;
@@ -93,5 +110,5 @@ void updatePlayer(void) {
 void drawPlayer(void) {
     shadowOAM[PLAYER_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(player.y - vOff);
     shadowOAM[PLAYER_OAMINDEX].attr1 = ATTR1_SMALL | ATTR1_X(player.x - hOff);
-    shadowOAM[PLAYER_OAMINDEX].attr2 = ATTR2_TILEID(player.direction * 2, player.currentFrame * 2) | ATTR2_PRIORITY(100);
+    shadowOAM[PLAYER_OAMINDEX].attr2 = ATTR2_TILEID(player.direction * 2, player.currentFrame * 2);
 }

@@ -187,6 +187,9 @@ doGame:
 	ldr	r3, .L35+12
 	mov	lr, pc
 	bx	r3
+	ldr	r3, .L35+16
+	mov	lr, pc
+	bx	r3
 	ldrh	r3, [r4]
 	tst	r3, #1
 	beq	.L16
@@ -196,43 +199,46 @@ doGame:
 	beq	.L34
 .L16:
 	mov	r3, #67108864
-	ldr	r2, .L35+16
-	ldr	r1, .L35+20
+	ldr	r2, .L35+20
+	ldr	r1, .L35+24
 	ldrh	r0, [r2]
 	ldrh	r1, [r1]
-	strh	r0, [r3, #20]	@ movhi
-	ldr	r2, .L35+24
-	strh	r1, [r3, #22]	@ movhi
+	strh	r0, [r3, #16]	@ movhi
+	ldr	r2, .L35+28
+	strh	r1, [r3, #18]	@ movhi
 	mov	lr, pc
 	bx	r2
-	ldr	r3, .L35+28
-	mov	lr, pc
-	bx	r3
 	ldr	r3, .L35+32
 	mov	lr, pc
 	bx	r3
 	ldr	r3, .L35+36
 	mov	lr, pc
 	bx	r3
-	ldr	r4, .L35+40
+	ldr	r3, .L35+40
+	mov	lr, pc
+	bx	r3
+	ldr	r3, .L35+44
+	mov	lr, pc
+	bx	r3
+	ldr	r4, .L35+48
 	mov	r3, #512
 	mov	r2, #117440512
 	mov	r0, #3
-	ldr	r1, .L35+44
+	ldr	r1, .L35+52
 	mov	lr, pc
 	bx	r4
 .L14:
 	pop	{r4, r5, r6, lr}
 	bx	lr
 .L34:
-	ldr	r4, .L35+48
+	ldr	r4, .L35+56
 	ldr	r2, [r4, #16]
 	ldm	r4, {r0, r1}
 	add	r2, r2, r2, lsr #31
 	add	r0, r0, r2, asr #1
 	mov	r3, #512
-	ldr	r2, .L35+52
-	ldr	ip, .L35+56
+	ldr	r2, .L35+60
+	ldr	ip, .L35+64
 	add	r1, r1, #1
 	mov	lr, pc
 	bx	ip
@@ -240,14 +246,14 @@ doGame:
 	bne	.L17
 .L19:
 	ldr	r3, [r4, #4]
-	ldr	r1, .L35+60
-	add	r3, r3, #8
-	smull	r0, r2, r1, r3
-	asr	r3, r3, #31
-	rsb	r3, r3, r2, asr #3
+	ldr	r1, .L35+68
 	ldr	r2, [r4]
-	smull	ip, r1, r2, r1
-	ldr	r0, .L35+64
+	add	r3, r3, #8
+	smull	r0, ip, r1, r3
+	smull	r0, r1, r2, r1
+	asr	r3, r3, #31
+	ldr	r0, .L35+72
+	rsb	r3, r3, ip, asr #3
 	asr	r2, r2, #31
 	rsb	r2, r2, r1, asr #3
 	add	r3, r3, r3, lsl #2
@@ -256,14 +262,15 @@ doGame:
 	sub	r3, r3, #5
 	cmp	r1, r3
 	bne	.L16
-	ldr	r3, [r4, #48]
-	ldr	r2, .L35+68
+	ldr	r4, .L35+76
+	ldr	r3, [r4]
+	ldr	r2, .L35+80
 	add	r3, r3, #1
-	str	r3, [r4, #48]
+	str	r3, [r4]
 	mov	lr, pc
 	bx	r2
-	ldr	r3, [r4, #48]
-	cmp	r3, #1
+	ldr	r3, [r4]
+	cmp	r3, #10
 	ble	.L16
 	ldr	ip, .L35+8
 	add	r3, ip, #96
@@ -271,13 +278,13 @@ doGame:
 	stm	ip, {r0, r1, r2, r3}
 	mov	r3, #0
 	mov	r2, #67108864
-	ldr	ip, .L35+16
-	ldr	r0, .L35+20
+	ldr	ip, .L35+20
+	ldr	r0, .L35+24
 	str	r3, [ip]
 	str	r3, [r0]
-	ldr	r1, .L35+72
-	strh	r3, [r2, #20]	@ movhi
-	strh	r3, [r2, #22]	@ movhi
+	ldr	r1, .L35+84
+	strh	r3, [r2, #16]	@ movhi
+	strh	r3, [r2, #18]	@ movhi
 	mov	lr, pc
 	bx	r1
 	b	.L14
@@ -286,9 +293,9 @@ doGame:
 	ldr	r0, [r4, #16]
 	ldr	r1, [r4, #4]
 	add	r0, r0, r3
-	ldr	r2, .L35+52
+	ldr	r2, .L35+60
 	mov	r3, #512
-	ldr	r5, .L35+56
+	ldr	r5, .L35+64
 	add	r1, r1, #1
 	sub	r0, r0, #1
 	mov	lr, pc
@@ -297,7 +304,7 @@ doGame:
 	beq	.L19
 	ldr	r1, [r4, #4]
 	mov	r3, #512
-	ldr	r2, .L35+52
+	ldr	r2, .L35+60
 	ldr	r0, [r4]
 	add	r1, r1, #1
 	mov	lr, pc
@@ -312,19 +319,22 @@ doGame:
 	.word	buttons
 	.word	.LANCHOR0
 	.word	updatePlayer
+	.word	updateUI
 	.word	hOff
 	.word	vOff
 	.word	drawPlayer
 	.word	drawHouses
+	.word	drawUI
 	.word	drawCorrectHouse
 	.word	waitForVBlank
 	.word	DMANow
 	.word	shadowOAM
-	.word	.LANCHOR1
+	.word	player
 	.word	gameCollisionMapBitmap
 	.word	colorAt
 	.word	715827883
 	.word	correctHouse
+	.word	.LANCHOR1
 	.word	chooseCorrectHouse
 	.word	hideSprites
 	.size	doGame, .-doGame
@@ -353,7 +363,7 @@ doPause:
 	ldr	r0, .L43+16
 	add	r3, ip, #48
 	strh	lr, [r0]	@ movhi
-	str	r1, [r2, #52]
+	str	r1, [r2, #4]
 	ldm	r3, {r0, r1, r2, r3}
 	stm	ip, {r0, r1, r2, r3}
 .L38:
@@ -459,7 +469,7 @@ doStart:
 	ldr	lr, .L65+8
 	ldr	r1, .L65+12
 	add	r2, lr, #48
-	str	r3, [r1, #52]
+	str	r3, [r1, #4]
 	ldm	r2, {r0, r1, r2, r3}
 	tst	ip, #4
 	stm	lr, {r0, r1, r2, r3}
@@ -514,7 +524,7 @@ doInstructions:
 	ldr	lr, .L83+8
 	ldr	r1, .L83+12
 	add	r2, lr, #48
-	str	r3, [r1, #52]
+	str	r3, [r1, #4]
 	ldm	r2, {r0, r1, r2, r3}
 	tst	ip, #4
 	stm	lr, {r0, r1, r2, r3}
@@ -586,74 +596,51 @@ initGame:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	push	{r4, r5, r6, r7, r8, lr}
-	ldr	r4, .L96
-	ldr	r5, [r4, #52]
-	cmp	r5, #0
+	ldr	r3, .L96
+	push	{r4, r5, r6, lr}
+	ldr	r4, [r3, #4]
+	cmp	r4, #0
 	beq	.L95
-	pop	{r4, r5, r6, r7, r8, lr}
+	pop	{r4, r5, r6, lr}
 	bx	lr
 .L95:
-	ldr	r6, .L96+4
+	ldr	ip, .L96+4
 	mov	r3, #256
 	mov	r2, #83886080
 	mov	r0, #3
 	ldr	r1, .L96+8
+	mov	r5, ip
 	mov	lr, pc
-	bx	r6
+	bx	ip
 	mov	r3, #48
 	mov	r0, #3
 	ldr	r2, .L96+12
 	ldr	r1, .L96+16
 	mov	lr, pc
-	bx	r6
+	bx	r5
 	mov	r3, #4096
 	mov	r2, #100663296
 	mov	r0, #3
 	ldr	r1, .L96+20
 	mov	lr, pc
-	bx	r6
-	mov	r7, #4864	@ movhi
-	mov	ip, #67108864
-	ldr	lr, .L96+24
-	strh	r7, [ip]	@ movhi
-	ldr	r7, .L96+28
-	mov	r3, #32
-	strh	r7, [ip, #10]	@ movhi
-	mov	r0, #3
-	strh	r5, [ip, #20]	@ movhi
-	ldr	r2, .L96+32
-	strh	r5, [ip, #22]	@ movhi
-	ldr	r1, .L96+36
-	strh	lr, [ip, #8]	@ movhi
-	mov	lr, pc
-	bx	r6
-	mov	r3, #1024
-	mov	r0, #3
-	ldr	r2, .L96+40
-	ldr	r1, .L96+44
-	mov	lr, pc
-	bx	r6
-	mov	r2, #16
-	mov	r3, #1
-	mov	r1, #10
-	mov	r0, #3
-	str	r2, [r4, #16]
-	str	r2, [r4, #20]
-	ldr	r2, .L96+48
-	str	r0, [r4, #40]
-	str	r5, [r4]
-	str	r5, [r4, #4]
-	str	r3, [r4, #8]
-	str	r3, [r4, #12]
-	str	r1, [r4, #24]
-	strb	r5, [r4, #28]
-	str	r5, [r4, #32]
-	str	r5, [r4, #36]
-	strb	r3, [r4, #44]
+	bx	r5
+	mov	r3, #67108864
+	mov	r0, #4352
+	ldr	r1, .L96+24
+	strh	r0, [r3]	@ movhi
+	ldr	r2, .L96+28
+	strh	r1, [r3, #8]	@ movhi
+	strh	r4, [r3, #16]	@ movhi
+	strh	r4, [r3, #18]	@ movhi
 	mov	lr, pc
 	bx	r2
-	pop	{r4, r5, r6, r7, r8, lr}
+	ldr	r3, .L96+32
+	mov	lr, pc
+	bx	r3
+	ldr	r3, .L96+36
+	mov	lr, pc
+	bx	r3
+	pop	{r4, r5, r6, lr}
 	bx	lr
 .L97:
 	.align	2
@@ -664,13 +651,10 @@ initGame:
 	.word	100696064
 	.word	collisionBGTiles
 	.word	collisionBGMap
-	.word	1036
 	.word	-16376
-	.word	100712448
-	.word	overlayBGTiles
-	.word	100671488
-	.word	overlayBGMap
+	.word	initializePlayer
 	.word	initializeHouses
+	.word	initializeUI
 	.size	initGame, .-initGame
 	.align	2
 	.global	doMenu
@@ -719,8 +703,6 @@ driveStates:
 	.word	.LANCHOR0
 	.size	driveStates, .-driveStates
 	.global	score
-	.global	houses
-	.global	player
 	.global	fromPause
 	.global	current_state
 	.global	game_states
@@ -771,10 +753,6 @@ game_states:
 	.bss
 	.align	2
 	.set	.LANCHOR1,. + 0
-	.type	player, %object
-	.size	player, 48
-player:
-	.space	48
 	.type	score, %object
 	.size	score, 4
 score:
@@ -783,8 +761,4 @@ score:
 	.size	fromPause, 4
 fromPause:
 	.space	4
-	.type	houses, %object
-	.size	houses, 5200
-houses:
-	.space	5200
 	.ident	"GCC: (devkitARM) 15.2.0"

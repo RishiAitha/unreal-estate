@@ -868,9 +868,9 @@ extern long double strtold (const char *restrict, char **restrict);
 
 # 2 "houses.c" 2
 # 1 "houses.h" 1
-# 11 "houses.h"
+# 10 "houses.h"
 
-# 11 "houses.h"
+# 10 "houses.h"
 extern int correctHouse;
 
 void initializeHouses(void);
@@ -968,8 +968,12 @@ typedef struct {
 } House;
 
 
+
+
+
 extern Sprite player;
-extern House houses[20];
+extern House houses[25];
+extern Sprite sidebarPanels[3];
 # 4 "houses.c" 2
 # 1 "mode0.h" 1
 # 32 "mode0.h"
@@ -1284,6 +1288,8 @@ _putchar_unlocked(int _c)
 
 
 # 8 "houses.c"
+House houses[25];
+
 int correctHouse;
 
 void initializeHouses(void) {
@@ -1291,7 +1297,7 @@ void initializeHouses(void) {
     int startX = 20;
     int startY = 24;
     int count = 0;
-# 29 "houses.c"
+# 31 "houses.c"
     int bitset[256 / 32];
     int houseChoices[25];
 
@@ -1340,7 +1346,7 @@ void drawHouses(void) {
         for (int j = 0; j < 4; j++) {
             Sprite component = houses[i].components[j];
 
-            if (component.x - hOff > 170) {
+            if (hOff > component.x + component.width || vOff > component.y + component.height) {
                 shadowOAM[component.oamIndex].attr0 = (2<<8);
             } else {
                 shadowOAM[component.oamIndex].attr0 = (0<<13) | (0<<14) | ((component.y - vOff) & 0xFF);
