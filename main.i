@@ -321,6 +321,9 @@ void mgba_close(void);
 
 
 
+
+
+
 typedef void (*void_fn_t)(void);
 
 enum states {START, INSTRUCTIONS, GAME, PAUSE, MENU, WIN};

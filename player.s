@@ -22,29 +22,31 @@ initializePlayer:
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	@ link register save eliminated.
-	mov	r2, #0
-	mov	r0, #16
-	mov	r1, #16
-	ldr	r3, .L4
-	str	fp, [sp, #-4]!
-	strb	r2, [r3, #28]
-	str	r2, [r3]
-	str	r2, [r3, #4]
+	mov	r1, #124
+	push	{r4, r5, fp}
 	mov	r2, #1
 	mov	fp, #0
-	str	r0, [r3, #16]
-	str	r1, [r3, #20]
 	mov	ip, #0
-	mov	r0, #10
-	mov	r1, #3
-	strb	r2, [r3, #44]
+	ldr	r3, .L4
+	str	r1, [r3]
+	mov	r1, #0
+	mov	r4, #16
+	mov	r5, #16
 	str	fp, [r3, #32]
 	str	ip, [r3, #36]
-	str	r0, [r3, #24]
-	str	r1, [r3, #40]
+	strb	r2, [r3, #44]
+	mov	ip, #100
+	mov	r0, #10
 	str	r2, [r3, #8]
 	str	r2, [r3, #12]
-	ldr	fp, [sp], #4
+	mov	r2, #3
+	strb	r1, [r3, #28]
+	str	r4, [r3, #16]
+	str	r5, [r3, #20]
+	str	ip, [r3, #4]
+	str	r0, [r3, #24]
+	str	r2, [r3, #40]
+	pop	{r4, r5, fp}
 	bx	lr
 .L5:
 	.align	2
@@ -79,12 +81,12 @@ updatePlayer:
 	add	r3, r0, r3, asr #1
 	add	r2, r0, #2
 	tst	r1, #64
-	mov	r8, r2
+	mov	r9, r2
 	str	lr, [r4, #32]
 	strb	lr, [r4, #28]
 	str	r3, [sp, #4]
 	add	r7, ip, #2
-	sub	r9, r5, #3
+	sub	r8, r5, #3
 	bne	.L9
 	mov	r3, #3
 	strb	r3, [r4, #28]
@@ -157,7 +159,7 @@ updatePlayer:
 	mov	r3, #512
 	ldr	r2, .L58+16
 	ldr	ip, .L58+20
-	add	r0, r9, r0
+	add	r0, r8, r0
 	mov	lr, pc
 	bx	ip
 	cmp	r0, #0
@@ -167,7 +169,7 @@ updatePlayer:
 	mov	r3, #512
 	ldr	r1, [sp, #4]
 	ldr	ip, .L58+20
-	add	r0, r9, r0
+	add	r0, r8, r0
 	mov	lr, pc
 	bx	ip
 	cmp	r0, #0
@@ -182,12 +184,13 @@ updatePlayer:
 	ldr	r1, [r4, #32]
 	ble	.L57
 .L30:
+	sub	r3, r8, r2
+	cmp	r3, #175
+	movle	r3, #0
+	movgt	r3, #1
 	cmp	r2, #512
-	movge	r0, #0
-	movlt	r0, #1
-	cmp	r3, #180
-	movle	r0, #0
-	cmp	r0, #0
+	movge	r3, #0
+	cmp	r3, #0
 	ldrne	r3, [r4, #8]
 	addne	r3, r3, r2
 	strne	r3, [r6]
@@ -246,7 +249,7 @@ updatePlayer:
 .L54:
 	ldr	r0, [r4, #8]
 	mov	r3, #512
-	mov	r1, r8
+	mov	r1, r9
 	ldr	r2, .L58+16
 	ldr	ip, .L58+20
 	sub	r0, r7, r0
@@ -274,11 +277,11 @@ updatePlayer:
 	b	.L9
 .L55:
 	ldr	r0, [r4, #8]
-	mov	r1, r8
+	mov	r1, r9
 	mov	r3, #512
 	ldr	r2, .L58+16
 	ldr	ip, .L58+20
-	add	r0, r9, r0
+	add	r0, r8, r0
 	mov	lr, pc
 	bx	ip
 	cmp	r0, #0
@@ -317,9 +320,9 @@ updatePlayer:
 .L10:
 	ldr	r1, [r4, #12]
 	mov	r3, #512
-	mov	r0, r9
+	mov	r0, r8
 	ldr	r2, .L58+16
-	sub	r1, r8, r1
+	sub	r1, r9, r1
 	mov	lr, pc
 	bx	r5
 	cmp	r0, #0
@@ -328,7 +331,7 @@ updatePlayer:
 	mov	r3, #512
 	ldr	r2, .L58+16
 	mov	r0, fp
-	sub	r1, r8, r1
+	sub	r1, r9, r1
 	mov	lr, pc
 	bx	r5
 	cmp	r0, #0
@@ -340,7 +343,7 @@ updatePlayer:
 .L16:
 	ldr	r1, [r4, #12]
 	mov	r3, #512
-	mov	r0, r9
+	mov	r0, r8
 	ldr	r2, .L58+16
 	ldr	ip, .L58+20
 	add	r1, r10, r1

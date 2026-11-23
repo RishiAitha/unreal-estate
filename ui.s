@@ -27,23 +27,23 @@ initializeUI:
 	ldr	r3, .L4
 	str	fp, [sp, #-4]!
 	mov	ip, #0
-	mov	fp, #176
-	mov	r2, #20
+	mov	fp, #192
+	mov	r2, #24
 	str	r0, [r3, #16]
 	str	r1, [r3, #20]
 	str	r0, [r3, #64]
 	str	r1, [r3, #68]
 	str	r0, [r3, #112]
 	str	r1, [r3, #116]
-	mov	r0, #176
+	mov	r0, #192
 	mov	r1, #64
 	stm	r3, {fp-ip}
 	strb	r2, [r3, #44]
-	mov	ip, #22
-	mov	r2, #21
+	mov	ip, #26
+	mov	r2, #25
 	str	r0, [r3, #48]
 	str	r1, [r3, #52]
-	mov	r0, #176
+	mov	r0, #192
 	mov	r1, #128
 	strb	ip, [r3, #140]
 	strb	r2, [r3, #92]

@@ -6,6 +6,9 @@
 
 
 
+
+
+
 typedef void (*void_fn_t)(void);
 
 enum states {START, INSTRUCTIONS, GAME, PAUSE, MENU, WIN};
@@ -430,7 +433,7 @@ extern const unsigned short spritesheetPal[256];
 # 15 "state.c" 2
 
 # 1 "player.h" 1
-# 10 "player.h"
+# 13 "player.h"
 void initializePlayer(void);
 void updatePlayer(void);
 void drawPlayer(void);
@@ -540,10 +543,13 @@ void initGame(void) {
         DMANow(3, collisionBGTiles, ((CB*) 0x6000000) + 2, 96 / 2);
         DMANow(3, collisionBGMap, ((SB*) 0x6000000), 8192 / 2);
 
+        hOff = 36;
+        vOff = 30;
+
         (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
         (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (3 << 14);
-        (*(volatile unsigned short*) 0x04000010) = 0;
-        (*(volatile unsigned short*) 0x04000012) = 0;
+        (*(volatile unsigned short*) 0x04000010) = hOff;
+        (*(volatile unsigned short*) 0x04000012) = vOff;
 
         initializePlayer();
 
@@ -578,13 +584,17 @@ void doGame(void) {
                     current_state = game_states[5];
                     hOff = 0;
                     vOff = 0;
-                    (*(volatile unsigned short*) 0x04000010) = 0;
-                    (*(volatile unsigned short*) 0x04000012) = 0;
+                    (*(volatile unsigned short*) 0x04000010) = hOff;
+                    (*(volatile unsigned short*) 0x04000012) = vOff;
                     hideSprites();
                     return;
                 }
             }
         }
+    }
+
+    if ((!(~(oldButtons) & ((1<<1))) && (~(buttons) & ((1<<1))))) {
+        mgba_printf("%d, %d, %d, %d", hOff, vOff, player.x, player.y);
     }
 
     (*(volatile unsigned short*) 0x04000010) = hOff;

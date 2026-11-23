@@ -92,7 +92,7 @@ void chooseCorrectHouse(void) {
 }
 
 void drawCorrectHouse(void) {
-    int startingOAMIndex = 26;
+    int startingOAMIndex = 23;
     for (int i = 0; i < HOUSES_COMPONENTS; i++) {
         shadowOAM[startingOAMIndex - i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(32 + (i * 32));
         shadowOAM[startingOAMIndex - i].attr1 = ATTR1_MEDIUM | ATTR1_X(208);

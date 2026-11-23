@@ -102,10 +102,13 @@ void initGame(void) {
         DMANow(3, collisionBGTiles, CHARBLOCK + 2, collisionBGTilesLen / 2);
         DMANow(3, collisionBGMap, SCREENBLOCK, collisionBGMapLen / 2);
 
+        hOff = STARTINGHOFF;
+        vOff = STARTINGVOFF;
+
         REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
         REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
-        REG_BG0HOFF = 0;
-        REG_BG0VOFF = 0;
+        REG_BG0HOFF = hOff;
+        REG_BG0VOFF = vOff;
 
         initializePlayer();
 
@@ -140,13 +143,17 @@ void doGame(void) {
                     current_state = game_states[5];
                     hOff = 0;
                     vOff = 0;
-                    REG_BG0HOFF = 0;
-                    REG_BG0VOFF = 0;
+                    REG_BG0HOFF = hOff;
+                    REG_BG0VOFF = vOff;
                     hideSprites();
                     return;
                 }
             }
         }
+    }
+
+    if (BUTTON_PRESSED(BUTTON_B)) {
+        mgba_printf("%d, %d, %d, %d", hOff, vOff, player.x, player.y);
     }
 
     REG_BG0HOFF = hOff;

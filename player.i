@@ -3,7 +3,7 @@
 # 0 "<command-line>"
 # 1 "player.c"
 # 1 "player.h" 1
-# 10 "player.h"
+# 13 "player.h"
 void initializePlayer(void);
 void updatePlayer(void);
 void drawPlayer(void);
@@ -1118,8 +1118,8 @@ _putchar_unlocked(int _c)
 Sprite player;
 
 void initializePlayer(void) {
-    player.x = 0;
-    player.y = 0;
+    player.x = 124;
+    player.y = 100;
     player.xVel = 1;
     player.yVel = 1;
     player.width = 16;
@@ -1189,7 +1189,7 @@ void updatePlayer(void) {
         if (hOff > 0) {
             hOff -= player.xVel;
         }
-    } else if ((player.x - hOff) > (240 * 3 / 4)) {
+    } else if ((rightX - hOff + 1) > (240 - 64)) {
         if (hOff < 512) {
             hOff += player.xVel;
         }

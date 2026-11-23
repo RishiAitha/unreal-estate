@@ -290,9 +290,9 @@ drawCorrectHouse:
 	add	r1, r1, #32
 	and	r3, r3, #1020
 	cmp	r1, #176
-	strh	ip, [r2, #208]	@ movhi
-	strh	lr, [r2, #210]	@ movhi
-	strh	r3, [r2, #212]	@ movhi
+	strh	ip, [r2, #184]	@ movhi
+	strh	lr, [r2, #186]	@ movhi
+	strh	r3, [r2, #188]	@ movhi
 	sub	r2, r2, #8
 	bne	.L31
 	ldr	lr, [sp], #4

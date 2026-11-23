@@ -9,8 +9,8 @@
 Sprite player;
 
 void initializePlayer(void) {
-    player.x = 0;
-    player.y = 0;
+    player.x = PLAYER_STARTINGX;
+    player.y = PLYAER_STARTINGY;
     player.xVel = 1;
     player.yVel = 1;
     player.width = 16;
@@ -80,7 +80,7 @@ void updatePlayer(void) {
         if (hOff > 0) {
             hOff -= player.xVel;
         }
-    } else if ((player.x - hOff) > (SCREENWIDTH * 3 / 4)) {
+    } else if ((rightX - hOff + 1) > (SCREENWIDTH - 64)) {
         if (hOff < 512) {
             hOff += player.xVel;
         }

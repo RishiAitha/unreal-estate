@@ -127,11 +127,11 @@ Sprite sidebarPanels[3];
 
 void initializeUI(void) {
     for (int i = 0; i < 3; i++) {
-        sidebarPanels[i].x = 176;
+        sidebarPanels[i].x = 192;
         sidebarPanels[i].y = (i * 64);
         sidebarPanels[i].width = 64;
         sidebarPanels[i].height = 64;
-        sidebarPanels[i].oamIndex = 20 + i;
+        sidebarPanels[i].oamIndex = 24 + i;
     }
 }
 

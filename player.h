@@ -7,6 +7,9 @@
 #define PLAYER_UMARGIN 2
 #define PLAYER_DMARGIN 2
 
+#define PLAYER_STARTINGX 124
+#define PLYAER_STARTINGY 100
+
 void initializePlayer(void);
 void updatePlayer(void);
 void drawPlayer(void);

@@ -1,6 +1,9 @@
 #ifndef STATE_H
 #define STATE_H
 
+#define STARTINGHOFF 36
+#define STARTINGVOFF 30
+
 typedef void (*void_fn_t)(void);
 
 enum states {START, INSTRUCTIONS, GAME, PAUSE, MENU, WIN};
