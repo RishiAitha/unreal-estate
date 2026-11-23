@@ -54,7 +54,7 @@ initializeHouses:
 	str	r1, [r2, #-184]
 	str	r3, [r7, #4]!
 	bne	.L3
-	mov	r3, #98
+	mov	r3, #123
 	mov	r10, #0
 	ldr	fp, .L13+8
 	add	r2, sp, #104
@@ -290,10 +290,10 @@ drawCorrectHouse:
 	add	r1, r1, #32
 	and	r3, r3, #1020
 	cmp	r1, #176
-	strh	ip, [r2]	@ movhi
-	strh	lr, [r2, #2]	@ movhi
-	strh	r3, [r2, #4]	@ movhi
-	add	r2, r2, #8
+	strh	ip, [r2, #208]	@ movhi
+	strh	lr, [r2, #210]	@ movhi
+	strh	r3, [r2, #212]	@ movhi
+	sub	r2, r2, #8
 	bne	.L31
 	ldr	lr, [sp], #4
 	bx	lr
@@ -302,7 +302,7 @@ drawCorrectHouse:
 .L34:
 	.word	.LANCHOR0
 	.word	houses+188
-	.word	shadowOAM+824
+	.word	shadowOAM
 	.word	-32560
 	.size	drawCorrectHouse, .-drawCorrectHouse
 	.global	correctHouse

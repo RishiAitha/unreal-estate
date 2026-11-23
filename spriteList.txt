@@ -1,5 +1,5 @@
 Pause Menu - 0
 Player - 1
-Sidebar Panels - 21 to 23
-Correct House Components - 24 to 27
-Houses - 28 to 128
+Sidebar Panels - 20 to 22
+Correct House Components - 23 to 26
+Houses - 27 to 128

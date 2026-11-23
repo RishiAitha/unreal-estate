@@ -10,7 +10,7 @@ void initializeUI(void) {
         sidebarPanels[i].y = (i * 64);
         sidebarPanels[i].width = 64;
         sidebarPanels[i].height = 64;
-        sidebarPanels[i].oamIndex = 107 + i;
+        sidebarPanels[i].oamIndex = 20 + i;
     }
 }
 

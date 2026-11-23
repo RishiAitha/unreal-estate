@@ -28,7 +28,7 @@ initializeUI:
 	str	fp, [sp, #-4]!
 	mov	ip, #0
 	mov	fp, #176
-	mov	r2, #107
+	mov	r2, #20
 	str	r0, [r3, #16]
 	str	r1, [r3, #20]
 	str	r0, [r3, #64]
@@ -39,8 +39,8 @@ initializeUI:
 	mov	r1, #64
 	stm	r3, {fp-ip}
 	strb	r2, [r3, #44]
-	mov	ip, #109
-	mov	r2, #108
+	mov	ip, #22
+	mov	r2, #21
 	str	r0, [r3, #48]
 	str	r1, [r3, #52]
 	mov	r0, #176

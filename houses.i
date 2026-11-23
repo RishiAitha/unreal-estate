@@ -1293,7 +1293,7 @@ House houses[25];
 int correctHouse;
 
 void initializeHouses(void) {
-    int oamIndex = 2 + (25 * 4);
+    int oamIndex = 27 + (25 * 4);
     int startX = 20;
     int startY = 24;
     int count = 0;
@@ -1362,10 +1362,10 @@ void chooseCorrectHouse(void) {
 }
 
 void drawCorrectHouse(void) {
-    int startingOAMIndex = 103;
+    int startingOAMIndex = 26;
     for (int i = 0; i < 4; i++) {
-        shadowOAM[startingOAMIndex + i].attr0 = (0<<13) | (0<<14) | ((32 + (i * 32)) & 0xFF);
-        shadowOAM[startingOAMIndex + i].attr1 = (2<<14) | ((208) & 0x1FF);
-        shadowOAM[startingOAMIndex + i].attr2 = (((((i * 4) + 6) * (32) + (houses[correctHouse].choices[i] * 4))) & 0x3FF) | (((0) & 0xF) <<12);
+        shadowOAM[startingOAMIndex - i].attr0 = (0<<13) | (0<<14) | ((32 + (i * 32)) & 0xFF);
+        shadowOAM[startingOAMIndex - i].attr1 = (2<<14) | ((208) & 0x1FF);
+        shadowOAM[startingOAMIndex - i].attr2 = (((((i * 4) + 6) * (32) + (houses[correctHouse].choices[i] * 4))) & 0x3FF) | (((0) & 0xF) <<12);
     }
 }
