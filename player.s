@@ -149,7 +149,7 @@ updatePlayer:
 	cmp	r2, #103
 	movle	r0, #1
 	movgt	r0, #0
-	cmp	r3, #140
+	cmp	r3, #124
 	movle	r0, #0
 	cmp	r0, #0
 	ldrne	r3, [r4, #12]
@@ -158,7 +158,7 @@ updatePlayer:
 	b	.L34
 .L31:
 	sub	r5, r5, r3
-	cmp	r5, #145
+	cmp	r5, #161
 	movgt	r5, #1
 	movle	r5, #0
 	cmp	r3, #71

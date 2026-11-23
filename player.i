@@ -1189,7 +1189,7 @@ void updatePlayer(void) {
         if (hOff > 0) {
             hOff -= player.xVel;
         }
-    } else if ((rightX - hOff + 1) > ((240 * 7 / 8) - 64)) {
+    } else if ((rightX - hOff + 1) > ((240 * 7 / 8) - 48)) {
         if (hOff < 72) {
             hOff += player.xVel;
         }
@@ -1199,7 +1199,7 @@ void updatePlayer(void) {
         if (vOff > 0) {
             vOff -= player.yVel;
         }
-    } else if ((player.y - vOff) > (160 * 7 / 8)) {
+    } else if ((player.y - vOff) > ((160 * 7 / 8) - 16)) {
         if (vOff < 104) {
             vOff += player.yVel;
         }
