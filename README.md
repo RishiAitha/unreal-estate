@@ -9,10 +9,13 @@
 - The player can find the correct house to bring up their score, and after increasing it enough, they win!
 - This means the theoretical game loop is functional.
     - However, I have much to do in terms of improving the score system and adding a timer.
-    - There are also quite a few bugs in the house displaying and other things.
-- This thanksgiving break (which I have left a little early for family commitment) is weird circumstances for me and my internet access will be limited, so I want to submit what I have but will continue to work on the project offline. By the time I am back and doing my demo, I should have much more done!
-    - Not 100% sure how grading works for M2 but as far as I remember it's based on the demo so I will focus on being ready by then since I will likely have submission issues for Monday.
-    - I will try my best to submit whenever I can and continue making progress though!
+- I created a sidebar to display the in-game UI.
+    - And modified the edge detection and screen shifting to account for that.
+- I fixed a lot of display bugs, did some sprite management, and cleaned up some code.
+- I adjusted player movement slightly as well.
+
+- Next, I plan on adding text display, setting up the three level state machine, and creating a more comprehensive score system that I've planned.
+    - I'd also like to add enemies to the gameplay.
 
 ### Milestone 1
 
