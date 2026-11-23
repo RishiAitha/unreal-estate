@@ -103,8 +103,8 @@ void drawCorrectHouse(void) {
         shadowOAM[startingOAMIndex - i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112 + ((i % 2) * 24));
         shadowOAM[startingOAMIndex - i].attr1 = ATTR1_MEDIUM | ATTR1_X(192 + ((i / 2) * 24));
         shadowOAM[startingOAMIndex - i].attr2 = ATTR2_TILEID(houses[correctHouse].choices[i] * 4, (i * 4) + 6) | ATTR2_PALROW(0);
-        shadowOAM[startingOAMIndex - i - 4].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112 + ((i % 2) * 24));
-        shadowOAM[startingOAMIndex - i - 4].attr1 = ATTR1_MEDIUM | ATTR1_X(192 + ((i / 2) * 24));
-        shadowOAM[startingOAMIndex - i - 4].attr2 = ATTR2_TILEID(0, 22) | ATTR2_PALROW(0);
     }
+    shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112);
+    shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr1 = ATTR1_LARGE | ATTR1_X(192);
+    shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr2 = ATTR2_TILEID(0, 22) | ATTR2_PALROW(0);
 }

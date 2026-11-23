@@ -868,9 +868,9 @@ extern long double strtold (const char *restrict, char **restrict);
 
 # 2 "houses.c" 2
 # 1 "houses.h" 1
-# 10 "houses.h"
+# 11 "houses.h"
 
-# 10 "houses.h"
+# 11 "houses.h"
 extern int correctHouse;
 
 void initializeHouses(void);
@@ -1373,8 +1373,8 @@ void drawCorrectHouse(void) {
         shadowOAM[startingOAMIndex - i].attr0 = (0<<13) | (0<<14) | ((112 + ((i % 2) * 24)) & 0xFF);
         shadowOAM[startingOAMIndex - i].attr1 = (2<<14) | ((192 + ((i / 2) * 24)) & 0x1FF);
         shadowOAM[startingOAMIndex - i].attr2 = (((((i * 4) + 6) * (32) + (houses[correctHouse].choices[i] * 4))) & 0x3FF) | (((0) & 0xF) <<12);
-        shadowOAM[startingOAMIndex - i - 4].attr0 = (0<<13) | (0<<14) | ((112 + ((i % 2) * 24)) & 0xFF);
-        shadowOAM[startingOAMIndex - i - 4].attr1 = (2<<14) | ((192 + ((i / 2) * 24)) & 0x1FF);
-        shadowOAM[startingOAMIndex - i - 4].attr2 = ((((22) * (32) + (0))) & 0x3FF) | (((0) & 0xF) <<12);
     }
+    shadowOAM[19].attr0 = (0<<13) | (0<<14) | ((112) & 0xFF);
+    shadowOAM[19].attr1 = (3<<14) | ((192) & 0x1FF);
+    shadowOAM[19].attr2 = ((((22) * (32) + (0))) & 0x3FF) | (((0) & 0xF) <<12);
 }

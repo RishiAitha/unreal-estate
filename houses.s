@@ -295,53 +295,55 @@ drawCorrectHouse:
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, r5, r6, lr}
-	mov	r0, #0
-	mov	r4, #704
-	ldr	r3, .L37
+	ldr	lr, .L37
+	mov	r1, #0
+	mov	r0, lr
+	ldr	r3, .L37+4
 	ldr	r3, [r3, #4]
-	ldr	ip, .L37+4
+	ldr	ip, .L37+8
 	add	r2, r3, r3, lsl #1
 	add	r3, r3, r2, lsl #2
-	ldr	r1, .L37+8
-	ldr	lr, .L37+12
+	ldr	r4, .L37+12
 	add	ip, ip, r3, lsl #4
 .L34:
-	bic	r3, r0, #1
-	add	r3, r3, r0, asr #1
-	lsl	r5, r0, #5
+	bic	r2, r1, #1
+	lsl	r3, r1, #5
 	ldr	r6, [ip, #4]!
-	lsl	r3, r3, #3
-	and	r2, r0, #1
-	add	r3, r3, #192
-	add	r5, r5, #48
-	add	r2, r2, r2, lsl #1
-	orr	r3, r3, lr
-	add	r5, r5, r6
+	and	r5, r1, #1
+	add	r2, r2, r1, asr #1
+	add	r3, r3, #48
+	add	r5, r5, r5, lsl #1
 	lsl	r2, r2, #3
-	lsl	r3, r3, #16
-	lsl	r5, r5, #2
-	add	r0, r0, #1
-	add	r2, r2, #112
-	lsr	r3, r3, #16
-	and	r5, r5, #1020
-	cmp	r0, #4
-	strh	r2, [r1, #184]	@ movhi
-	strh	r3, [r1, #186]	@ movhi
-	strh	r5, [r1, #188]	@ movhi
-	strh	r2, [r1, #152]	@ movhi
-	strh	r3, [r1, #154]	@ movhi
-	strh	r4, [r1, #156]	@ movhi
-	sub	r1, r1, #8
+	add	r3, r3, r6
+	lsl	r5, r5, #3
+	add	r2, r2, #192
+	lsl	r3, r3, #2
+	add	r1, r1, #1
+	add	r5, r5, #112
+	orr	r2, r2, r4
+	and	r3, r3, #1020
+	cmp	r1, #4
+	strh	r5, [r0, #184]	@ movhi
+	strh	r2, [r0, #186]	@ movhi
+	strh	r3, [r0, #188]	@ movhi
+	sub	r0, r0, #8
 	bne	.L34
+	mov	r2, #112
+	mov	r3, #704
+	ldr	r1, .L37+16
+	strh	r2, [lr, #152]	@ movhi
+	strh	r1, [lr, #154]	@ movhi
+	strh	r3, [lr, #156]	@ movhi
 	pop	{r4, r5, r6, lr}
 	bx	lr
 .L38:
 	.align	2
 .L37:
+	.word	shadowOAM
 	.word	.LANCHOR0
 	.word	houses+188
-	.word	shadowOAM
 	.word	-32768
+	.word	-16192
 	.size	drawCorrectHouse, .-drawCorrectHouse
 	.global	oldCorrectHouse
 	.global	correctHouse

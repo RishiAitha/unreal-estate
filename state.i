@@ -439,7 +439,7 @@ void updatePlayer(int);
 void drawPlayer(void);
 # 17 "state.c" 2
 # 1 "houses.h" 1
-# 10 "houses.h"
+# 11 "houses.h"
 extern int correctHouse;
 
 void initializeHouses(void);
