@@ -71,7 +71,7 @@ initializeHouses:
 	lsl	r8, r8, #4
 	lsl	r7, r7, #4
 	add	r8, r8, #24
-	add	r7, r7, #20
+	add	r7, r7, #24
 	stmib	sp, {r7, r8, r10, fp}
 	mov	r6, fp
 	add	r9, fp, #188
@@ -272,30 +272,46 @@ drawCorrectHouse:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	mov	r1, #48
+	push	{r4, r5, r6, lr}
+	mov	r0, #0
+	mov	r4, #704
 	ldr	r3, .L34
 	ldr	r3, [r3]
-	ldr	r0, .L34+4
-	add	ip, r3, r3, lsl #1
-	str	lr, [sp, #-4]!
-	add	r3, r3, ip, lsl #2
-	ldr	r2, .L34+8
+	ldr	ip, .L34+4
+	add	r2, r3, r3, lsl #1
+	add	r3, r3, r2, lsl #2
+	ldr	r1, .L34+8
 	ldr	lr, .L34+12
-	add	r0, r0, r3, lsl #4
+	add	ip, ip, r3, lsl #4
 .L31:
-	ldr	r3, [r0, #4]!
-	add	r3, r1, r3
-	sub	ip, r1, #16
-	lsl	r3, r3, #2
-	add	r1, r1, #32
-	and	r3, r3, #1020
-	cmp	r1, #176
-	strh	ip, [r2, #184]	@ movhi
-	strh	lr, [r2, #186]	@ movhi
-	strh	r3, [r2, #188]	@ movhi
-	sub	r2, r2, #8
+	bic	r3, r0, #1
+	add	r3, r3, r0, asr #1
+	lsl	r5, r0, #5
+	ldr	r6, [ip, #4]!
+	lsl	r3, r3, #3
+	and	r2, r0, #1
+	add	r3, r3, #192
+	add	r5, r5, #48
+	add	r2, r2, r2, lsl #1
+	orr	r3, r3, lr
+	add	r5, r5, r6
+	lsl	r2, r2, #3
+	lsl	r3, r3, #16
+	lsl	r5, r5, #2
+	add	r0, r0, #1
+	add	r2, r2, #112
+	lsr	r3, r3, #16
+	and	r5, r5, #1020
+	cmp	r0, #4
+	strh	r2, [r1, #184]	@ movhi
+	strh	r3, [r1, #186]	@ movhi
+	strh	r5, [r1, #188]	@ movhi
+	strh	r2, [r1, #152]	@ movhi
+	strh	r3, [r1, #154]	@ movhi
+	strh	r4, [r1, #156]	@ movhi
+	sub	r1, r1, #8
 	bne	.L31
-	ldr	lr, [sp], #4
+	pop	{r4, r5, r6, lr}
 	bx	lr
 .L35:
 	.align	2
@@ -303,7 +319,7 @@ drawCorrectHouse:
 	.word	.LANCHOR0
 	.word	houses+188
 	.word	shadowOAM
-	.word	-32560
+	.word	-32768
 	.size	drawCorrectHouse, .-drawCorrectHouse
 	.global	correctHouse
 	.global	houses

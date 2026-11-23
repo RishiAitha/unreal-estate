@@ -11,7 +11,7 @@ int correctHouse;
 
 void initializeHouses(void) {
     int oamIndex = HOUSES_STARTING_OAMINDEX + (HOUSES_COUNT * HOUSES_COMPONENTS);
-    int startX = 20;
+    int startX = 24;
     int startY = 24;
     int count = 0;
 
@@ -94,8 +94,11 @@ void chooseCorrectHouse(void) {
 void drawCorrectHouse(void) {
     int startingOAMIndex = 23;
     for (int i = 0; i < HOUSES_COMPONENTS; i++) {
-        shadowOAM[startingOAMIndex - i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(32 + (i * 32));
-        shadowOAM[startingOAMIndex - i].attr1 = ATTR1_MEDIUM | ATTR1_X(208);
+        shadowOAM[startingOAMIndex - i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112 + ((i % 2) * 24));
+        shadowOAM[startingOAMIndex - i].attr1 = ATTR1_MEDIUM | ATTR1_X(192 + ((i / 2) * 24));
         shadowOAM[startingOAMIndex - i].attr2 = ATTR2_TILEID(houses[correctHouse].choices[i] * 4, (i * 4) + 6) | ATTR2_PALROW(0);
+        shadowOAM[startingOAMIndex - i - 4].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112 + ((i % 2) * 24));
+        shadowOAM[startingOAMIndex - i - 4].attr1 = ATTR1_MEDIUM | ATTR1_X(192 + ((i / 2) * 24));
+        shadowOAM[startingOAMIndex - i - 4].attr2 = ATTR2_TILEID(0, 22) | ATTR2_PALROW(0);
     }
 }
