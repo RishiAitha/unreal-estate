@@ -324,6 +324,7 @@ void mgba_close(void);
 
 
 
+
 typedef void (*void_fn_t)(void);
 
 enum states {START, INSTRUCTIONS, GAME, PAUSE, MENU, WIN};
@@ -351,6 +352,12 @@ void driveStates(void);
 
 extern State game_states[6];
 extern State current_state;
+
+
+
+extern int timer;
+extern int score;
+extern int highScore;
 # 6 "main.c" 2
 # 1 "startBG.h" 1
 # 22 "startBG.h"

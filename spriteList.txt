@@ -1,11 +1,11 @@
 Pause Menu - 0
 Player - 1
 Enemies - 2 to 5
-Guess Feedback (Effect) - 6
-Score - 7 to 11
-Score Label - 12
-Popularity Gauge - 13 to 15
-Other - 16 to 18
+Timer - 6 to 8
+Guess Feedback (Effect) - 9
+Score - 10 to 14
+Score Label - 15
+Popularity Gauge (Multiplier) - 16 to 18
 Correct House Components - 19 to 23
 Sidebar Panels - 24 to 26
 Houses - 27 to 128

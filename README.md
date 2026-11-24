@@ -11,11 +11,15 @@
     - However, I have much to do in terms of improving the score system and adding a timer.
 - I created a sidebar to display the in-game UI.
     - And modified the edge detection and screen shifting to account for that.
+- I also set up a sprite-based text system to show the score, since I can't use tilemap editing for it or the houses will cover it up.
+- I made a timer that ticks down so you can try and find as many as possible within the limit and a high score gets saved at the end.
 - I fixed a lot of display bugs, did some sprite management, and cleaned up some code.
 - I adjusted player movement slightly as well.
 
-- Next, I plan on adding text display, setting up the three level state machine, and creating a more comprehensive score system that I've planned.
-    - I'd also like to add enemies to the gameplay.
+- I've found that identifying the houses is actually relatively challenging (of course the sprites are bad now) and it is interesting to try and keep track of all the different designs throughout the level! So hopefully I'm off to a good start here.
+
+- Next, I plan on making a more comprehensive score system I've designed, setting up the three level state machine, and creating menus and dialogue display.
+    - I'd also like to add enemies to the gameplay since it can be a little boring to just drive around.
 
 ### Milestone 1
 

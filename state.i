@@ -9,6 +9,7 @@
 
 
 
+
 typedef void (*void_fn_t)(void);
 
 enum states {START, INSTRUCTIONS, GAME, PAUSE, MENU, WIN};
@@ -36,6 +37,12 @@ void driveStates(void);
 
 extern State game_states[6];
 extern State current_state;
+
+
+
+extern int timer;
+extern int score;
+extern int highScore;
 # 2 "state.c" 2
 # 1 "mode0.h" 1
 
@@ -145,6 +152,12 @@ extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];
 # 4 "state.c" 2
+# 1 "text.h" 1
+
+
+
+void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
+# 5 "state.c" 2
 # 1 "print.h" 1
 # 25 "print.h"
 # 1 "/opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/include/stdint.h" 1 3 4
@@ -354,7 +367,7 @@ void mgba_printf_level(int level, const char* ptr, ...);
 void mgba_printf(const char* string, ...);
 void mgba_break(void);
 void mgba_close(void);
-# 5 "state.c" 2
+# 6 "state.c" 2
 
 # 1 "startBG.h" 1
 # 22 "startBG.h"
@@ -365,7 +378,7 @@ extern const unsigned short startBGMap[1024];
 
 
 extern const unsigned short startBGPal[256];
-# 7 "state.c" 2
+# 8 "state.c" 2
 # 1 "instructionsBG.h" 1
 # 22 "instructionsBG.h"
 extern const unsigned short instructionsBGTiles[2128];
@@ -375,7 +388,7 @@ extern const unsigned short instructionsBGMap[1024];
 
 
 extern const unsigned short instructionsBGPal[256];
-# 8 "state.c" 2
+# 9 "state.c" 2
 # 1 "gameBG.h" 1
 # 22 "gameBG.h"
 extern const unsigned short gameBGTiles[464];
@@ -385,17 +398,17 @@ extern const unsigned short gameBGMap[1024];
 
 
 extern const unsigned short gameBGPal[256];
-# 9 "state.c" 2
+# 10 "state.c" 2
 # 1 "winBG.h" 1
 # 22 "winBG.h"
-extern const unsigned short winBGTiles[272];
+extern const unsigned short winBGTiles[464];
 
 
 extern const unsigned short winBGMap[1024];
 
 
 extern const unsigned short winBGPal[256];
-# 10 "state.c" 2
+# 11 "state.c" 2
 # 1 "collisionBG.h" 1
 # 22 "collisionBG.h"
 extern const unsigned short collisionBGTiles[48];
@@ -405,14 +418,14 @@ extern const unsigned short collisionBGMap[4096];
 
 
 extern const unsigned short collisionBGPal[256];
-# 11 "state.c" 2
+# 12 "state.c" 2
 # 1 "gameCollisionMap.h" 1
 # 21 "gameCollisionMap.h"
 extern const unsigned short gameCollisionMapBitmap[131072];
 
 
 extern const unsigned short gameCollisionMapPal[256];
-# 12 "state.c" 2
+# 13 "state.c" 2
 # 1 "overlayBG.h" 1
 # 22 "overlayBG.h"
 extern const unsigned short overlayBGTiles[32];
@@ -422,7 +435,7 @@ extern const unsigned short overlayBGMap[1024];
 
 
 extern const unsigned short overlayBGPal[256];
-# 13 "state.c" 2
+# 14 "state.c" 2
 
 # 1 "spritesheet.h" 1
 # 21 "spritesheet.h"
@@ -430,14 +443,14 @@ extern const unsigned short spritesheetTiles[16384];
 
 
 extern const unsigned short spritesheetPal[256];
-# 15 "state.c" 2
+# 16 "state.c" 2
 
 # 1 "player.h" 1
 # 15 "player.h"
 void initializePlayer(void);
 void updatePlayer(int);
 void drawPlayer(void);
-# 17 "state.c" 2
+# 18 "state.c" 2
 # 1 "houses.h" 1
 # 11 "houses.h"
 extern int correctHouse;
@@ -448,7 +461,7 @@ void drawHouses(void);
 
 void chooseCorrectHouse(void);
 void drawCorrectHouse(void);
-# 18 "state.c" 2
+# 19 "state.c" 2
 # 1 "ui.h" 1
 
 
@@ -456,7 +469,7 @@ void drawCorrectHouse(void);
 void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
-# 19 "state.c" 2
+# 20 "state.c" 2
 
 
 
@@ -476,10 +489,13 @@ State current_state = {START, 0, initStart, doStart};
 int fromPause = 0;
 
 
-int score = 0;
+int score;
+int highScore = 0;
+int timer;
 
 
 int playerDelay = 0;
+int timerDelay = 0;
 
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
@@ -554,11 +570,17 @@ void initGame(void) {
         (*(volatile unsigned short*) 0x04000010) = hOff;
         (*(volatile unsigned short*) 0x04000012) = vOff;
 
+        score = 0;
+        timer = 60;
+
         initializePlayer();
 
         initializeHouses();
 
         initializeUI();
+
+        drawNumberSprites(192, 0, 6, 10, 3);
+        drawNumberSprites(192, 8, score, 10, 5);
     }
 }
 
@@ -581,17 +603,6 @@ void doGame(void) {
             if (chosenHouse == correctHouse) {
                 score++;
                 chooseCorrectHouse();
-
-                if (score > 10) {
-                    current_state.initialized = 0;
-                    current_state = game_states[5];
-                    hOff = 0;
-                    vOff = 0;
-                    (*(volatile unsigned short*) 0x04000010) = hOff;
-                    (*(volatile unsigned short*) 0x04000012) = vOff;
-                    hideSprites();
-                    return;
-                }
             }
         }
     }
@@ -599,9 +610,28 @@ void doGame(void) {
     drawPlayer();
     drawHouses();
     drawUI();
+    drawNumberSprites(192, 0, timer, 6, 3);
+    drawNumberSprites(192, 8, score, 10, 5);
     drawCorrectHouse();
 
+    if (timerDelay == 60 - 1) {
+        timer--;
+    }
+
+    if (timer < 0) {
+        current_state.initialized = 0;
+        current_state = game_states[5];
+        hOff = 0;
+        vOff = 0;
+        (*(volatile unsigned short*) 0x04000010) = hOff;
+        (*(volatile unsigned short*) 0x04000012) = vOff;
+        hideSprites();
+        highScore = score;
+        return;
+    }
+
     playerDelay = (playerDelay + 1) % 2;
+    timerDelay = (timerDelay + 1) % 60;
 
     waitForVBlank();
 
@@ -642,11 +672,13 @@ void doMenu(void) {
 
 void initWin(void) {
     DMANow(3, winBGPal, ((unsigned short *)0x5000000), 512 / 2);
-    DMANow(3, winBGTiles, ((CB*) 0x6000000) + 2, 544 / 2);
+    DMANow(3, winBGTiles, ((CB*) 0x6000000) + 2, 928 / 2);
     DMANow(3, winBGMap, ((SB*) 0x6000000), 2048 / 2);
     hideSprites();
 
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
+
+    drawNumberSprites(100, 90, highScore, 10, 5);
 
     waitForVBlank();
 

@@ -1,6 +1,7 @@
 #include "state.h"
 #include "mode0.h"
 #include "sprites.h"
+#include "text.h"
 #include "print.h"
 
 #include "startBG.h"
@@ -35,10 +36,13 @@ State current_state = {START, 0, initStart, doStart};
 int fromPause = 0;
 
 // Game Management
-int score = 0;
+int score;
+int highScore = 0;
+int timer;
 
 // Fixed Point Delays
 int playerDelay = 0;
+int timerDelay = 0;
 
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
@@ -113,11 +117,17 @@ void initGame(void) {
         REG_BG0HOFF = hOff;
         REG_BG0VOFF = vOff;
 
+        score = 0;
+        timer = LEVEL_TIMER;
+
         initializePlayer();
 
         initializeHouses();
 
         initializeUI();
+
+        drawNumberSprites(192, 0, 6, 10, 3);
+        drawNumberSprites(192, 8, score, 10, 5);
     }
 }
 
@@ -140,17 +150,6 @@ void doGame(void) {
             if (chosenHouse == correctHouse) {
                 score++;
                 chooseCorrectHouse();
-
-                if (score > 10) {
-                    current_state.initialized = 0;
-                    current_state = game_states[5];
-                    hOff = 0;
-                    vOff = 0;
-                    REG_BG0HOFF = hOff;
-                    REG_BG0VOFF = vOff;
-                    hideSprites();
-                    return;
-                }
             }
         }
     }
@@ -158,9 +157,28 @@ void doGame(void) {
     drawPlayer();
     drawHouses();
     drawUI();
+    drawNumberSprites(192, 0, timer, 6, 3);
+    drawNumberSprites(192, 8, score, 10, 5);
     drawCorrectHouse();
 
+    if (timerDelay == SECOND_FRAMES - 1) {
+        timer--;
+    }
+
+    if (timer < 0) {
+        current_state.initialized = 0;
+        current_state = game_states[5];
+        hOff = 0;
+        vOff = 0;
+        REG_BG0HOFF = hOff;
+        REG_BG0VOFF = vOff;
+        hideSprites();
+        highScore = score;
+        return;
+    }
+
     playerDelay = (playerDelay + 1) % 2;
+    timerDelay = (timerDelay + 1) % 60;
 
     waitForVBlank();
 
@@ -206,6 +224,8 @@ void initWin(void) {
     hideSprites();
 
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
+
+    drawNumberSprites(100, 90, highScore, 10, 5);
 
     waitForVBlank();
 

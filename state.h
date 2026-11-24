@@ -3,6 +3,7 @@
 
 #define STARTINGHOFF 36
 #define STARTINGVOFF 52
+#define SECOND_FRAMES 60
 
 typedef void (*void_fn_t)(void);
 
@@ -31,5 +32,11 @@ void driveStates(void);
 
 extern State game_states[6];
 extern State current_state;
+
+#define LEVEL_TIMER 60
+
+extern int timer;
+extern int score;
+extern int highScore;
 
 #endif
