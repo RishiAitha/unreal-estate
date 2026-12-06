@@ -53,17 +53,18 @@ drawHouses:
 	lsr	r2, r2, #23
 	mvn	r2, r2, lsl #17
 	mvn	r2, r2, lsr #17
-	ldr	r10, [r9]
-	add	r10, r0, r10
-	sub	r1, r1, r8
-	lsl	r10, r10, #2
+	sub	r10, r1, r8
+	ldr	r1, [r9]
+	add	r1, r0, r1
+	lsl	r1, r1, #2
+	and	r1, r1, #1020
 	add	fp, r6, ip, lsl #3
-	and	r1, r1, #255
+	and	r10, r10, #255
 	lsl	ip, ip, #3
-	and	r10, r10, #1020
-	strh	r1, [r6, ip]	@ movhi
+	orr	r1, r1, #4096
+	strh	r10, [r6, ip]	@ movhi
 	strh	r2, [fp, #2]	@ movhi
-	strh	r10, [fp, #4]	@ movhi
+	strh	r1, [fp, #4]	@ movhi
 .L5:
 	add	r0, r0, #32
 	cmp	r0, #176
@@ -149,15 +150,26 @@ initializeHouses:
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
 	mov	r6, #231
-	mov	r4, #1
+	mov	r5, #1
 	sub	sp, sp, #212
-	ldr	r5, .L31
+	ldr	r4, .L31
+	mov	r2, #32
+	mov	r1, #0
+	add	r0, sp, #24
+	mov	lr, pc
+	bx	r4
+	mov	r2, #100
+	mov	r1, #0
+	add	r0, sp, #108
+	mov	lr, pc
+	bx	r4
+	ldr	r4, .L31+4
 	add	r7, sp, #104
 .L22:
-	ldr	r3, .L31+4
+	ldr	r3, .L31+8
 	mov	lr, pc
 	bx	r3
-	smull	r3, r2, r5, r0
+	smull	r3, r2, r4, r0
 	asr	r3, r0, #31
 	add	r2, r2, r0
 	rsb	r3, r3, r2, asr #7
@@ -171,7 +183,7 @@ initializeHouses:
 	add	r2, r1, r2, lsl #2
 	ldr	r1, [r2, #-184]
 	and	r0, r3, #31
-	lsl	ip, r4, r0
+	lsl	ip, r5, r0
 	ands	r0, r1, ip, asr r0
 	movne	r3, r6
 	add	r6, r6, #1
@@ -182,10 +194,10 @@ initializeHouses:
 	bne	.L22
 	mov	r3, #123
 	mov	r10, #0
-	ldr	fp, .L31+8
+	ldr	fp, .L31+12
 	add	r2, sp, #104
 .L24:
-	ldr	r1, .L31+12
+	ldr	r1, .L31+16
 	umull	r0, r1, r10, r1
 	bic	r7, r1, #3
 	add	r7, r7, r1, lsr #2
@@ -198,15 +210,16 @@ initializeHouses:
 	lsl	r7, r7, #4
 	add	r8, r8, #24
 	add	r7, r7, #24
-	stmib	sp, {r7, r8, r10, fp}
 	mov	r6, fp
+	stmib	sp, {r7, r8, r10}
+	str	fp, [sp, #20]
 	add	r9, fp, #188
-	mov	r4, #256
-	mov	fp, r0
+	mov	r5, #256
 	mov	r8, r3
-	add	r5, r3, #4
-	str	r2, [sp, #20]
-	and	r5, r5, #255
+	mov	fp, r0
+	add	r4, r3, #4
+	str	r2, [sp, #16]
+	and	r4, r4, #255
 .L23:
 	mov	ip, r6
 	ldmia	ip!, {r0, r1, r2, r3}
@@ -226,47 +239,47 @@ initializeHouses:
 	str	r3, [sp, #76]
 	ldm	ip, {r0, r1, r2, r3}
 	stm	lr, {r0, r1, r2, r3}
-	strb	r5, [sp, #100]
+	strb	r4, [sp, #100]
 	ldmia	r10!, {r0, r1, r2, r3}
 	stmia	r7!, {r0, r1, r2, r3}
 	ldmia	r10!, {r0, r1, r2, r3}
-	cmp	r4, #0
+	cmp	r5, #0
 	stmia	r7!, {r0, r1, r2, r3}
-	addlt	r4, r4, #3
+	addlt	r5, r5, #3
 	ldm	lr, {r0, r1, r2, r3}
-	asr	r4, r4, #2
+	asr	r5, r5, #2
 	stm	ip, {r0, r1, r2, r3}
 	mov	r0, fp
-	mov	r1, r4
-	ldr	r3, .L31+16
+	mov	r1, r5
+	ldr	r3, .L31+20
 	mov	lr, pc
 	bx	r3
-	sub	r5, r5, #1
-	and	r5, r5, #255
-	cmp	r8, r5
+	sub	r4, r4, #1
+	and	r4, r4, #255
+	cmp	r4, r8
 	mov	fp, r1
 	str	r0, [r9, #4]!
 	add	r6, r6, #48
 	bne	.L23
-	add	r10, sp, #12
-	ldm	r10, {r10, fp}
+	ldr	r10, [sp, #12]
+	add	r2, sp, #16
+	ldm	r2, {r2, fp}
 	add	r10, r10, #1
-	sub	r3, r8, #4
+	sub	r4, r4, #4
 	cmp	r10, #25
-	ldr	r2, [sp, #20]
 	add	fp, fp, #208
-	and	r3, r3, #255
+	and	r3, r4, #255
 	bne	.L24
-	ldr	r3, .L31+4
+	ldr	r3, .L31+8
 	mov	lr, pc
 	bx	r3
-	ldr	r2, .L31+20
+	ldr	r2, .L31+24
 	smull	r3, r2, r0, r2
 	asr	r3, r0, #31
 	rsb	r3, r3, r2, asr #3
 	add	r3, r3, r3, lsl #2
 	add	r3, r3, r3, lsl #2
-	ldr	r1, .L31+24
+	ldr	r1, .L31+28
 	sub	r3, r0, r3
 	sub	r3, r3, #1
 	str	r3, [r1, #4]
@@ -277,6 +290,7 @@ initializeHouses:
 .L32:
 	.align	2
 .L31:
+	.word	memset
 	.word	-2139062143
 	.word	rand
 	.word	houses
@@ -306,22 +320,23 @@ drawCorrectHouse:
 	ldr	r4, .L37+12
 	add	ip, ip, r3, lsl #4
 .L34:
-	bic	r2, r1, #1
 	lsl	r3, r1, #5
 	ldr	r6, [ip, #4]!
+	bic	r2, r1, #1
+	add	r3, r3, #48
 	and	r5, r1, #1
 	add	r2, r2, r1, asr #1
-	add	r3, r3, #48
+	add	r3, r3, r6
 	add	r5, r5, r5, lsl #1
 	lsl	r2, r2, #3
-	add	r3, r3, r6
+	lsl	r3, r3, #2
 	lsl	r5, r5, #3
 	add	r2, r2, #192
-	lsl	r3, r3, #2
+	and	r3, r3, #1020
 	add	r1, r1, #1
 	add	r5, r5, #112
 	orr	r2, r2, r4
-	and	r3, r3, #1020
+	orr	r3, r3, #4096
 	cmp	r1, #4
 	strh	r5, [r0, #184]	@ movhi
 	strh	r2, [r0, #186]	@ movhi
@@ -329,7 +344,7 @@ drawCorrectHouse:
 	sub	r0, r0, #8
 	bne	.L34
 	mov	r2, #112
-	mov	r3, #704
+	mov	r3, #4800
 	ldr	r1, .L37+16
 	strh	r2, [lr, #152]	@ movhi
 	strh	r1, [lr, #154]	@ movhi

@@ -411,7 +411,7 @@ extern const unsigned short winBGPal[256];
 # 11 "state.c" 2
 # 1 "collisionBG.h" 1
 # 22 "collisionBG.h"
-extern const unsigned short collisionBGTiles[48];
+extern const unsigned short collisionBGTiles[64];
 
 
 extern const unsigned short collisionBGMap[4096];
@@ -559,7 +559,7 @@ void initGame(void) {
 
 
         DMANow(3, collisionBGPal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, collisionBGTiles, ((CB*) 0x6000000) + 2, 96 / 2);
+        DMANow(3, collisionBGTiles, ((CB*) 0x6000000) + 2, 128 / 2);
         DMANow(3, collisionBGMap, ((SB*) 0x6000000), 8192 / 2);
 
         hOff = 36;

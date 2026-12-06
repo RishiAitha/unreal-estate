@@ -23,7 +23,7 @@ collisionBGPal:
 	.short	0
 	.short	32767
 	.short	992
-	.short	0
+	.short	17901
 	.short	0
 	.short	0
 	.short	0
@@ -378,103 +378,32 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -482,11 +411,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -494,11 +443,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -506,26 +475,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
@@ -570,97 +544,26 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
@@ -668,11 +571,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -680,11 +603,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -692,197 +635,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
+	.short	2
 	.short	2
 	.short	1
 	.short	1
 	.short	1
-	.short	1
-	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
 	.short	1
-	.short	1
-	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
 	.short	1
-	.short	1
-	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
 	.short	1
-	.short	1
-	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -890,26 +667,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
@@ -954,97 +736,26 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
@@ -1052,11 +763,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -1064,11 +795,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -1076,44 +827,63 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
@@ -1146,97 +916,38 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
-	.short	1
-	.short	1
-	.short	1
-	.short	0
-	.short	0
-	.short	0
 	.short	1
 	.short	1
 	.short	1
@@ -1244,11 +955,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -1256,11 +987,31 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
 	.short	1
+	.short	2
+	.short	2
+	.short	2
 	.short	1
 	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
 	.short	2
 	.short	1
 	.short	1
@@ -1268,6 +1019,255 @@ collisionBGMap:
 	.short	1
 	.short	1
 	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	2
+	.short	2
+	.short	2
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	1
+	.short	3
 	.short	1
 	.short	1
 	.short	1
@@ -4376,7 +4376,7 @@ collisionBGMap:
 	.short	0
 	.short	0
 	.type	collisionBGTiles, %object
-	.size	collisionBGTiles, 96
+	.size	collisionBGTiles, 128
 collisionBGTiles:
 	.short	0
 	.short	0
@@ -4410,6 +4410,22 @@ collisionBGTiles:
 	.short	4369
 	.short	4369
 	.short	4369
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
+	.short	13107
 	.short	8738
 	.short	8738
 	.short	8738

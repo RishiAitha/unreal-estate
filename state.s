@@ -680,7 +680,7 @@ initGame:
 	mov	r6, ip
 	mov	lr, pc
 	bx	ip
-	mov	r3, #48
+	mov	r3, #64
 	mov	r0, #3
 	ldr	r2, .L99+12
 	ldr	r1, .L99+16

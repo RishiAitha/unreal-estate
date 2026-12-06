@@ -30,7 +30,16 @@ void initializeHouses(void) {
     // range = 255, size = 20
     // not sure if the bitset is the smartest way to do this but its fun
     int bitset[HOUSES_POSSIBILITIES / 32];
+
+    for (int i = 0; i < HOUSES_POSSIBILITIES / 32; i++) {
+        bitset[i] = 0;
+    }
+
     int houseChoices[HOUSES_COUNT];
+
+    for (int i = 0; i < HOUSES_COUNT; i++) {
+        houseChoices[i] = 0;
+    }
     
     int houseIndex = 0;
     for (int i = HOUSES_POSSIBILITIES - HOUSES_COUNT; i < HOUSES_POSSIBILITIES; i++) {
@@ -83,7 +92,7 @@ void drawHouses(void) {
             } else {
                 shadowOAM[component.oamIndex].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(component.y - vOff);
                 shadowOAM[component.oamIndex].attr1 = ATTR1_MEDIUM | ATTR1_X(component.x - hOff);
-                shadowOAM[component.oamIndex].attr2 = ATTR2_TILEID(houses[i].choices[j] * 4, (j * 4) + 6) | ATTR2_PALROW(0);
+                shadowOAM[component.oamIndex].attr2 = ATTR2_TILEID(houses[i].choices[j] * 4, (j * 4) + 6) | ATTR2_PALROW(1);
             }
         }
     }
@@ -102,9 +111,9 @@ void drawCorrectHouse(void) {
     for (int i = 0; i < HOUSES_COMPONENTS; i++) {
         shadowOAM[startingOAMIndex - i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112 + ((i % 2) * 24));
         shadowOAM[startingOAMIndex - i].attr1 = ATTR1_MEDIUM | ATTR1_X(192 + ((i / 2) * 24));
-        shadowOAM[startingOAMIndex - i].attr2 = ATTR2_TILEID(houses[correctHouse].choices[i] * 4, (i * 4) + 6) | ATTR2_PALROW(0);
+        shadowOAM[startingOAMIndex - i].attr2 = ATTR2_TILEID(houses[correctHouse].choices[i] * 4, (i * 4) + 6) | ATTR2_PALROW(1);
     }
     shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112);
     shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr1 = ATTR1_LARGE | ATTR1_X(192);
-    shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr2 = ATTR2_TILEID(0, 22) | ATTR2_PALROW(0);
+    shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr2 = ATTR2_TILEID(0, 22) | ATTR2_PALROW(1);
 }
