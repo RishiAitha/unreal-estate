@@ -389,16 +389,6 @@ extern const unsigned short instructionsBGMap[1024];
 
 extern const unsigned short instructionsBGPal[256];
 # 9 "state.c" 2
-# 1 "gameBG.h" 1
-# 22 "gameBG.h"
-extern const unsigned short gameBGTiles[464];
-
-
-extern const unsigned short gameBGMap[1024];
-
-
-extern const unsigned short gameBGPal[256];
-# 10 "state.c" 2
 # 1 "winBG.h" 1
 # 22 "winBG.h"
 extern const unsigned short winBGTiles[464];
@@ -408,34 +398,24 @@ extern const unsigned short winBGMap[1024];
 
 
 extern const unsigned short winBGPal[256];
+# 10 "state.c" 2
+# 1 "level1BG.h" 1
+# 22 "level1BG.h"
+extern const unsigned short level1BGTiles[240];
+
+
+extern const unsigned short level1BGMap[4096];
+
+
+extern const unsigned short level1BGPal[256];
 # 11 "state.c" 2
-# 1 "collisionBG.h" 1
-# 22 "collisionBG.h"
-extern const unsigned short collisionBGTiles[64];
-
-
-extern const unsigned short collisionBGMap[4096];
-
-
-extern const unsigned short collisionBGPal[256];
-# 12 "state.c" 2
 # 1 "gameCollisionMap.h" 1
 # 21 "gameCollisionMap.h"
 extern const unsigned short gameCollisionMapBitmap[131072];
 
 
 extern const unsigned short gameCollisionMapPal[256];
-# 13 "state.c" 2
-# 1 "overlayBG.h" 1
-# 22 "overlayBG.h"
-extern const unsigned short overlayBGTiles[32];
-
-
-extern const unsigned short overlayBGMap[1024];
-
-
-extern const unsigned short overlayBGPal[256];
-# 14 "state.c" 2
+# 12 "state.c" 2
 
 # 1 "spritesheet.h" 1
 # 21 "spritesheet.h"
@@ -443,14 +423,14 @@ extern const unsigned short spritesheetTiles[16384];
 
 
 extern const unsigned short spritesheetPal[256];
-# 16 "state.c" 2
+# 14 "state.c" 2
 
 # 1 "player.h" 1
 # 15 "player.h"
 void initializePlayer(void);
 void updatePlayer(int);
 void drawPlayer(void);
-# 18 "state.c" 2
+# 16 "state.c" 2
 # 1 "houses.h" 1
 # 11 "houses.h"
 extern int correctHouse;
@@ -461,7 +441,7 @@ void drawHouses(void);
 
 void chooseCorrectHouse(void);
 void drawCorrectHouse(void);
-# 19 "state.c" 2
+# 17 "state.c" 2
 # 1 "ui.h" 1
 
 
@@ -469,7 +449,7 @@ void drawCorrectHouse(void);
 void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
-# 20 "state.c" 2
+# 18 "state.c" 2
 
 
 
@@ -554,13 +534,9 @@ void doInstructions(void) {
 
 void initGame(void) {
     if (!fromPause) {
-
-
-
-
-        DMANow(3, collisionBGPal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, collisionBGTiles, ((CB*) 0x6000000) + 2, 128 / 2);
-        DMANow(3, collisionBGMap, ((SB*) 0x6000000), 8192 / 2);
+        DMANow(3, level1BGPal, ((unsigned short *)0x5000000), 512 / 2);
+        DMANow(3, level1BGTiles, ((CB*) 0x6000000) + 2, 480 / 2);
+        DMANow(3, level1BGMap, ((SB*) 0x6000000), 8192 / 2);
 
         hOff = 36;
         vOff = 52;

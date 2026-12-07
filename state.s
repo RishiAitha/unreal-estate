@@ -680,7 +680,7 @@ initGame:
 	mov	r6, ip
 	mov	lr, pc
 	bx	ip
-	mov	r3, #64
+	mov	r3, #240
 	mov	r0, #3
 	ldr	r2, .L99+12
 	ldr	r1, .L99+16
@@ -743,10 +743,10 @@ initGame:
 .L99:
 	.word	.LANCHOR1
 	.word	DMANow
-	.word	collisionBGPal
+	.word	level1BGPal
 	.word	100696064
-	.word	collisionBGTiles
-	.word	collisionBGMap
+	.word	level1BGTiles
+	.word	level1BGMap
 	.word	hOff
 	.word	vOff
 	.word	-16376

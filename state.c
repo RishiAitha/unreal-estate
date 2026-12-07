@@ -6,11 +6,9 @@
 
 #include "startBG.h"
 #include "instructionsBG.h"
-#include "gameBG.h"
 #include "winBG.h"
-#include "collisionBG.h"
+#include "level1BG.h"
 #include "gameCollisionMap.h"
-#include "overlayBG.h"
 
 #include "spritesheet.h"
 
@@ -101,13 +99,9 @@ void doInstructions(void) {
 
 void initGame(void) {
     if (!fromPause) {
-        // DMANow(3, gameBGPal, BG_PALETTE, gameBGPalLen / 2);
-        // DMANow(3, gameBGTiles, CHARBLOCK + 2, gameBGTilesLen / 2);
-        // DMANow(3, gameBGMap, SCREENBLOCK, gameBGMapLen / 2);
-
-        DMANow(3, collisionBGPal, BG_PALETTE, collisionBGPalLen / 2);
-        DMANow(3, collisionBGTiles, CHARBLOCK + 2, collisionBGTilesLen / 2);
-        DMANow(3, collisionBGMap, SCREENBLOCK, collisionBGMapLen / 2);
+        DMANow(3, level1BGPal, BG_PALETTE, level1BGPalLen / 2);
+        DMANow(3, level1BGTiles, CHARBLOCK + 2, level1BGTilesLen / 2);
+        DMANow(3, level1BGMap, SCREENBLOCK, level1BGMapLen / 2);
 
         hOff = STARTINGHOFF;
         vOff = STARTINGVOFF;
