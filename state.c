@@ -5,6 +5,7 @@
 #include "print.h"
 
 #include "startBG.h"
+#include "startBG1.h"
 #include "instructionsBG.h"
 #include "winBG.h"
 #include "level1BG.h"
@@ -41,6 +42,8 @@ int timer;
 // Fixed Point Delays
 int playerDelay = 0;
 int timerDelay = 0;
+int bgShiftDelay = 0;
+int bg1hOff = 0;
 
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
@@ -51,11 +54,17 @@ void driveStates(void) {
 }
 
 void initStart(void) {
+    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
+
     DMANow(3, startBGPal, BG_PALETTE, startBGPalLen / 2);
     DMANow(3, startBGTiles, CHARBLOCK + 2, startBGTilesLen / 2);
     DMANow(3, startBGMap, SCREENBLOCK, startBGMapLen / 2);
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
     
+    DMANow(3, startBG1Tiles, CHARBLOCK + 3, startBG1TilesLen / 2);
+    DMANow(3, startBG1Map, SCREENBLOCK + 1, startBG1MapLen / 2);
+    REG_BG1CNT = BG_CHARBLOCK(3) | BG_SCREENBLOCK(1) | BG_SIZE_SMALL;
+
     DMANow(3, spritesheetPal, SPRITE_PAL, spritesheetPalLen / 2);
     DMANow(3, spritesheetTiles, CHARBLOCK + 4, spritesheetTilesLen / 2);
     
@@ -75,9 +84,22 @@ void doStart(void) {
         current_state.initialized = 0;
         current_state = game_states[1];
     }
+
+    if (bgShiftDelay == SECOND_FRAMES * 20) {
+        bg1hOff += 1;
+        bgShiftDelay = 0;
+    }
+    if (bg1hOff >= 255) {
+        bg1hOff = 0;
+    }
+    bgShiftDelay++;
+
+    REG_BG1HOFF = bg1hOff;
 }
 
 void initInstructions(void) {
+    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
+
     DMANow(3, instructionsBGPal, BG_PALETTE, instructionsBGPalLen / 2);
     DMANow(3, instructionsBGTiles, CHARBLOCK + 2, instructionsBGTilesLen / 2);
     DMANow(3, instructionsBGMap, SCREENBLOCK, instructionsBGMapLen / 2);
