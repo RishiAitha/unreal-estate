@@ -1,6 +1,15 @@
 # Unreal Estate
 ## Rishi Aitha
 
+### Milestone 3
+
+#### What I've Finished
+- I have made very little progress since milestone 2. I worked on some bug fixes, added some new backgrounds and sprites, and made things slightly better.
+- Some things which were in-progress I've temporarily reverted just so I have something functional to submit.
+- I ended up getting really sick since around Wednesday, and since then haven't been able to do much more, so I delayed submitting.
+- Since it has already been quite a while though I realized I should submit what I have. I apologize for the late submission.
+- I plan on continuing work very heavily throughout this week however, since I have very little other work for finals, so hopefully I can meet all the requirements and get a solid version of the game (even if that means having multiple levels just be recolorings and slight redesigns, and scrapping some intermediate features like dialogue menus which were already nice-to-haves).
+
 ### Milestone 2
 
 #### What I've Finished
