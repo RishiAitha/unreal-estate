@@ -966,11 +966,7 @@ typedef struct {
   Sprite components[4];
   int choices[4];
 } House;
-
-
-
-
-
+# 97 "sprites.h"
 extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];

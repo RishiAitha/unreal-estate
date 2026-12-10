@@ -90,6 +90,9 @@ typedef struct {
 #define HOUSES_COUNT 25
 #define SIDEBAR_PANELS_COUNT 3
 
+#define GREEN 0x03E0
+#define RED 0x001F
+
 // Sprite Objects
 extern Sprite player;
 extern House houses[HOUSES_COUNT];

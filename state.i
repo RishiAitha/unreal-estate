@@ -152,11 +152,7 @@ typedef struct {
   Sprite components[4];
   int choices[4];
 } House;
-
-
-
-
-
+# 97 "sprites.h"
 extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];
@@ -528,6 +524,9 @@ int score = 0;
 int highScore = 0;
 int multiplier = 0;
 int timer;
+int immunityActive = 0;
+int immunityColor;
+int originalColors[3];
 
 
 int playerDelay = 0;
@@ -639,6 +638,11 @@ void initGame(void) {
             DMANow(3, spritesheet2Tiles, ((CB*) 0x6000000) + 4, 32768 / 2);
         }
 
+        originalColors[0] = ((u16 *)0x5000200)[17];
+        originalColors[1] = ((u16 *)0x5000200)[22];
+        originalColors[2] = ((u16 *)0x5000200)[23];
+
+
         hOff = 36;
         vOff = 52;
 
@@ -649,6 +653,8 @@ void initGame(void) {
 
         timer = 15;
         multiplier = 0;
+
+        immunityActive = 0;
 
         initializePlayer();
 
@@ -680,16 +686,38 @@ void doGame(void) {
             if (chosenHouse == correctHouse) {
                 multiplier += 50;
                 chooseCorrectHouse();
+                immunityColor = 0;
             } else {
                 multiplier -= 25;
+                immunityColor = 1;
             }
 
+            immunityActive = 1;
             immunityDelay = 5 * 60;
         }
     }
 
-    if (immunityDelay > 0) {
 
+    if (immunityDelay > 0) {
+        if (immunityColor == 0) {
+
+            ((u16 *)0x5000200)[17] = 0x03E0;
+            ((u16 *)0x5000200)[22] = 0x03E0;
+            ((u16 *)0x5000200)[23] = 0x03E0;
+        } else {
+
+            ((u16 *)0x5000200)[17] = 0x001F;
+            ((u16 *)0x5000200)[22] = 0x001F;
+            ((u16 *)0x5000200)[23] = 0x001F;
+        }
+
+    } else {
+        if (immunityActive) {
+            immunityActive = 0;
+            ((u16 *)0x5000200)[17] = originalColors[0];
+            ((u16 *)0x5000200)[22] = originalColors[1];
+            ((u16 *)0x5000200)[23] = originalColors[2];
+        }
     }
 
     drawPlayer();

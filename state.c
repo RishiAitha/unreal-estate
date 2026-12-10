@@ -45,6 +45,9 @@ int score = 0;
 int highScore = 0;
 int multiplier = 0;
 int timer;
+int immunityActive = 0;
+int immunityColor;
+int originalColors[3];
 
 // Fixed Point Delays
 int playerDelay = 0;
@@ -156,6 +159,11 @@ void initGame(void) {
             DMANow(3, spritesheet2Tiles, CHARBLOCK + 4, spritesheet2TilesLen / 2);
         }
 
+        originalColors[0] = SPRITE_PAL[17];
+        originalColors[1] = SPRITE_PAL[22];
+        originalColors[2] = SPRITE_PAL[23];
+
+
         hOff = STARTINGHOFF;
         vOff = STARTINGVOFF;
 
@@ -166,6 +174,8 @@ void initGame(void) {
 
         timer = LEVEL_TIMER;
         multiplier = 0;
+
+        immunityActive = 0;
 
         initializePlayer();
 
@@ -197,16 +207,39 @@ void doGame(void) {
             if (chosenHouse == correctHouse) {
                 multiplier += 50;
                 chooseCorrectHouse();
+                immunityColor = 0;
             } else {
                 multiplier -= 25;
+                immunityColor = 1;
             }
 
-            immunityDelay = 5 * SECOND_FRAMES;
+            immunityActive = 1;
+            immunityDelay = 3 * SECOND_FRAMES;
         }
     }
 
+    // PALETTE MODIFICATION
+    // 17, 22, 23
     if (immunityDelay > 0) {
+        if (immunityColor == 0) {
+            // green
+            SPRITE_PAL[17] = GREEN;
+            SPRITE_PAL[22] = GREEN;
+            SPRITE_PAL[23] = GREEN;
+        } else {
+            // red
+            SPRITE_PAL[17] = RED;
+            SPRITE_PAL[22] = RED;
+            SPRITE_PAL[23] = RED;
+        }
         // TOOD: i-frames indicator
+    } else {
+        if (immunityActive) {
+            immunityActive = 0;
+            SPRITE_PAL[17] = originalColors[0];
+            SPRITE_PAL[22] = originalColors[1];
+            SPRITE_PAL[23] = originalColors[2];
+        }
     }
 
     drawPlayer();
@@ -230,7 +263,7 @@ void doGame(void) {
         mgba_printf("score: %d, mult: %d", score, multiplier);
     }
 
-    if (multiplier > 0 && scoreDelay >= (100 - multiplier)) {
+    if (multiplier > 0 && scoreDelay >= (100 - multiplier)) { // TODO: improve scoring curve
         score++;
         scoreDelay = 0;
     }
