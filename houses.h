@@ -12,9 +12,9 @@ extern int correctHouse;
 
 void initializeHouses(void);
 
-void drawHouses(void);
+void drawHouses(int palRow);
 
 void chooseCorrectHouse(void);
-void drawCorrectHouse(void);
+void drawCorrectHouse(int palRow);
 
 #endif

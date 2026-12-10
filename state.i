@@ -486,10 +486,10 @@ extern int correctHouse;
 
 void initializeHouses(void);
 
-void drawHouses(void);
+void drawHouses(int palRow);
 
 void chooseCorrectHouse(void);
-void drawCorrectHouse(void);
+void drawCorrectHouse(int palRow);
 # 22 "state.c" 2
 # 1 "ui.h" 1
 
@@ -679,11 +679,19 @@ void doGame(void) {
     }
 
     drawPlayer();
-    drawHouses();
     drawUI();
     drawNumberSprites(192, 0, timer, 6, 3);
     drawNumberSprites(192, 8, score, 10, 5);
-    drawCorrectHouse();
+    if (current_progress == LEVEL1) {
+        drawHouses(2);
+        drawCorrectHouse(2);
+    } else if (current_progress == LEVEL2) {
+        drawHouses(3);
+        drawCorrectHouse(3);
+    } else {
+        drawHouses(4);
+        drawCorrectHouse(4);
+    }
 
     if (timerDelay == 60 - 1) {
         timer--;
