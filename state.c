@@ -9,9 +9,13 @@
 #include "instructionsBG.h"
 #include "winBG.h"
 #include "level1BG.h"
+#include "level2BG.h"
+#include "level3BG.h"
 #include "gameCollisionMap.h"
 
 #include "spritesheet.h"
+#include "spritesheet1.h"
+#include "spritesheet2.h"
 
 #include "player.h"
 #include "houses.h"
@@ -31,12 +35,15 @@ State game_states[] = {
 
 State current_state = {START, 0, initStart, doStart};
 
+Progress current_progress = OPENING;
+
 // Pause Management
 int fromPause = 0;
 
 // Game Management
 int score;
 int highScore = 0;
+int multiplier = 0;
 int timer;
 
 // Fixed Point Delays
@@ -77,7 +84,7 @@ void doStart(void) {
     if (BUTTON_PRESSED(BUTTON_START)) {
         current_state.initialized = 0;
         fromPause = 0;
-        current_state = game_states[2];
+        current_state = game_states[4];
     }
 
     if (BUTTON_PRESSED(BUTTON_SELECT)) {
@@ -99,6 +106,7 @@ void doStart(void) {
 
 void initInstructions(void) {
     REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
+    hideSprites();
 
     DMANow(3, instructionsBGPal, BG_PALETTE, instructionsBGPalLen / 2);
     DMANow(3, instructionsBGTiles, CHARBLOCK + 2, instructionsBGTilesLen / 2);
@@ -121,9 +129,30 @@ void doInstructions(void) {
 
 void initGame(void) {
     if (!fromPause) {
-        DMANow(3, level1BGPal, BG_PALETTE, level1BGPalLen / 2);
-        DMANow(3, level1BGTiles, CHARBLOCK + 2, level1BGTilesLen / 2);
-        DMANow(3, level1BGMap, SCREENBLOCK, level1BGMapLen / 2);
+        hideSprites();
+
+        if (current_progress == LEVEL1) {
+            DMANow(3, level1BGPal, BG_PALETTE, level1BGPalLen / 2);
+            DMANow(3, level1BGTiles, CHARBLOCK + 2, level1BGTilesLen / 2);
+            DMANow(3, level1BGMap, SCREENBLOCK, level1BGMapLen / 2);
+
+            DMANow(3, spritesheetPal, SPRITE_PAL, spritesheetPalLen / 2);
+            DMANow(3, spritesheetTiles, CHARBLOCK + 4, spritesheetTilesLen / 2);
+        } else if (current_progress == LEVEL2) {
+            DMANow(3, level2BGPal, BG_PALETTE, level2BGPalLen / 2);
+            DMANow(3, level2BGTiles, CHARBLOCK + 2, level2BGTilesLen / 2);
+            DMANow(3, level2BGMap, SCREENBLOCK, level2BGMapLen / 2);
+
+            DMANow(3, spritesheet1Pal, SPRITE_PAL, spritesheet1PalLen / 2);
+            DMANow(3, spritesheet1Tiles, CHARBLOCK + 4, spritesheet1TilesLen / 2);
+        } else {
+            DMANow(3, level3BGPal, BG_PALETTE, level3BGPalLen / 2);
+            DMANow(3, level3BGTiles, CHARBLOCK + 2, level3BGTilesLen / 2);
+            DMANow(3, level3BGMap, SCREENBLOCK, level3BGMapLen / 2);
+
+            DMANow(3, spritesheet2Pal, SPRITE_PAL, spritesheet2PalLen / 2);
+            DMANow(3, spritesheet2Tiles, CHARBLOCK + 4, spritesheet2TilesLen / 2);
+        }
 
         hOff = STARTINGHOFF;
         vOff = STARTINGVOFF;
@@ -183,13 +212,20 @@ void doGame(void) {
 
     if (timer < 0) {
         current_state.initialized = 0;
-        current_state = game_states[5];
+        current_state = game_states[4];
         hOff = 0;
         vOff = 0;
         REG_BG0HOFF = hOff;
         REG_BG0VOFF = vOff;
         hideSprites();
-        highScore = score;
+        if (current_progress == LEVEL1) {
+            current_progress = MENU1;
+        } else if (current_progress == LEVEL2) {
+            current_progress = MENU2;
+        } else {
+            current_progress = ENDING;
+            highScore = score;
+        }
         return;
     }
 
@@ -226,11 +262,37 @@ void doPause(void) {
 }
 
 void initMenu(void) {
+    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
+    hideSprites();
 
+    DMANow(3, instructionsBGPal, BG_PALETTE, instructionsBGPalLen / 2);
+    DMANow(3, instructionsBGTiles, CHARBLOCK + 2, instructionsBGTilesLen / 2);
+    DMANow(3, instructionsBGMap, SCREENBLOCK, instructionsBGMapLen / 2);
+    REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
+
+    waitForVBlank();
+
+    DMANow(3, shadowOAM, OAM, 128 * 4);
 }
 
 void doMenu(void) {
-
+    if (BUTTON_PRESSED(BUTTON_START)) {
+        if (current_progress == OPENING) {
+            current_progress = LEVEL1;
+        } else if (current_progress == MENU1) {
+            current_progress = LEVEL2;
+        } else if (current_progress == MENU2) {
+            current_progress = LEVEL3;
+        } else {
+            current_state.initialized = 0;
+            fromPause = 0;
+            current_state = game_states[5];
+            return;
+        }
+        current_state.initialized = 0;
+        fromPause = 0;
+        current_state = game_states[2];
+    }
 }
 
 void initWin(void) {
@@ -252,5 +314,7 @@ void doWin(void) {
     if (BUTTON_PRESSED(BUTTON_START)) {
         current_state.initialized = 0;
         current_state = game_states[0];
+        current_progress = OPENING;
+        score = 0;
     }
 }

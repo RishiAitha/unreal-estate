@@ -13,6 +13,7 @@
 typedef void (*void_fn_t)(void);
 
 enum states {START, INSTRUCTIONS, GAME, PAUSE, MENU, WIN};
+typedef enum {OPENING, LEVEL1, MENU1, LEVEL2, MENU2, LEVEL3, ENDING} Progress;
 
 typedef struct {
     int state;
@@ -423,13 +424,33 @@ extern const unsigned short level1BGMap[4096];
 
 extern const unsigned short level1BGPal[256];
 # 12 "state.c" 2
+# 1 "level2BG.h" 1
+# 22 "level2BG.h"
+extern const unsigned short level2BGTiles[400];
+
+
+extern const unsigned short level2BGMap[4096];
+
+
+extern const unsigned short level2BGPal[256];
+# 13 "state.c" 2
+# 1 "level3BG.h" 1
+# 22 "level3BG.h"
+extern const unsigned short level3BGTiles[656];
+
+
+extern const unsigned short level3BGMap[4096];
+
+
+extern const unsigned short level3BGPal[256];
+# 14 "state.c" 2
 # 1 "gameCollisionMap.h" 1
 # 21 "gameCollisionMap.h"
 extern const unsigned short gameCollisionMapBitmap[131072];
 
 
 extern const unsigned short gameCollisionMapPal[256];
-# 13 "state.c" 2
+# 15 "state.c" 2
 
 # 1 "spritesheet.h" 1
 # 21 "spritesheet.h"
@@ -437,14 +458,28 @@ extern const unsigned short spritesheetTiles[16384];
 
 
 extern const unsigned short spritesheetPal[256];
-# 15 "state.c" 2
+# 17 "state.c" 2
+# 1 "spritesheet1.h" 1
+# 21 "spritesheet1.h"
+extern const unsigned short spritesheet1Tiles[16384];
+
+
+extern const unsigned short spritesheet1Pal[256];
+# 18 "state.c" 2
+# 1 "spritesheet2.h" 1
+# 21 "spritesheet2.h"
+extern const unsigned short spritesheet2Tiles[16384];
+
+
+extern const unsigned short spritesheet2Pal[256];
+# 19 "state.c" 2
 
 # 1 "player.h" 1
 # 15 "player.h"
 void initializePlayer(void);
 void updatePlayer(int);
 void drawPlayer(void);
-# 17 "state.c" 2
+# 21 "state.c" 2
 # 1 "houses.h" 1
 # 11 "houses.h"
 extern int correctHouse;
@@ -455,7 +490,7 @@ void drawHouses(void);
 
 void chooseCorrectHouse(void);
 void drawCorrectHouse(void);
-# 18 "state.c" 2
+# 22 "state.c" 2
 # 1 "ui.h" 1
 
 
@@ -463,7 +498,7 @@ void drawCorrectHouse(void);
 void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
-# 19 "state.c" 2
+# 23 "state.c" 2
 
 
 
@@ -479,12 +514,15 @@ State game_states[] = {
 
 State current_state = {START, 0, initStart, doStart};
 
+Progress current_progress = OPENING;
+
 
 int fromPause = 0;
 
 
 int score;
 int highScore = 0;
+int multiplier = 0;
 int timer;
 
 
@@ -525,7 +563,7 @@ void doStart(void) {
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
         current_state.initialized = 0;
         fromPause = 0;
-        current_state = game_states[2];
+        current_state = game_states[4];
     }
 
     if ((!(~(oldButtons) & ((1<<2))) && (~(buttons) & ((1<<2))))) {
@@ -547,6 +585,7 @@ void doStart(void) {
 
 void initInstructions(void) {
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
+    hideSprites();
 
     DMANow(3, instructionsBGPal, ((unsigned short *)0x5000000), 512 / 2);
     DMANow(3, instructionsBGTiles, ((CB*) 0x6000000) + 2, 4256 / 2);
@@ -569,9 +608,30 @@ void doInstructions(void) {
 
 void initGame(void) {
     if (!fromPause) {
-        DMANow(3, level1BGPal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, level1BGTiles, ((CB*) 0x6000000) + 2, 800 / 2);
-        DMANow(3, level1BGMap, ((SB*) 0x6000000), 8192 / 2);
+        hideSprites();
+
+        if (current_progress == LEVEL1) {
+            DMANow(3, level1BGPal, ((unsigned short *)0x5000000), 512 / 2);
+            DMANow(3, level1BGTiles, ((CB*) 0x6000000) + 2, 800 / 2);
+            DMANow(3, level1BGMap, ((SB*) 0x6000000), 8192 / 2);
+
+            DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);
+            DMANow(3, spritesheetTiles, ((CB*) 0x6000000) + 4, 32768 / 2);
+        } else if (current_progress == LEVEL2) {
+            DMANow(3, level2BGPal, ((unsigned short *)0x5000000), 512 / 2);
+            DMANow(3, level2BGTiles, ((CB*) 0x6000000) + 2, 800 / 2);
+            DMANow(3, level2BGMap, ((SB*) 0x6000000), 8192 / 2);
+
+            DMANow(3, spritesheet1Pal, ((u16 *)0x5000200), 512 / 2);
+            DMANow(3, spritesheet1Tiles, ((CB*) 0x6000000) + 4, 32768 / 2);
+        } else {
+            DMANow(3, level3BGPal, ((unsigned short *)0x5000000), 512 / 2);
+            DMANow(3, level3BGTiles, ((CB*) 0x6000000) + 2, 1312 / 2);
+            DMANow(3, level3BGMap, ((SB*) 0x6000000), 8192 / 2);
+
+            DMANow(3, spritesheet2Pal, ((u16 *)0x5000200), 512 / 2);
+            DMANow(3, spritesheet2Tiles, ((CB*) 0x6000000) + 4, 32768 / 2);
+        }
 
         hOff = 36;
         vOff = 52;
@@ -582,7 +642,7 @@ void initGame(void) {
         (*(volatile unsigned short*) 0x04000012) = vOff;
 
         score = 0;
-        timer = 60;
+        timer = 5;
 
         initializePlayer();
 
@@ -631,13 +691,20 @@ void doGame(void) {
 
     if (timer < 0) {
         current_state.initialized = 0;
-        current_state = game_states[5];
+        current_state = game_states[4];
         hOff = 0;
         vOff = 0;
         (*(volatile unsigned short*) 0x04000010) = hOff;
         (*(volatile unsigned short*) 0x04000012) = vOff;
         hideSprites();
-        highScore = score;
+        if (current_progress == LEVEL1) {
+            current_progress = MENU1;
+        } else if (current_progress == LEVEL2) {
+            current_progress = MENU2;
+        } else {
+            current_progress = ENDING;
+            highScore = score;
+        }
         return;
     }
 
@@ -674,11 +741,37 @@ void doPause(void) {
 }
 
 void initMenu(void) {
+    (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
+    hideSprites();
 
+    DMANow(3, instructionsBGPal, ((unsigned short *)0x5000000), 512 / 2);
+    DMANow(3, instructionsBGTiles, ((CB*) 0x6000000) + 2, 4256 / 2);
+    DMANow(3, instructionsBGMap, ((SB*) 0x6000000), 2048 / 2);
+    (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
+
+    waitForVBlank();
+
+    DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
 void doMenu(void) {
-
+    if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
+        if (current_progress == OPENING) {
+            current_progress = LEVEL1;
+        } else if (current_progress == MENU1) {
+            current_progress = LEVEL2;
+        } else if (current_progress == MENU2) {
+            current_progress = LEVEL3;
+        } else {
+            current_state.initialized = 0;
+            fromPause = 0;
+            current_state = game_states[5];
+            return;
+        }
+        current_state.initialized = 0;
+        fromPause = 0;
+        current_state = game_states[2];
+    }
 }
 
 void initWin(void) {
@@ -700,5 +793,7 @@ void doWin(void) {
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
         current_state.initialized = 0;
         current_state = game_states[0];
+        current_progress = OPENING;
+        score = 0;
     }
 }

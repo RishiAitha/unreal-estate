@@ -406,7 +406,7 @@ drawPlayer:
 	ldr	r3, .L60+16
 	add	r2, r2, r1, lsl #5
 	and	r3, r3, r2, lsl #1
-	orr	r3, r3, #8192
+	orr	r3, r3, #4096
 	strh	r3, [ip, #12]	@ movhi
 	ldr	lr, [sp], #4
 	bx	lr

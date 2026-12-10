@@ -8,6 +8,7 @@
 typedef void (*void_fn_t)(void);
 
 enum states {START, INSTRUCTIONS, GAME, PAUSE, MENU, WIN};
+typedef enum {OPENING, LEVEL1, MENU1, LEVEL2, MENU2, LEVEL3, ENDING} Progress;
 
 typedef struct {
     int state;
@@ -33,7 +34,7 @@ void driveStates(void);
 extern State game_states[6];
 extern State current_state;
 
-#define LEVEL_TIMER 60
+#define LEVEL_TIMER 5
 
 extern int timer;
 extern int score;

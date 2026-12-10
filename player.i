@@ -1218,5 +1218,5 @@ void updatePlayer(int doMovement) {
 void drawPlayer(void) {
     shadowOAM[1].attr0 = (0<<13) | (0<<14) | ((player.y - vOff) & 0xFF);
     shadowOAM[1].attr1 = (1<<14) | ((player.x - hOff) & 0x1FF);
-    shadowOAM[1].attr2 = ((((player.currentFrame * 2) * (32) + ((player.direction - 1) * 2 + player.isAnimating * 8))) & 0x3FF) | (((2) & 0xF) <<12);
+    shadowOAM[1].attr2 = ((((player.currentFrame * 2) * (32) + ((player.direction - 1) * 2 + player.isAnimating * 8))) & 0x3FF) | (((1) & 0xF) <<12);
 }

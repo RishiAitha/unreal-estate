@@ -61,7 +61,7 @@ drawHouses:
 	add	fp, r6, ip, lsl #3
 	and	r10, r10, #255
 	lsl	ip, ip, #3
-	orr	r1, r1, #4096
+	orr	r1, r1, #8192
 	strh	r10, [r6, ip]	@ movhi
 	strh	r2, [fp, #2]	@ movhi
 	strh	r1, [fp, #4]	@ movhi
@@ -336,7 +336,7 @@ drawCorrectHouse:
 	add	r1, r1, #1
 	add	r5, r5, #112
 	orr	r2, r2, r4
-	orr	r3, r3, #4096
+	orr	r3, r3, #8192
 	cmp	r1, #4
 	strh	r5, [r0, #184]	@ movhi
 	strh	r2, [r0, #186]	@ movhi
@@ -344,7 +344,7 @@ drawCorrectHouse:
 	sub	r0, r0, #8
 	bne	.L34
 	mov	r2, #112
-	mov	r3, #4800
+	mov	r3, #8896
 	ldr	r1, .L37+16
 	strh	r2, [lr, #152]	@ movhi
 	strh	r1, [lr, #154]	@ movhi
