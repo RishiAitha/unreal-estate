@@ -22,13 +22,13 @@ spritesheetPal:
 	.short	0
 	.short	32767
 	.short	10535
+	.short	16877
 	.short	31744
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	928
+	.short	32620
+	.short	19
+	.short	864
+	.short	992
 	.short	0
 	.short	0
 	.short	0
@@ -662,134 +662,134 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
 	.short	4464
 	.short	28945
 	.short	28944
@@ -1174,134 +1174,134 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	13119
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	13107
-	.short	-13
-	.short	-13
-	.short	-205
-	.short	-13
-	.short	-3265
-	.short	-13
-	.short	-3265
-	.short	-13
-	.short	-3265
-	.short	-13
-	.short	-205
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	13311
-	.short	-205
-	.short	-3265
-	.short	-3265
-	.short	-3265
-	.short	-3265
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-3277
-	.short	13119
-	.short	-3265
-	.short	13311
-	.short	-3265
-	.short	13311
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	16383
-	.short	16179
-	.short	-3073
-	.short	13311
-	.short	-3073
-	.short	16383
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-3277
-	.short	16383
-	.short	16371
-	.short	13311
-	.short	16383
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-3277
-	.short	16383
-	.short	16371
-	.short	13299
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	17474
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	17476
+	.short	8740
+	.short	8740
+	.short	8772
+	.short	8740
+	.short	9282
+	.short	8740
+	.short	9282
+	.short	8740
+	.short	9282
+	.short	8740
+	.short	8772
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	17442
+	.short	8772
+	.short	9282
+	.short	9282
+	.short	9282
+	.short	9282
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	9284
+	.short	17474
+	.short	9282
+	.short	17442
+	.short	9282
+	.short	17442
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	16930
+	.short	16964
+	.short	9250
+	.short	17442
+	.short	9250
+	.short	16930
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	9284
+	.short	16930
+	.short	16932
+	.short	17442
+	.short	16930
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	9284
+	.short	16930
+	.short	16932
+	.short	17444
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
 	.short	0
 	.short	0
 	.short	0
@@ -1686,134 +1686,134 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	16383
-	.short	-1
-	.short	13119
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	13107
-	.short	-13
-	.short	-13
-	.short	-1
-	.short	-13
-	.short	-1
-	.short	-13
-	.short	-1
-	.short	-13
-	.short	-1
-	.short	-3277
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-3277
-	.short	13311
-	.short	-3265
-	.short	-3265
-	.short	-3265
-	.short	-3265
-	.short	-3265
-	.short	-3265
-	.short	-3265
-	.short	13311
-	.short	-3277
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-3265
-	.short	13311
-	.short	-3265
-	.short	13311
-	.short	-3265
-	.short	13311
-	.short	-3265
-	.short	13311
-	.short	-3265
-	.short	13119
-	.short	13311
-	.short	13299
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	13311
-	.short	-13
-	.short	16383
-	.short	-3277
-	.short	-1
-	.short	13119
-	.short	-3073
-	.short	16383
-	.short	13299
-	.short	16383
-	.short	-3073
-	.short	-3277
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	13311
-	.short	13107
-	.short	13311
-	.short	-1
-	.short	13311
-	.short	-1
-	.short	13311
-	.short	-13
-	.short	16383
-	.short	13107
-	.short	-1
-	.short	-3277
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	13299
-	.short	-1
-	.short	13311
-	.short	-1
-	.short	13311
-	.short	-1
-	.short	13299
-	.short	-1
-	.short	16383
-	.short	16371
-	.short	-1
-	.short	-3277
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-3277
-	.short	-1
-	.short	-205
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	16930
+	.short	8738
+	.short	17474
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	17476
+	.short	8740
+	.short	8740
+	.short	8738
+	.short	8740
+	.short	8738
+	.short	8740
+	.short	8738
+	.short	8740
+	.short	8738
+	.short	9284
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	9284
+	.short	17442
+	.short	9282
+	.short	9282
+	.short	9282
+	.short	9282
+	.short	9282
+	.short	9282
+	.short	9282
+	.short	17442
+	.short	9284
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	9282
+	.short	17442
+	.short	9282
+	.short	17442
+	.short	9282
+	.short	17442
+	.short	9282
+	.short	17442
+	.short	9282
+	.short	17474
+	.short	17442
+	.short	17444
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	17442
+	.short	8740
+	.short	16930
+	.short	9284
+	.short	8738
+	.short	17474
+	.short	9250
+	.short	16930
+	.short	17444
+	.short	16930
+	.short	9250
+	.short	9284
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	17442
+	.short	17476
+	.short	17442
+	.short	8738
+	.short	17442
+	.short	8738
+	.short	17442
+	.short	8740
+	.short	16930
+	.short	17476
+	.short	8738
+	.short	9284
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	17444
+	.short	8738
+	.short	17442
+	.short	8738
+	.short	17442
+	.short	8738
+	.short	17444
+	.short	8738
+	.short	16930
+	.short	16932
+	.short	8738
+	.short	9284
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	9284
+	.short	8738
+	.short	8772
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
 	.short	4352
 	.short	4369
 	.short	0
@@ -2198,134 +2198,134 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
-	.short	-1
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
 	.short	0
 	.short	0
 	.short	0
@@ -2632,209 +2632,209 @@ spritesheetTiles:
 	.short	0
 	.short	8738
 	.short	8738
-	.short	8738
-	.short	8738
-	.short	4386
-	.short	8738
-	.short	4386
-	.short	8737
-	.short	8482
-	.short	8721
 	.short	4386
 	.short	8721
-	.short	4386
 	.short	8466
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	4642
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4370
 	.short	8465
-	.short	4642
-	.short	8482
-	.short	4642
-	.short	8721
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
 	.short	8466
-	.short	4642
-	.short	4369
-	.short	4642
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	4642
-	.short	8737
-	.short	8738
-	.short	8721
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8722
-	.short	8738
-	.short	8722
-	.short	4386
-	.short	8721
-	.short	8482
-	.short	8722
-	.short	4386
-	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	4370
-	.short	8738
-	.short	4626
-	.short	8737
-	.short	4370
-	.short	8737
 	.short	8721
-	.short	8738
-	.short	8722
-	.short	8738
+	.short	8466
+	.short	8466
 	.short	4370
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4386
-	.short	8737
-	.short	8482
-	.short	8738
-	.short	8482
-	.short	8738
-	.short	4370
-	.short	8738
-	.short	8482
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4642
-	.short	8737
-	.short	4642
-	.short	8722
-	.short	4642
 	.short	8721
-	.short	8738
-	.short	8722
-	.short	4642
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4370
 	.short	8721
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8482
-	.short	8738
-	.short	8482
-	.short	8738
 	.short	4386
-	.short	8737
-	.short	8482
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8737
-	.short	4642
-	.short	8737
-	.short	4386
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
 	.short	8738
 	.short	8466
 	.short	8738
-	.short	8482
-	.short	8722
-	.short	8482
-	.short	8721
-	.short	4386
-	.short	8721
-	.short	8482
 	.short	8466
-	.short	8738
-	.short	4386
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8482
-	.short	8738
-	.short	8482
-	.short	8738
-	.short	8482
-	.short	8738
-	.short	8482
-	.short	8738
+	.short	8466
 	.short	4386
 	.short	8721
-	.short	4386
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	8738
+	.short	4370
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4370
+	.short	8721
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	4370
 	.short	8465
-	.short	4625
+	.short	8466
+	.short	8738
+	.short	4370
+	.short	8721
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	4370
+	.short	8465
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4370
+	.short	8465
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	4370
+	.short	8737
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8465
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8465
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4370
+	.short	8465
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8721
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8721
+	.short	4370
+	.short	8737
+	.short	4370
+	.short	8737
+	.short	8466
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	4370
+	.short	8465
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
 	.short	8482
-	.short	4641
+	.short	4370
+	.short	8466
+	.short	4370
+	.short	8465
+	.short	8466
+	.short	8481
+	.short	8466
+	.short	8482
+	.short	8466
 	.short	8482
 	.short	8738
 	.short	8738
@@ -3144,210 +3144,210 @@ spritesheetTiles:
 	.short	0
 	.short	8738
 	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4386
-	.short	8721
 	.short	8466
-	.short	8722
-	.short	8466
-	.short	8722
 	.short	8482
-	.short	8722
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8737
-	.short	4386
-	.short	8737
-	.short	8482
-	.short	8737
-	.short	8482
-	.short	8737
-	.short	4386
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4386
-	.short	8737
-	.short	8482
-	.short	8721
 	.short	4370
-	.short	8721
-	.short	8722
-	.short	8738
-	.short	8722
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4386
-	.short	8738
-	.short	8466
-	.short	8737
+	.short	8482
 	.short	4370
-	.short	8737
-	.short	8738
-	.short	8737
-	.short	8738
+	.short	8481
+	.short	8466
 	.short	8465
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
 	.short	8482
+	.short	8738
+	.short	8738
+	.short	8738
 	.short	8738
 	.short	4386
 	.short	8721
-	.short	8482
-	.short	8722
-	.short	8482
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4642
-	.short	8465
-	.short	4642
-	.short	8738
-	.short	4642
-	.short	8737
-	.short	8738
-	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
 	.short	4386
 	.short	8721
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	4642
 	.short	8738
 	.short	4370
 	.short	8721
-	.short	4642
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	4642
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8722
-	.short	8482
 	.short	8466
-	.short	8482
-	.short	8482
-	.short	4386
-	.short	8721
-	.short	4642
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8721
 	.short	8466
-	.short	8722
-	.short	8721
+	.short	8466
+	.short	8466
 	.short	4370
-	.short	8737
+	.short	8721
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
 	.short	4386
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4641
-	.short	8482
-	.short	4369
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
 	.short	8465
 	.short	8466
-	.short	8721
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8466
-	.short	8738
-	.short	8482
-	.short	8721
-	.short	4386
-	.short	8737
-	.short	4642
-	.short	8737
-	.short	8482
-	.short	8465
-	.short	8466
-	.short	8482
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8466
-	.short	8737
-	.short	8482
-	.short	8721
-	.short	4386
-	.short	8721
-	.short	8738
 	.short	8722
 	.short	4386
+	.short	8481
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4370
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4370
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8721
+	.short	8466
+	.short	8738
+	.short	4386
 	.short	8721
 	.short	8738
-	.short	8737
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
 	.short	8738
 	.short	8738
 	.short	4370
 	.short	8465
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
 	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	4642
+	.short	8737
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
+	.short	8482
+	.short	8466
+	.short	8482
+	.short	8466
+	.short	8481
+	.short	4370
+	.short	8465
+	.short	4370
+	.short	8466
+	.short	8466
+	.short	8482
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
 	.short	8466
 	.short	4386
 	.short	8721
 	.short	4386
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
 	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
 	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4370
 	.short	8465
 	.short	8738
-	.short	8482
+	.short	8465
+	.short	4642
+	.short	8721
+	.short	4386
+	.short	8737
+	.short	4370
+	.short	8738
+	.short	4370
+	.short	8465
 	.short	8738
 	.short	8738
 	.short	0
@@ -3656,192 +3656,176 @@ spritesheetTiles:
 	.short	0
 	.short	8738
 	.short	8738
-	.short	8738
-	.short	8721
 	.short	4386
-	.short	8737
+	.short	8721
 	.short	8466
-	.short	8722
-	.short	8722
-	.short	8721
+	.short	8466
+	.short	8466
+	.short	8465
 	.short	4370
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
 	.short	4386
 	.short	8721
-	.short	8482
-	.short	8722
 	.short	8738
-	.short	8722
+	.short	8738
+	.short	8738
+	.short	8738
 	.short	4642
-	.short	8721
+	.short	8737
 	.short	4386
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8466
+	.short	8738
+	.short	4370
 	.short	8465
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	8738
-	.short	8738
 	.short	4386
-	.short	8737
-	.short	8738
 	.short	8721
 	.short	8738
-	.short	8722
+	.short	8466
 	.short	4642
+	.short	8721
+	.short	8738
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8721
+	.short	4642
+	.short	8721
+	.short	4386
 	.short	8721
 	.short	8466
 	.short	8721
-	.short	4386
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8737
-	.short	8722
-	.short	8737
-	.short	8466
-	.short	8721
-	.short	4386
-	.short	8721
-	.short	8738
-	.short	8722
-	.short	8738
-	.short	8722
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4642
-	.short	8737
 	.short	4370
+	.short	8465
 	.short	8738
-	.short	8722
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
 	.short	8738
 	.short	4370
 	.short	8721
 	.short	8466
-	.short	8722
-	.short	8738
-	.short	8722
-	.short	4642
-	.short	8721
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4642
-	.short	8737
-	.short	4386
-	.short	8738
-	.short	8482
-	.short	8738
-	.short	4386
-	.short	8721
-	.short	8482
-	.short	8722
-	.short	4386
-	.short	8721
-	.short	8738
-	.short	8738
-	.short	8738
 	.short	8738
 	.short	4370
 	.short	8721
 	.short	8738
-	.short	8721
-	.short	8738
-	.short	8737
-	.short	4642
-	.short	8737
-	.short	4642
-	.short	8738
-	.short	4386
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4370
-	.short	8737
-	.short	8721
-	.short	8722
-	.short	8737
-	.short	8722
-	.short	8721
-	.short	8721
-	.short	4370
-	.short	8737
-	.short	8721
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	4386
-	.short	8737
 	.short	8466
-	.short	8737
-	.short	8722
-	.short	8737
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8721
+	.short	8466
+	.short	8738
 	.short	4370
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4370
+	.short	8465
+	.short	8466
+	.short	8466
+	.short	8738
+	.short	8466
+	.short	8738
+	.short	8721
+	.short	4642
+	.short	8737
+	.short	4642
 	.short	8737
 	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8721
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	8466
+	.short	4386
+	.short	8465
+	.short	8738
+	.short	8466
+	.short	4386
+	.short	8721
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
+	.short	4642
 	.short	8737
 	.short	8738
-	.short	8737
 	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8737
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8737
 	.short	4642
 	.short	8737
 	.short	8738
@@ -3857,9 +3841,25 @@ spritesheetTiles:
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	8738
+	.short	8737
 	.short	4642
 	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4642
+	.short	8737
+	.short	4642
+	.short	8737
 	.short	8738
 	.short	8738
 	.short	0
@@ -7832,21 +7832,99 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	12288
+	.short	13107
+	.short	8960
+	.short	13107
+	.short	13056
+	.short	12291
+	.short	13056
+	.short	12291
+	.short	13056
+	.short	3
+	.short	13056
+	.short	3
+	.short	13056
+	.short	13107
 	.short	0
 	.short	0
+	.short	3
+	.short	13107
+	.short	12338
+	.short	13106
+	.short	12339
+	.short	51
+	.short	12339
+	.short	51
+	.short	12288
+	.short	51
+	.short	12288
+	.short	51
+	.short	12291
+	.short	51
 	.short	0
 	.short	0
+	.short	51
+	.short	13104
+	.short	803
+	.short	13091
+	.short	819
+	.short	819
+	.short	819
+	.short	819
 	.short	0
+	.short	819
 	.short	0
+	.short	819
 	.short	0
+	.short	819
 	.short	0
 	.short	0
+	.short	819
+	.short	13056
+	.short	12851
+	.short	12848
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
 	.short	0
 	.short	0
+	.short	13107
+	.short	12288
+	.short	9011
+	.short	8963
+	.short	13056
+	.short	13059
+	.short	13056
+	.short	13059
+	.short	13056
+	.short	13059
+	.short	13107
+	.short	13059
+	.short	13107
+	.short	13059
 	.short	0
 	.short	0
+	.short	13107
+	.short	3
+	.short	13107
+	.short	50
+	.short	12291
+	.short	51
+	.short	12291
+	.short	51
+	.short	3
 	.short	0
+	.short	3
 	.short	0
+	.short	819
 	.short	0
 	.short	0
 	.short	0
@@ -8264,24 +8342,100 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	12288
+	.short	13107
 	.short	0
+	.short	12288
 	.short	0
+	.short	12288
+	.short	13056
+	.short	12291
+	.short	13056
+	.short	12291
+	.short	8960
+	.short	13107
+	.short	12288
+	.short	13107
 	.short	0
 	.short	0
+	.short	12339
+	.short	51
+	.short	12339
+	.short	51
+	.short	12339
+	.short	51
+	.short	12339
+	.short	51
+	.short	12339
+	.short	51
+	.short	12338
+	.short	13106
+	.short	3
+	.short	13107
 	.short	0
 	.short	0
 	.short	0
+	.short	819
 	.short	0
+	.short	819
 	.short	0
+	.short	819
+	.short	819
+	.short	819
+	.short	819
+	.short	819
+	.short	803
+	.short	13091
+	.short	51
+	.short	13104
 	.short	0
 	.short	0
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	13104
+	.short	12851
+	.short	560
+	.short	819
+	.short	816
 	.short	0
 	.short	0
+	.short	819
+	.short	13056
+	.short	819
+	.short	13056
+	.short	13104
+	.short	13056
+	.short	13104
+	.short	13056
+	.short	13056
+	.short	13059
+	.short	8960
+	.short	8963
+	.short	13056
+	.short	12291
 	.short	0
 	.short	0
+	.short	819
 	.short	0
+	.short	3
 	.short	0
+	.short	3
 	.short	0
+	.short	12291
+	.short	51
+	.short	12291
+	.short	51
+	.short	13107
+	.short	50
+	.short	13107
+	.short	3
 	.short	0
 	.short	0
 	.short	0
@@ -8702,16 +8856,100 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
 	.short	0
 	.short	0
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
 	.short	0
 	.short	0
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
 	.short	0
 	.short	0
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
 	.short	0
 	.short	0
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
 	.short	0
 	.short	0
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
 	.short	0
 	.short	0
 	.short	0
@@ -9128,340 +9366,102 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
 	.short	0
 	.short	0
 	.short	0
@@ -9878,98 +9878,98 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	26112
+	.short	26214
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	26214
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
+	.short	26214
+	.short	102
 	.short	0
 	.short	0
 	.short	0
@@ -10906,23 +10906,45 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	8704
+	.short	4371
+	.short	12800
+	.short	1
+	.short	4864
+	.short	1
+	.short	4864
 	.short	0
+	.short	256
 	.short	0
+	.short	256
+	.short	4096
 	.short	0
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	4369
+	.short	1
 	.short	0
+	.short	1
 	.short	0
+	.short	1
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	35
 	.short	0
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	4369
+	.short	1
 	.short	0
+	.short	1
 	.short	0
+	.short	1
 	.short	0
 	.short	0
 	.short	0
@@ -10932,8 +10954,13 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	4369
+	.short	1
 	.short	0
+	.short	1
 	.short	0
+	.short	1
 	.short	0
 	.short	0
 	.short	0
@@ -10943,8 +10970,13 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	4369
+	.short	1
 	.short	0
+	.short	1
 	.short	0
+	.short	1
 	.short	0
 	.short	0
 	.short	0
@@ -10954,8 +10986,18 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	12561
+	.short	34
+	.short	4097
+	.short	35
+	.short	4097
+	.short	49
+	.short	1
+	.short	49
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
 	.short	0
 	.short	0
@@ -11372,9 +11414,38 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	256
+	.short	4352
+	.short	256
+	.short	4352
+	.short	256
+	.short	4368
+	.short	256
+	.short	4368
+	.short	256
+	.short	4352
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
+	.short	4096
+	.short	4369
+	.short	35
+	.short	12561
+	.short	2
+	.short	8977
 	.short	0
+	.short	4369
+	.short	561
+	.short	4369
+	.short	561
+	.short	4369
+	.short	35
+	.short	12561
+	.short	2
+	.short	12561
+	.short	2
 	.short	0
 	.short	0
 	.short	0
@@ -11424,13 +11495,21 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
 	.short	0
 	.short	0
@@ -11463,151 +11542,28 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	-8739
-	.short	-8739
-	.short	13
-	.short	0
+	.short	-12275
+	.short	221
 	.short	13
 	.short	0
 	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	-8739
-	.short	-8739
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	-8739
-	.short	-8739
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
-	.short	-8739
-	.short	-8739
-	.short	13
 	.short	0
 	.short	13
 	.short	0
 	.short	13
 	.short	0
-	.short	13
+	.short	-8752
+	.short	-12288
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	-8739
-	.short	-8739
 	.short	0
 	.short	0
 	.short	0
@@ -11618,46 +11574,24 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	221
+	.short	-8752
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
-	.short	-8739
-	.short	-8739
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
 	.short	-12288
 	.short	0
 	.short	-12288
-	.short	0
 	.short	-12288
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	221
 	.short	0
 	.short	0
 	.short	0
@@ -11672,11 +11606,8 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	-8752
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -11691,13 +11622,18 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	221
+	.short	-8752
 	.short	0
 	.short	0
 	.short	0
 	.short	0
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -11742,8 +11678,13 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	12832
+	.short	4369
+	.short	4896
 	.short	0
+	.short	4400
 	.short	0
+	.short	16
 	.short	0
 	.short	0
 	.short	0
@@ -11753,9 +11694,14 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	547
 	.short	0
+	.short	561
 	.short	0
+	.short	785
 	.short	0
+	.short	256
 	.short	0
 	.short	0
 	.short	0
@@ -11764,6 +11710,14 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
 	.short	0
 	.short	0
 	.short	0
@@ -11772,6 +11726,14 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
 	.short	0
 	.short	0
 	.short	0
@@ -11964,18 +11926,34 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	256
+	.short	4096
+	.short	256
 	.short	0
+	.short	4864
 	.short	0
+	.short	4864
+	.short	1
+	.short	12800
+	.short	1
+	.short	8704
+	.short	4371
 	.short	0
 	.short	0
 	.short	0
 	.short	0
+	.short	8977
 	.short	0
+	.short	561
 	.short	0
+	.short	35
 	.short	0
+	.short	2
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	4369
 	.short	0
 	.short	0
 	.short	0
@@ -11990,6 +11968,8 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	4369
 	.short	0
 	.short	0
 	.short	0
@@ -12004,6 +11984,8 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	4369
 	.short	0
 	.short	0
 	.short	0
@@ -12018,13 +12000,24 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	4369
+	.short	4369
 	.short	0
 	.short	0
 	.short	0
 	.short	0
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	49
+	.short	4096
+	.short	49
+	.short	4096
+	.short	35
+	.short	12561
+	.short	34
 	.short	0
 	.short	0
 	.short	0
@@ -12054,55 +12047,20 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
 	.short	13
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
-	.short	13
 	.short	0
 	.short	13
 	.short	0
@@ -12110,13 +12068,9 @@ spritesheetTiles:
 	.short	0
 	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
 	.short	0
 	.short	0
@@ -12133,17 +12087,13 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
 	.short	-12288
 	.short	0
@@ -12187,10 +12137,11 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -12198,6 +12149,7 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -12230,22 +12182,70 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
 	.short	0
 	.short	0
 	.short	0
@@ -12566,29 +12566,15 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
 	.short	13
 	.short	0
 	.short	13
 	.short	0
 	.short	13
-	.short	0
-	.short	-8739
-	.short	-8739
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
 	.short	0
 	.short	0
 	.short	0
@@ -12596,40 +12582,9 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	-8739
-	.short	-8739
 	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	-8739
-	.short	-8739
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
 	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
 	.short	0
-	.short	-8739
-	.short	-8739
 	.short	0
 	.short	0
 	.short	0
@@ -12644,25 +12599,15 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	-8739
-	.short	-8739
-	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
 	.short	-12288
 	.short	0
 	.short	-12288
 	.short	0
 	.short	-12288
-	.short	-8739
-	.short	-8739
-	.short	0
 	.short	0
 	.short	0
 	.short	0
@@ -12683,9 +12628,8 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	-12288
+	.short	221
 	.short	0
 	.short	0
 	.short	0
@@ -12700,8 +12644,12 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-8752
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -12709,7 +12657,11 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
+	.short	221
+	.short	-8752
 	.short	0
 	.short	0
 	.short	0
@@ -12742,22 +12694,70 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
 	.short	0
 	.short	0
 	.short	0
@@ -13078,72 +13078,25 @@ spritesheetTiles:
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	-8739
-	.short	-8739
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
+	.short	3549
+	.short	-8960
 	.short	13
-	.short	0
-	.short	-8739
-	.short	-8739
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	-8739
-	.short	-8739
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
+	.short	13
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
-	.short	-8739
-	.short	-8739
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
 	.short	13
 	.short	0
 	.short	13
 	.short	0
 	.short	13
+	.short	3549
 	.short	0
-	.short	-8739
-	.short	-8739
 	.short	0
 	.short	0
 	.short	0
@@ -13157,23 +13110,16 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-8960
+	.short	13
 	.short	0
-	.short	-8739
-	.short	-8739
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -13186,8 +13132,11 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	13
 	.short	0
+	.short	13
 	.short	0
+	.short	13
 	.short	0
 	.short	0
 	.short	0
@@ -13216,8 +13165,11 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -13254,22 +13206,70 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
 	.short	0
 	.short	0
 	.short	0
@@ -13590,59 +13590,13 @@ spritesheetTiles:
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
-	.short	13
-	.short	0
 	.short	13
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
 	.short	13
 	.short	0
@@ -13650,9 +13604,7 @@ spritesheetTiles:
 	.short	0
 	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
 	.short	0
 	.short	0
@@ -13671,21 +13623,13 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -13696,8 +13640,11 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	13
 	.short	0
+	.short	13
 	.short	0
+	.short	13
 	.short	0
 	.short	0
 	.short	0
@@ -13705,6 +13652,7 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	13
 	.short	0
 	.short	0
 	.short	0
@@ -13725,8 +13673,11 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -13734,6 +13685,7 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -13766,22 +13718,70 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
 	.short	0
+	.short	256
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
 	.short	0
 	.short	0
 	.short	0
@@ -14102,105 +14102,39 @@ spritesheetTiles:
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
 	.short	13
 	.short	0
 	.short	13
 	.short	0
 	.short	13
-	.short	0
-	.short	-8739
-	.short	-8739
-	.short	0
-	.short	0
-	.short	0
-	.short	0
 	.short	0
 	.short	0
 	.short	0
 	.short	0
 	.short	0
+	.short	3549
+	.short	-8960
 	.short	0
 	.short	0
 	.short	0
 	.short	0
 	.short	0
-	.short	-8739
-	.short	-8739
 	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
 	.short	0
-	.short	-12288
-	.short	-8739
-	.short	-8739
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
-	.short	13
 	.short	0
 	.short	13
-	.short	0
-	.short	-8739
-	.short	-8739
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	-8739
-	.short	-8739
+	.short	3549
 	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	0
-	.short	-12288
-	.short	-8739
-	.short	-8739
-	.short	0
-	.short	0
-	.short	0
 	.short	0
 	.short	0
 	.short	0
@@ -14214,18 +14148,11 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	-8960
+	.short	13
+	.short	13
 	.short	0
+	.short	13
 	.short	0
 	.short	0
 	.short	0
@@ -14233,8 +14160,12 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	13
 	.short	0
+	.short	13
 	.short	0
+	.short	3549
+	.short	-8960
 	.short	0
 	.short	0
 	.short	0
@@ -14249,8 +14180,12 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	13
+	.short	3549
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
 	.short	0
 	.short	0
 	.short	0
@@ -14258,7 +14193,11 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	-12288
 	.short	0
+	.short	-12288
+	.short	-8960
+	.short	-12275
 	.short	0
 	.short	0
 	.short	0
@@ -14291,9 +14230,70 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
 	.short	0
+	.short	16
+	.short	4352
+	.short	16
+	.short	4368
+	.short	16
+	.short	4368
+	.short	16
+	.short	4368
+	.short	16
+	.short	4368
+	.short	4096
+	.short	256
+	.short	4352
+	.short	257
+	.short	4096
+	.short	256
+	.short	35
+	.short	256
+	.short	561
+	.short	256
+	.short	561
+	.short	256
+	.short	561
+	.short	256
+	.short	561
+	.short	256
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
 	.short	0
 	.short	0
 	.short	0
@@ -14614,33 +14614,6 @@ spritesheetTiles:
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
 	.short	0
 	.short	0
 	.short	0
@@ -14769,43 +14742,70 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	16
+	.short	4352
+	.short	16
+	.short	4368
+	.short	16
+	.short	4369
+	.short	16
+	.short	4369
+	.short	16
+	.short	4369
+	.short	16
+	.short	4369
+	.short	16
+	.short	13107
+	.short	16
+	.short	8738
+	.short	35
+	.short	256
+	.short	561
+	.short	256
+	.short	8977
+	.short	256
+	.short	8977
+	.short	256
+	.short	8977
+	.short	256
+	.short	8977
+	.short	256
+	.short	9011
+	.short	256
+	.short	8738
+	.short	256
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
 	.short	0
 	.short	0
 	.short	0
@@ -15126,32 +15126,6 @@ spritesheetTiles:
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
 	.short	0
 	.short	0
 	.short	0
@@ -15280,9 +15254,14 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	16
 	.short	0
+	.short	4400
 	.short	0
+	.short	4896
 	.short	0
+	.short	12832
+	.short	4369
 	.short	0
 	.short	0
 	.short	0
@@ -15292,8 +15271,13 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	256
 	.short	0
+	.short	785
 	.short	0
+	.short	561
+	.short	4369
+	.short	547
 	.short	0
 	.short	0
 	.short	0
@@ -15302,6 +15286,14 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
+	.short	21840
+	.short	21845
 	.short	0
 	.short	0
 	.short	0
@@ -15310,6 +15302,14 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
+	.short	21845
+	.short	1365
 	.short	0
 	.short	0
 	.short	0
