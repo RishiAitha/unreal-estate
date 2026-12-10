@@ -5,11 +5,11 @@
 //
 //	level1BG, 512x512@4, 
 //	+ palette 256 entries, not compressed
-//	+ 15 tiles (t|f|p reduced) not compressed
+//	+ 25 tiles (t|f|p reduced) not compressed
 //	+ regular map (in SBBs), not compressed, 64x64 
-//	Total size: 512 + 480 + 8192 = 9184
+//	Total size: 512 + 800 + 8192 = 9504
 //
-//	Time-stamp: 2026-12-07, 00:04:32
+//	Time-stamp: 2026-12-09, 21:11:04
 //	Exported by Cearn's GBA Image Transmogrifier, v0.8.3
 //	( http://www.coranac.com/projects/#grit )
 //
@@ -18,8 +18,8 @@
 #ifndef GRIT_LEVEL1BG_H
 #define GRIT_LEVEL1BG_H
 
-#define level1BGTilesLen 480
-extern const unsigned short level1BGTiles[240];
+#define level1BGTilesLen 800
+extern const unsigned short level1BGTiles[400];
 
 #define level1BGMapLen 8192
 extern const unsigned short level1BGMap[4096];

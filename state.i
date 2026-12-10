@@ -42,7 +42,11 @@ extern State current_state;
 
 extern int timer;
 extern int score;
+extern int multiplier;
 extern int highScore;
+
+extern int bgShiftDelay;
+extern int bg1hOff;
 # 2 "state.c" 2
 # 1 "mode0.h" 1
 
@@ -381,7 +385,7 @@ extern const unsigned short startBGPal[256];
 # 8 "state.c" 2
 # 1 "startBG1.h" 1
 # 22 "startBG1.h"
-extern const unsigned short startBG1Tiles[592];
+extern const unsigned short startBG1Tiles[288];
 
 
 extern const unsigned short startBG1Map[1024];
@@ -411,7 +415,7 @@ extern const unsigned short winBGPal[256];
 # 11 "state.c" 2
 # 1 "level1BG.h" 1
 # 22 "level1BG.h"
-extern const unsigned short level1BGTiles[240];
+extern const unsigned short level1BGTiles[400];
 
 
 extern const unsigned short level1BGMap[4096];
@@ -505,7 +509,7 @@ void initStart(void) {
     DMANow(3, startBGMap, ((SB*) 0x6000000), 2048 / 2);
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
 
-    DMANow(3, startBG1Tiles, ((CB*) 0x6000000) + 3, 1184 / 2);
+    DMANow(3, startBG1Tiles, ((CB*) 0x6000000) + 3, 576 / 2);
     DMANow(3, startBG1Map, ((SB*) 0x6000000) + 1, 2048 / 2);
     (*(volatile unsigned short*) 0x400000A) = ((3) << 2) | ((1) << 8) | (0 << 14);
 
@@ -566,7 +570,7 @@ void doInstructions(void) {
 void initGame(void) {
     if (!fromPause) {
         DMANow(3, level1BGPal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, level1BGTiles, ((CB*) 0x6000000) + 2, 480 / 2);
+        DMANow(3, level1BGTiles, ((CB*) 0x6000000) + 2, 800 / 2);
         DMANow(3, level1BGMap, ((SB*) 0x6000000), 8192 / 2);
 
         hOff = 36;

@@ -357,7 +357,11 @@ extern State current_state;
 
 extern int timer;
 extern int score;
+extern int multiplier;
 extern int highScore;
+
+extern int bgShiftDelay;
+extern int bg1hOff;
 # 6 "main.c" 2
 # 1 "startBG.h" 1
 # 22 "startBG.h"

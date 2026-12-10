@@ -37,6 +37,10 @@ extern State current_state;
 
 extern int timer;
 extern int score;
+extern int multiplier;
 extern int highScore;
+
+extern int bgShiftDelay;
+extern int bg1hOff;
 
 #endif

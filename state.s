@@ -189,7 +189,7 @@ initStart:
 	mov	lr, pc
 	bx	r4
 	mov	ip, #8
-	mov	r3, #592
+	mov	r3, #288
 	strh	ip, [r5, #8]	@ movhi
 	mov	r0, #3
 	ldr	r2, .L30+24
@@ -710,7 +710,7 @@ initGame:
 	mov	r6, ip
 	mov	lr, pc
 	bx	ip
-	mov	r3, #240
+	mov	r3, #400
 	mov	r0, #3
 	ldr	r2, .L99+12
 	ldr	r1, .L99+16
