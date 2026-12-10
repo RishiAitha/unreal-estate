@@ -1348,7 +1348,7 @@ void initializeHouses(void) {
         }
     }
 
-    correctHouse = rand() % (25 - 1);
+    correctHouse = rand() % 25;
     chooseCorrectHouse();
 }
 
@@ -1370,9 +1370,9 @@ void drawHouses(int palRow) {
 
 void chooseCorrectHouse(void) {
     oldCorrectHouse = correctHouse;
-    correctHouse = rand() % (25 - 1);
+    correctHouse = rand() % 25;
     while (correctHouse == oldCorrectHouse) {
-        correctHouse = rand() % (25 - 1);
+        correctHouse = rand() % 25;
     }
 }
 

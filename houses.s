@@ -150,20 +150,22 @@ initializeHouses:
 	ldr	r5, .L16+24
 	smull	r3, r2, r5, r0
 	asr	r3, r0, #31
-	rsb	r3, r3, r2, asr #2
+	rsb	r3, r3, r2, asr #3
+	add	r3, r3, r3, lsl #2
 	ldr	r4, .L16+28
-	add	r3, r3, r3, lsl #1
-	sub	r3, r0, r3, lsl #3
+	add	r3, r3, r3, lsl #2
+	sub	r3, r0, r3
 	str	r3, [r4]
 	str	r3, [r4, #4]
 	mov	lr, pc
 	bx	r6
 	smull	r3, r2, r5, r0
 	asr	r3, r0, #31
-	rsb	r3, r3, r2, asr #2
-	add	r3, r3, r3, lsl #1
+	rsb	r3, r3, r2, asr #3
+	add	r3, r3, r3, lsl #2
 	ldr	r2, [r4, #4]
-	sub	r3, r0, r3, lsl #3
+	add	r3, r3, r3, lsl #2
+	sub	r3, r0, r3
 	cmp	r2, r3
 	str	r3, [r4]
 	bne	.L1
@@ -173,10 +175,11 @@ initializeHouses:
 	bx	r3
 	smull	r3, r1, r5, r0
 	asr	r3, r0, #31
-	rsb	r3, r3, r1, asr #2
+	rsb	r3, r3, r1, asr #3
+	add	r3, r3, r3, lsl #2
 	ldr	r2, [r4, #4]
-	add	r3, r3, r3, lsl #1
-	sub	r3, r0, r3, lsl #3
+	add	r3, r3, r3, lsl #2
+	sub	r3, r0, r3
 	cmp	r3, r2
 	str	r3, [r4]
 	beq	.L7
@@ -194,7 +197,7 @@ initializeHouses:
 	.word	houses
 	.word	-858993459
 	.word	__aeabi_idivmod
-	.word	715827883
+	.word	1374389535
 	.word	.LANCHOR0
 	.size	initializeHouses, .-initializeHouses
 	.align	2
@@ -299,10 +302,11 @@ chooseCorrectHouse:
 	ldr	r5, .L34+8
 	smull	r3, r2, r5, r0
 	asr	r3, r0, #31
-	rsb	r3, r3, r2, asr #2
-	add	r3, r3, r3, lsl #1
+	rsb	r3, r3, r2, asr #3
+	add	r3, r3, r3, lsl #2
 	ldr	r2, [r4, #4]
-	sub	r3, r0, r3, lsl #3
+	add	r3, r3, r3, lsl #2
+	sub	r3, r0, r3
 	cmp	r3, r2
 	str	r3, [r4]
 	bne	.L29
@@ -311,10 +315,11 @@ chooseCorrectHouse:
 	bx	r6
 	smull	r3, r1, r5, r0
 	asr	r3, r0, #31
-	rsb	r3, r3, r1, asr #2
+	rsb	r3, r3, r1, asr #3
+	add	r3, r3, r3, lsl #2
 	ldr	r2, [r4, #4]
-	add	r3, r3, r3, lsl #1
-	sub	r3, r0, r3, lsl #3
+	add	r3, r3, r3, lsl #2
+	sub	r3, r0, r3
 	cmp	r3, r2
 	str	r3, [r4]
 	beq	.L31
@@ -326,7 +331,7 @@ chooseCorrectHouse:
 .L34:
 	.word	.LANCHOR0
 	.word	rand
-	.word	715827883
+	.word	1374389535
 	.size	chooseCorrectHouse, .-chooseCorrectHouse
 	.align	2
 	.global	drawCorrectHouse

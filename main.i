@@ -361,6 +361,10 @@ extern int score;
 extern int multiplier;
 extern int highScore;
 
+extern int playerDelay;
+extern int timerDelay;
+extern int scoreDelay;
+extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
 # 6 "main.c" 2

@@ -34,13 +34,17 @@ void driveStates(void);
 extern State game_states[6];
 extern State current_state;
 
-#define LEVEL_TIMER 5
+#define LEVEL_TIMER 15
 
 extern int timer;
 extern int score;
 extern int multiplier;
 extern int highScore;
 
+extern int playerDelay;
+extern int timerDelay;
+extern int scoreDelay;
+extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
 

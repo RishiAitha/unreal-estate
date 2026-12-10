@@ -46,6 +46,10 @@ extern int score;
 extern int multiplier;
 extern int highScore;
 
+extern int playerDelay;
+extern int timerDelay;
+extern int scoreDelay;
+extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
 # 2 "state.c" 2
@@ -520,7 +524,7 @@ Progress current_progress = OPENING;
 int fromPause = 0;
 
 
-int score;
+int score = 0;
 int highScore = 0;
 int multiplier = 0;
 int timer;
@@ -528,6 +532,8 @@ int timer;
 
 int playerDelay = 0;
 int timerDelay = 0;
+int scoreDelay = 0;
+int immunityDelay = 0;
 int bgShiftDelay = 0;
 int bg1hOff = 0;
 
@@ -641,8 +647,8 @@ void initGame(void) {
         (*(volatile unsigned short*) 0x04000010) = hOff;
         (*(volatile unsigned short*) 0x04000012) = vOff;
 
-        score = 0;
-        timer = 5;
+        timer = 15;
+        multiplier = 0;
 
         initializePlayer();
 
@@ -664,7 +670,7 @@ void doGame(void) {
     updatePlayer(playerDelay < 1);
     updateUI();
 
-    if ((!(~(oldButtons) & ((1<<0))) && (~(buttons) & ((1<<0))))) {
+    if ((!(~(oldButtons) & ((1<<0))) && (~(buttons) & ((1<<0)))) && immunityDelay <= 0) {
         if ((colorAt(player.x + (player.width / 2), player.y + 1, (u8*) gameCollisionMapBitmap, 512) == 2)
             || (colorAt(player.x + (player.width) - 1, player.y + 1, (u8*) gameCollisionMapBitmap, 512) == 2)
             || (colorAt(player.x, player.y + 1, (u8*) gameCollisionMapBitmap, 512) == 2)) {
@@ -672,10 +678,18 @@ void doGame(void) {
             int chosenHouse = (player.x / 48) + (((player.y + 8) / 48) * 5) - 5;
 
             if (chosenHouse == correctHouse) {
-                score++;
+                multiplier += 50;
                 chooseCorrectHouse();
+            } else {
+                multiplier -= 25;
             }
+
+            immunityDelay = 5 * 60;
         }
+    }
+
+    if (immunityDelay > 0) {
+
     }
 
     drawPlayer();
@@ -695,6 +709,21 @@ void doGame(void) {
 
     if (timerDelay == 60 - 1) {
         timer--;
+        if (multiplier > 0) multiplier -= 1;
+        mgba_printf("score: %d, mult: %d", score, multiplier);
+    }
+
+    if (multiplier > 0 && scoreDelay >= (100 - multiplier)) {
+        score++;
+        scoreDelay = 0;
+    }
+
+    if (multiplier >= 100) {
+        multiplier = 100;
+    }
+
+    if (multiplier <= 0) {
+        multiplier = 0;
     }
 
     if (timer < 0) {
@@ -718,6 +747,8 @@ void doGame(void) {
 
     playerDelay = (playerDelay + 1) % 2;
     timerDelay = (timerDelay + 1) % 60;
+    scoreDelay = (scoreDelay + 1) % 100;
+    if (immunityDelay > 0) immunityDelay--;
 
     waitForVBlank();
 
