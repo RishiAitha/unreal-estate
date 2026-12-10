@@ -1125,7 +1125,7 @@ void initializePlayer(void) {
     player.width = 16;
     player.height = 16;
     player.timeUntilNextFrame = 10;
-    player.direction = NONE;
+    player.direction = RIGHT;
     player.isAnimating = 0;
     player.currentFrame = 0;
     player.numFrames = 3;
@@ -1135,8 +1135,6 @@ void initializePlayer(void) {
 void updatePlayer(int doMovement) {
 
     if (doMovement) {
-        player.isAnimating = 0;
-        player.direction = NONE;
 
         int leftX = player.x + 2;
         int rightX = player.x + player.width - 2 - 1;
@@ -1145,6 +1143,8 @@ void updatePlayer(int doMovement) {
         int centerX = player.x + (player.width / 2);
         int centerY = player.y + (player.height / 2);
         u8 *collisionMap = (u8*) gameCollisionMapBitmap;
+
+        player.isAnimating = 0;
 
         if ((~(buttons) & ((1<<6)))) {
             player.direction = UP;
@@ -1208,19 +1208,15 @@ void updatePlayer(int doMovement) {
         }
     }
 
-    if (player.isAnimating) {
-        player.timeUntilNextFrame--;
-        if (player.timeUntilNextFrame == 0) {
-            player.timeUntilNextFrame = 10;
-            player.currentFrame = (player.currentFrame + 1) % player.numFrames;
-        }
-    } else {
-        player.currentFrame = 0;
+    player.timeUntilNextFrame--;
+    if (player.timeUntilNextFrame == 0) {
+        player.timeUntilNextFrame = 10;
+        player.currentFrame = (player.currentFrame + 1) % player.numFrames;
     }
 }
 
 void drawPlayer(void) {
     shadowOAM[1].attr0 = (0<<13) | (0<<14) | ((player.y - vOff) & 0xFF);
     shadowOAM[1].attr1 = (1<<14) | ((player.x - hOff) & 0x1FF);
-    shadowOAM[1].attr2 = ((((player.currentFrame * 2) * (32) + (player.direction * 2))) & 0x3FF);
+    shadowOAM[1].attr2 = ((((player.currentFrame * 2) * (32) + ((player.direction - 1) * 2 + player.isAnimating * 8))) & 0x3FF) | (((2) & 0xF) <<12);
 }

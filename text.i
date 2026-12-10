@@ -331,6 +331,6 @@ void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
     for (int i = 0; i < space; i++) {
         shadowOAM[oamIndex + i].attr0 = (0<<13) | (0<<14) | ((y) & 0xFF);
         shadowOAM[oamIndex + i].attr1 = (0<<14) | ((x + (i * 8)) & 0x1FF);
-        shadowOAM[oamIndex + i].attr2 = ((((5) * (32) + (19 + (digits[i])))) & 0x3FF) | (((0) & 0xF) <<12);
+        shadowOAM[oamIndex + i].attr2 = ((((6) * (32) + (19 + (digits[i])))) & 0x3FF) | (((0) & 0xF) <<12);
     }
 }

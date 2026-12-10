@@ -74,7 +74,7 @@ drawNumberSprites:
 	add	ip, r0, #8
 	and	r1, r0, r7
 	lsl	r0, ip, #16
-	add	r2, r2, #179
+	add	r2, r2, #211
 	lsr	r0, r0, #16
 	and	r2, r2, r6
 	cmp	r0, r5
