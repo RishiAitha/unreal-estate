@@ -53,7 +53,7 @@
 - There are four looping music tracks (from the internet) for the menu/levels and two single-play sound effects (also from online) for success and failure
 - There is a cheat (toggled with LSHOULDER) which adds an indicator on screen to show which is the correct house
 - The instructions menu and dialogue system allows the player to know how to play without help
-- There are very few bugs
+- There are very few bugs (if any)
 
 #### Extra Credit Considerations
 - I'll just write anything relatively complicated here, as the suggestions are relatively open:
