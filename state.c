@@ -411,7 +411,7 @@ void initMenu(void) {
 
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
 
-    drawDialogue(1, 1, currentDialogueList[0], 20, currentDialogueSizes[0], openingMap);
+    drawDialogue(2, 2, currentDialogueList[0], 17, currentDialogueSizes[0], openingMap);
     dialogueCount++;
 
     waitForVBlank();
@@ -435,8 +435,8 @@ void doMenu(void) {
     if (BUTTON_PRESSED(BUTTON_START)) {
 
         if (dialogueCount < dialogueMax) {
-            drawDialogue(1, 1, "                                                                                                                                                                ", 20, 160, openingMap);
-            drawDialogue(1, 1, currentDialogueList[dialogueCount], 20, currentDialogueSizes[dialogueCount], openingMap);
+            drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, openingMap);
+            drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], openingMap);
             dialogueCount++;
 
             if (dialogueCount >= dialogueMax && buttonActive != 0) {

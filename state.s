@@ -817,7 +817,7 @@ initMenu:
 	bx	r5
 	mov	ip, #67108864
 	mov	lr, #8
-	mov	r1, #1
+	mov	r1, #2
 	ldr	r2, [r4, #88]
 	ldr	r0, .L109+52
 	strh	lr, [ip, #8]	@ movhi
@@ -825,7 +825,7 @@ initMenu:
 	str	r0, [sp, #4]
 	ldr	r0, [r4, #92]
 	ldr	r0, [r0]
-	mov	r3, #20
+	mov	r3, #17
 	str	r0, [sp]
 	ldr	r6, .L109+56
 	mov	r0, r1
@@ -855,7 +855,7 @@ initMenu:
 	ldr	r1, .L109+68
 	mov	lr, pc
 	bx	r5
-	mov	r3, #608
+	mov	r3, #688
 	mov	r0, #3
 	ldr	r2, .L109+16
 	ldr	r1, .L109+72
@@ -982,7 +982,7 @@ initMenu:
 	.ascii	"                                                   "
 	.ascii	"                                                   "
 	.ascii	"                                                   "
-	.ascii	"       \000"
+	.ascii	"                                  \000"
 	.text
 	.align	2
 	.global	doMenu
@@ -1101,10 +1101,10 @@ doMenu:
 	tst	r2, #8
 	bne	.L129
 .L131:
-	mov	r1, #1
-	mov	r0, #160
+	mov	r1, #2
+	mov	r0, #187
 	ldr	r5, .L170+24
-	mov	r3, #20
+	mov	r3, #17
 	ldr	r2, .L170+28
 	str	r0, [sp]
 	ldr	r6, .L170+32
@@ -1112,14 +1112,14 @@ doMenu:
 	str	r5, [sp, #4]
 	mov	lr, pc
 	bx	r6
-	mov	r1, #1
+	mov	r1, #2
 	ldr	r0, [r4, #72]
 	ldr	r2, [r4, #88]
 	ldr	r2, [r2, r0, lsl #2]
 	str	r5, [sp, #4]
 	ldr	ip, [r4, #92]
 	ldr	r0, [ip, r0, lsl #2]
-	mov	r3, #20
+	mov	r3, #17
 	str	r0, [sp]
 	mov	r0, r1
 	mov	lr, pc

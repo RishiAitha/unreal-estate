@@ -464,7 +464,7 @@ extern const unsigned short gameCollisionMapPal[256];
 
 # 1 "opening.h" 1
 # 22 "opening.h"
-extern const unsigned short openingTiles[608];
+extern const unsigned short openingTiles[688];
 
 
 extern const unsigned short openingMap[1024];
@@ -936,7 +936,7 @@ void initMenu(void) {
 
     if (current_progress == OPENING) {
         DMANow(3, openingPal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, openingTiles, ((CB*) 0x6000000) + 2, 1216 / 2);
+        DMANow(3, openingTiles, ((CB*) 0x6000000) + 2, 1376 / 2);
         DMANow(3, openingMap, ((SB*) 0x6000000), 2048 / 2);
         dialogueMax = 3;
         buttonActive = 1;
@@ -979,7 +979,7 @@ void initMenu(void) {
 
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
 
-    drawDialogue(1, 1, currentDialogueList[0], 20, currentDialogueSizes[0], openingMap);
+    drawDialogue(2, 2, currentDialogueList[0], 17, currentDialogueSizes[0], openingMap);
     dialogueCount++;
 
     waitForVBlank();
@@ -1003,8 +1003,8 @@ void doMenu(void) {
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
 
         if (dialogueCount < dialogueMax) {
-            drawDialogue(1, 1, "                                                                                                                                                                ", 20, 160, openingMap);
-            drawDialogue(1, 1, currentDialogueList[dialogueCount], 20, currentDialogueSizes[dialogueCount], openingMap);
+            drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, openingMap);
+            drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], openingMap);
             dialogueCount++;
 
             if (dialogueCount >= dialogueMax && buttonActive != 0) {
