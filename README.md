@@ -72,6 +72,7 @@
         - Sidebar Panels - 20 to 22
         - Enemies - 23 to 26
         - Houses - 27 to 128
+    - I save the high score to the gamepak and load it again so it can be compared between sessions
 
 #### Bugs
 - There aren't any as far as I'm aware!
