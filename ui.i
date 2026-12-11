@@ -102,13 +102,14 @@ typedef struct {
   Sprite components[4];
   int choices[4];
 } House;
-# 99 "sprites.h"
+# 100 "sprites.h"
 extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
 extern Sprite menuButton;
+extern Sprite enemies[4];
 # 3 "ui.c" 2
 # 1 "mode0.h" 1
 # 32 "mode0.h"
@@ -179,6 +180,8 @@ extern int scoreDelay;
 extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
+extern int immunityActive;
+extern int immunityColor;
 
 extern int dialogueNum;
 
@@ -195,27 +198,27 @@ void initializeUI(void) {
         sidebarPanels[i].y = (i * 64);
         sidebarPanels[i].width = 64;
         sidebarPanels[i].height = 64;
-        sidebarPanels[i].oamIndex = 24 + i;
+        sidebarPanels[i].oamIndex = 20 + i;
     }
     for (int i = 0; i < 3; i++) {
         timerDisplay[i].x = 192;
         timerDisplay[i].y = 24;
         timerDisplay[i].width = 64;
         timerDisplay[i].height = 32;
-        timerDisplay[i].oamIndex = 6 + i;
+        timerDisplay[i].oamIndex = 2 + i;
     }
     for (int i = 0; i < 3; i++) {
         multDisplay[i].x = 194;
         multDisplay[i].y = 48;
         multDisplay[i].width = 32;
         multDisplay[i].height = 64;
-        multDisplay[i].oamIndex = 16 + i;
+        multDisplay[i].oamIndex = 12 + i;
     }
 }
 
 void updateUI(void) {
     timerDisplay[1].x = (192 + ((48 * timer) / 60));
-    multDisplay[1].y = (48 - ((64 * displayMult) / 100));
+    multDisplay[1].y = (48 - ((56 * displayMult) / 100));
 }
 
 void drawUI(void) {
@@ -234,22 +237,22 @@ void drawUI(void) {
         shadowOAM[multDisplay[i].oamIndex].attr1 = (3<<14) | ((multDisplay[i].x) & 0x1FF);
         shadowOAM[multDisplay[i].oamIndex].attr2 = ((((22) * (32) + (8 + (4 * i)))) & 0x3FF);
     }
-    shadowOAM[15].attr0 = (0<<13) | (1<<14) | ((0) & 0xFF);
-    shadowOAM[15].attr1 = (3<<14) | ((192) & 0x1FF);
-    shadowOAM[15].attr2 = ((((8) * (32) + (24))) & 0x3FF);
+    shadowOAM[11].attr0 = (0<<13) | (1<<14) | ((0) & 0xFF);
+    shadowOAM[11].attr1 = (3<<14) | ((192) & 0x1FF);
+    shadowOAM[11].attr2 = ((((8) * (32) + (24))) & 0x3FF);
 
-    shadowOAM[5].attr0 = (0<<13) | (2<<14) | ((48) & 0xFF);
-    shadowOAM[5].attr1 = (3<<14) | ((212) & 0x1FF);
-    shadowOAM[5].attr2 = ((((12) * (32) + (20))) & 0x3FF);
+    shadowOAM[1].attr0 = (0<<13) | (2<<14) | ((48) & 0xFF);
+    shadowOAM[1].attr1 = (3<<14) | ((212) & 0x1FF);
+    shadowOAM[1].attr2 = ((((12) * (32) + (20))) & 0x3FF);
 }
 
 void drawGuessFeedback(int type) {
     if (type == 0) {
-        shadowOAM[9].attr0 = (2<<8);
+        shadowOAM[5].attr0 = (2<<8);
     } else {
-        shadowOAM[9].attr0 = (0<<13) | (1<<14) | ((95) & 0xFF);
-        shadowOAM[9].attr1 = (2<<14) | ((212) & 0x1FF);
-        shadowOAM[9].attr2 = ((((8 + ((type - 1) * 2)) * (32) + (20))) & 0x3FF);
+        shadowOAM[5].attr0 = (0<<13) | (1<<14) | ((95) & 0xFF);
+        shadowOAM[5].attr1 = (2<<14) | ((212) & 0x1FF);
+        shadowOAM[5].attr2 = ((((8 + ((type - 1) * 2)) * (32) + (20))) & 0x3FF);
     }
 }
 

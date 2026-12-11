@@ -98,13 +98,14 @@ typedef struct {
   Sprite components[4];
   int choices[4];
 } House;
-# 99 "sprites.h"
+# 100 "sprites.h"
 extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
 extern Sprite menuButton;
+extern Sprite enemies[4];
 # 3 "text.c" 2
 # 1 "print.h" 1
 # 25 "print.h"

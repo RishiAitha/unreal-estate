@@ -49,6 +49,8 @@ extern int scoreDelay;
 extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
+extern int immunityActive;
+extern int immunityColor;
 
 extern int dialogueNum;
 

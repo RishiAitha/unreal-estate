@@ -13,27 +13,27 @@ void initializeUI(void) {
         sidebarPanels[i].y = (i * 64);
         sidebarPanels[i].width = 64;
         sidebarPanels[i].height = 64;
-        sidebarPanels[i].oamIndex = 24 + i;
+        sidebarPanels[i].oamIndex = 20 + i;
     }
     for (int i = 0; i < TIMER_DISPLAY_COUNT; i++) {
         timerDisplay[i].x = 192;
         timerDisplay[i].y = 24;
         timerDisplay[i].width = 64;
         timerDisplay[i].height = 32;
-        timerDisplay[i].oamIndex = 6 + i;
+        timerDisplay[i].oamIndex = 2 + i;
     }
     for (int i = 0; i < MULT_DISPLAY_COUNT; i++) {
         multDisplay[i].x = 194;
         multDisplay[i].y = 48;
         multDisplay[i].width = 32;
         multDisplay[i].height = 64;
-        multDisplay[i].oamIndex = 16 + i;
+        multDisplay[i].oamIndex = 12 + i;
     }
 }
 
 void updateUI(void) {
-    timerDisplay[1].x = (192 + ((48 * timer) / LEVEL_TIMER));
-    multDisplay[1].y = (48 - ((64 * displayMult) / MAX_MULT));
+    timerDisplay[1].x = (192 + ((44 * timer) / LEVEL_TIMER));
+    multDisplay[1].y = (48 - ((56 * displayMult) / MAX_MULT));
 }
 
 void drawUI(void) {

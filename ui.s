@@ -33,7 +33,7 @@ initializeUI:
 	str	r1, [r3, #116]
 	mov	r0, #192
 	mov	r1, #24
-	mov	r2, #26
+	mov	r2, #22
 	str	r0, [r3, #144]
 	str	r1, [r3, #148]
 	str	r0, [r3, #192]
@@ -42,9 +42,9 @@ initializeUI:
 	str	r1, [r3, #244]
 	mov	r0, #194
 	mov	r1, #48
-	mov	ip, #24
+	mov	ip, #20
 	strb	r2, [r3, #140]
-	mov	r2, #8
+	mov	r2, #4
 	str	r0, [r3, #288]
 	str	r1, [r3, #292]
 	str	r0, [r3, #336]
@@ -57,8 +57,8 @@ initializeUI:
 	mov	r5, #0
 	strb	ip, [r3, #44]
 	strb	r2, [r3, #284]
-	mov	ip, #25
-	mov	r2, #17
+	mov	ip, #21
+	mov	r2, #13
 	stm	r3, {r4-r5}
 	str	r0, [r3, #304]
 	str	r1, [r3, #308]
@@ -68,12 +68,12 @@ initializeUI:
 	str	r1, [r3, #404]
 	mov	r4, #192
 	mov	r5, #64
-	mov	r1, #6
-	mov	lr, #18
+	mov	r1, #2
+	mov	lr, #14
 	strb	ip, [r3, #92]
 	strb	r2, [r3, #380]
-	mov	ip, #16
-	mov	r2, #7
+	mov	ip, #12
+	mov	r2, #3
 	mov	r0, #64
 	str	r4, [r3, #48]
 	str	r5, [r3, #52]
@@ -111,13 +111,14 @@ updateUI:
 	ldr	r2, .L8
 	ldr	r3, .L8+4
 	ldr	r2, [r2]
-	ldr	r0, .L8+8
 	ldr	r3, [r3]
+	ldr	r0, .L8+8
 	add	r2, r2, r2, lsl #1
 	lsl	r2, r2, #4
 	ldr	ip, .L8+12
+	rsb	r3, r3, r3, lsl #3
 	smull	r1, r0, r2, r0
-	lsl	r3, r3, #6
+	lsl	r3, r3, #3
 	smull	r1, ip, r3, ip
 	asr	r1, r2, #31
 	asr	r3, r3, #31
@@ -217,14 +218,14 @@ drawUI:
 	mov	r1, #280
 	mov	r2, #404
 	ldr	ip, .L18+28
-	strh	ip, [r3, #122]	@ movhi
+	strh	ip, [r3, #90]	@ movhi
 	ldr	ip, .L18+32
-	strh	ip, [r3, #40]	@ movhi
+	strh	ip, [r3, #8]	@ movhi
 	ldr	ip, .L18+36
-	strh	r0, [r3, #120]	@ movhi
-	strh	ip, [r3, #42]	@ movhi
-	strh	r1, [r3, #124]	@ movhi
-	strh	r2, [r3, #44]	@ movhi
+	strh	r0, [r3, #88]	@ movhi
+	strh	ip, [r3, #10]	@ movhi
+	strh	r1, [r3, #92]	@ movhi
+	strh	r2, [r3, #12]	@ movhi
 	pop	{r4, r5, r6, r7, r8, lr}
 	bx	lr
 .L19:
@@ -257,12 +258,12 @@ drawGuessFeedback:
 	ldrne	r2, .L23+4
 	lslne	r0, r0, #6
 	addne	r0, r0, #212
-	strhne	r2, [r3, #74]	@ movhi
+	strhne	r2, [r3, #42]	@ movhi
 	ldreq	r3, .L23
 	ldrne	r2, .L23+8
 	andne	r0, r0, #1020
-	strhne	r0, [r3, #76]	@ movhi
-	strh	r2, [r3, #72]	@ movhi
+	strhne	r0, [r3, #44]	@ movhi
+	strh	r2, [r3, #40]	@ movhi
 	bx	lr
 .L24:
 	.align	2

@@ -966,13 +966,14 @@ typedef struct {
   Sprite components[4];
   int choices[4];
 } House;
-# 99 "sprites.h"
+# 100 "sprites.h"
 extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
 extern Sprite menuButton;
+extern Sprite enemies[4];
 # 4 "houses.c" 2
 # 1 "mode0.h" 1
 # 32 "mode0.h"
@@ -1376,13 +1377,13 @@ void chooseCorrectHouse(void) {
 }
 
 void drawCorrectHouse(int palRow) {
-    int startingOAMIndex = 23;
+    int startingOAMIndex = 19;
     for (int i = 0; i < 4; i++) {
         shadowOAM[startingOAMIndex - i].attr0 = (0<<13) | (0<<14) | ((112 + ((i % 2) * 24)) & 0xFF);
         shadowOAM[startingOAMIndex - i].attr1 = (2<<14) | ((192 + ((i / 2) * 24)) & 0x1FF);
         shadowOAM[startingOAMIndex - i].attr2 = (((((i * 4) + 6) * (32) + (houses[correctHouse].choices[i] * 4))) & 0x3FF) | (((palRow) & 0xF) <<12);
     }
-    shadowOAM[19].attr0 = (0<<13) | (0<<14) | ((112) & 0xFF);
-    shadowOAM[19].attr1 = (3<<14) | ((192) & 0x1FF);
-    shadowOAM[19].attr2 = ((((22) * (32) + (0))) & 0x3FF) | (((palRow) & 0xF) <<12);
+    shadowOAM[15].attr0 = (0<<13) | (0<<14) | ((112) & 0xFF);
+    shadowOAM[15].attr1 = (3<<14) | ((192) & 0x1FF);
+    shadowOAM[15].attr2 = ((((22) * (32) + (0))) & 0x3FF) | (((palRow) & 0xF) <<12);
 }

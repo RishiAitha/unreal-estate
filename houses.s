@@ -373,18 +373,18 @@ drawCorrectHouse:
 	orr	r2, r2, r6
 	orr	r3, r3, r5, lsr #16
 	cmp	r1, #4
-	strh	r7, [ip, #184]	@ movhi
-	strh	r2, [ip, #186]	@ movhi
-	strh	r3, [ip, #188]	@ movhi
+	strh	r7, [ip, #152]	@ movhi
+	strh	r2, [ip, #154]	@ movhi
+	strh	r3, [ip, #156]	@ movhi
 	sub	ip, ip, #8
 	bne	.L37
 	mov	r3, #112
 	ldr	r2, .L40+16
 	lsl	r0, r0, #12
 	orr	r0, r0, #704
-	strh	r2, [r4, #154]	@ movhi
-	strh	r0, [r4, #156]	@ movhi
-	strh	r3, [r4, #152]	@ movhi
+	strh	r2, [r4, #122]	@ movhi
+	strh	r0, [r4, #124]	@ movhi
+	strh	r3, [r4, #120]	@ movhi
 	pop	{r4, r5, r6, r7, r8, lr}
 	bx	lr
 .L41:

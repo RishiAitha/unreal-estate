@@ -1,11 +1,11 @@
 Player - 0
-Enemies - 1 to 4
-Character - 5
-Timer - 6 to 8
-Guess Feedback (Effect) - 9
-Score - 10 to 14
-Score Label - 15
-Popularity Gauge (Multiplier) - 16 to 18
-Correct House Components - 19 to 23
-Sidebar Panels - 24 to 26
+Character - 1
+Timer - 2 to 4
+Guess Feedback (Effect) - 5
+Score - 6 to 10
+Score Label - 11
+Popularity Gauge (Multiplier) - 12 to 14
+Correct House Components - 15 to 19
+Sidebar Panels - 20 to 22
+Enemies - 23 to 26
 Houses - 27 to 128

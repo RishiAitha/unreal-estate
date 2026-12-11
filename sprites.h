@@ -91,6 +91,7 @@ typedef struct {
 #define SIDEBAR_PANELS_COUNT 3
 #define TIMER_DISPLAY_COUNT 3
 #define MULT_DISPLAY_COUNT 3
+#define ENEMY_COUNT 4
 
 #define GREEN 0x03E0
 #define RED 0x001F
@@ -102,5 +103,6 @@ extern Sprite sidebarPanels[SIDEBAR_PANELS_COUNT];
 extern Sprite timerDisplay[TIMER_DISPLAY_COUNT];
 extern Sprite multDisplay[MULT_DISPLAY_COUNT];
 extern Sprite menuButton;
+extern Sprite enemies[ENEMY_COUNT];
 
 #endif

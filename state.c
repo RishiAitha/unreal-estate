@@ -25,6 +25,7 @@
 #include "player.h"
 #include "houses.h"
 #include "ui.h"
+#include "enemy.h"
 
 #include "dialogue.h"
 
@@ -198,11 +199,19 @@ void initGame(void) {
 
         initializePlayer();
 
+        if (current_progress == LEVEL1) {
+            initializeEnemies(2);
+        } else if (current_progress == LEVEL2) {
+            initializeEnemies(3);
+        } else {
+            initializeEnemies(4);
+        }
+
         initializeHouses();
 
         initializeUI();
 
-        drawNumberSprites(196, 16, score, 10, 5);
+        drawNumberSprites(196, 16, score, 6, 5);
     }
 }
 
@@ -213,6 +222,15 @@ void doGame(void) {
     }
 
     updatePlayer(playerDelay < PLAYER_FRAMEDELAY);
+
+    if (current_progress == LEVEL1) {
+        updateEnemies(2);
+    } else if (current_progress == LEVEL2) {
+        updateEnemies(3);
+    } else {
+        updateEnemies(4);
+    }
+    
     updateUI();
 
     if (BUTTON_PRESSED(BUTTON_A) && immunityDelay <= 0) {
@@ -288,19 +306,24 @@ void doGame(void) {
     }
 
     drawPlayer();
-    drawUI();
-    drawNumberSprites(196, 16, score, 10, 5);
+
     if (current_progress == LEVEL1) {
+        drawEnemies(2);
         drawHouses(2);
         drawCorrectHouse(2);
     } else if (current_progress == LEVEL2) {
+        drawEnemies(3);
         drawHouses(3);
         drawCorrectHouse(3);
     } else {
+        drawEnemies(4);
         drawHouses(4);
         drawCorrectHouse(4);
     }
-
+    
+    drawUI();
+    drawNumberSprites(196, 16, score, 6, 5);
+    
     if (timerDelay == SECOND_FRAMES - 1) { // EVERY SECOND
         timer--;
         if (multiplier > 0) multiplier -= 1;
@@ -311,15 +334,15 @@ void doGame(void) {
         scoreDelay = 0;
     }
 
-    if (multiplier >= MAX_MULT) {
+    if (multiplier > MAX_MULT) {
         multiplier = MAX_MULT;
     }
 
-    if (multiplier <= 0) {
+    if (multiplier < 0) {
         multiplier = 0;
     }
 
-    if (score >= 99999) {
+    if (score > 99999) {
         score = 99999;
     }
 
@@ -514,7 +537,7 @@ void initWin(void) {
 
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
 
-    drawNumberSprites(100, 90, highScore, 10, 5);
+    drawNumberSprites(100, 90, highScore, 6, 5);
 
     waitForVBlank();
 

@@ -54,6 +54,8 @@ extern int scoreDelay;
 extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
+extern int immunityActive;
+extern int immunityColor;
 
 extern int dialogueNum;
 
@@ -158,13 +160,14 @@ typedef struct {
   Sprite components[4];
   int choices[4];
 } House;
-# 99 "sprites.h"
+# 100 "sprites.h"
 extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
 extern Sprite menuButton;
+extern Sprite enemies[4];
 # 4 "state.c" 2
 # 1 "text.h" 1
 
@@ -556,6 +559,16 @@ void drawUI(void);
 void drawGuessFeedback(int type);
 void drawButton(int x, int y);
 # 28 "state.c" 2
+# 1 "enemy.h" 1
+
+
+
+
+
+void initializeEnemies(int count);
+void updateEnemies(int count);
+void drawEnemies(int count);
+# 29 "state.c" 2
 
 # 1 "dialogue.h" 1
 
@@ -588,7 +601,7 @@ extern const int menu2OptionSizes[2];
 
 extern const char* const endingDialogue[3];
 extern const int endingDialogueSizes[3];
-# 30 "state.c" 2
+# 31 "state.c" 2
 
 
 
@@ -760,11 +773,19 @@ void initGame(void) {
 
         initializePlayer();
 
+        if (current_progress == LEVEL1) {
+            initializeEnemies(2);
+        } else if (current_progress == LEVEL2) {
+            initializeEnemies(3);
+        } else {
+            initializeEnemies(4);
+        }
+
         initializeHouses();
 
         initializeUI();
 
-        drawNumberSprites(196, 16, score, 10, 5);
+        drawNumberSprites(196, 16, score, 6, 5);
     }
 }
 
@@ -775,6 +796,15 @@ void doGame(void) {
     }
 
     updatePlayer(playerDelay < 1);
+
+    if (current_progress == LEVEL1) {
+        updateEnemies(2);
+    } else if (current_progress == LEVEL2) {
+        updateEnemies(3);
+    } else {
+        updateEnemies(4);
+    }
+
     updateUI();
 
     if ((!(~(oldButtons) & ((1<<0))) && (~(buttons) & ((1<<0)))) && immunityDelay <= 0) {
@@ -850,18 +880,23 @@ void doGame(void) {
     }
 
     drawPlayer();
-    drawUI();
-    drawNumberSprites(196, 16, score, 10, 5);
+
     if (current_progress == LEVEL1) {
+        drawEnemies(2);
         drawHouses(2);
         drawCorrectHouse(2);
     } else if (current_progress == LEVEL2) {
+        drawEnemies(3);
         drawHouses(3);
         drawCorrectHouse(3);
     } else {
+        drawEnemies(4);
         drawHouses(4);
         drawCorrectHouse(4);
     }
+
+    drawUI();
+    drawNumberSprites(196, 16, score, 6, 5);
 
     if (timerDelay == 60 - 1) {
         timer--;
@@ -873,15 +908,15 @@ void doGame(void) {
         scoreDelay = 0;
     }
 
-    if (multiplier >= 100) {
+    if (multiplier > 100) {
         multiplier = 100;
     }
 
-    if (multiplier <= 0) {
+    if (multiplier < 0) {
         multiplier = 0;
     }
 
-    if (score >= 99999) {
+    if (score > 99999) {
         score = 99999;
     }
 
@@ -1076,7 +1111,7 @@ void initWin(void) {
 
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
 
-    drawNumberSprites(100, 90, highScore, 10, 5);
+    drawNumberSprites(100, 90, highScore, 6, 5);
 
     waitForVBlank();
 
