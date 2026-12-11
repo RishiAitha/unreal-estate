@@ -36,6 +36,7 @@
 #include "level3Song.h"
 #include "correctEffect.h"
 #include "wrongEffect.h"
+#include "sound.h"
 
 #define PAUSE_OAMINDEX 0
 
@@ -96,6 +97,62 @@ int jeapordy = 0;
 int multBoost = 0;
 int shield = 0;
 
+int musicStartTime = 0;
+int songTimerInterval = 0;
+int vBlankCount = 0;
+int currentMusicLength = 0;
+const signed char *currentSongData;
+
+void playMusic(void) {
+    REG_TM0CNT = 0;
+
+    if (current_state.state != GAME) {
+        currentMusicLength = VBLANK_FREQ * menuSong_length / menuSong_sampleRate;
+        songTimerInterval = TIMER_INTERVAL(menuSong_sampleRate);
+        currentSongData = menuSong_data;
+    } else if (current_progress == LEVEL1) {
+        currentMusicLength = VBLANK_FREQ * level1Song_length / level1Song_sampleRate;
+        songTimerInterval = TIMER_INTERVAL(level1Song_sampleRate);
+        currentSongData = level1Song_data;
+    } else if (current_progress == LEVEL2) {
+        currentMusicLength = VBLANK_FREQ * level2Song_length / level2Song_sampleRate;
+        songTimerInterval = TIMER_INTERVAL(level2Song_sampleRate);
+        currentSongData = level2Song_data;
+    } else {
+        currentMusicLength = VBLANK_FREQ * level3Song_length / level3Song_sampleRate;
+        songTimerInterval = TIMER_INTERVAL(level3Song_sampleRate);
+        currentSongData = level3Song_data;
+    }
+
+    REG_TM0D = songTimerInterval;
+    REG_TM0CNT = TIMER_ON;
+
+    DMANow(1, currentSongData, REG_FIFO_A, DMA_AT_REFRESH | DMA_DESTINATION_FIXED | DMA_32 | DMA_REPEAT);
+
+    musicStartTime = vBlankCount;
+}
+
+void interruptHandler(void) {
+    REG_IME = 0;
+    if (REG_IF & INT_VBLANK) {
+        vBlankCount++;
+        if ((vBlankCount - musicStartTime) > currentMusicLength) {
+            playMusic();
+        }
+    }
+    
+    REG_IF = REG_IF;
+    REG_IME = 1;
+}
+
+void setupInterrupts(void) {
+    REG_IME = 0;
+    REG_INTERRUPT = interruptHandler;
+    REG_IE |= INT_VBLANK;
+    REG_DISPSTAT |= DISPSTAT_VBLANK_IRQ;
+    REG_IME = 1;
+}
+
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
         current_state.initState();
@@ -106,6 +163,12 @@ void driveStates(void) {
 
 void initStart(void) {
     REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | BG_ENABLE(2) | SPRITE_ENABLE;
+
+    REG_SOUNDCNT_L = 0;
+    REG_SOUNDCNT_X = SND_ENABLED;
+    REG_SOUNDCNT_H = SND_OUTPUT_RATIO_100 | DSA_OUTPUT_RATIO_100 | DSA_OUTPUT_TO_BOTH | DSA_TIMER0 | DSA_FIFO_RESET;
+
+    setupInterrupts();
 
     DMANow(3, startBGPal, BG_PALETTE, startBGPalLen / 2);
     DMANow(3, startBGTiles, CHARBLOCK + 2, startBGTilesLen / 2);
@@ -243,6 +306,7 @@ void initGame(void) {
     REG_BG0VOFF = 0;
 
     if (!fromPause) {
+        playMusic();
         hOff = STARTINGHOFF;
         vOff = STARTINGVOFF;
 
@@ -438,6 +502,7 @@ void doGame(void) {
             current_progress = ENDING;
             highScore = score;
         }
+        playMusic();
         return;
     }
 
@@ -622,6 +687,7 @@ void doMenu(void) {
 
 void initWin(void) {
     REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
+    playMusic();
 
     DMANow(3, winBGPal, BG_PALETTE, winBGPalLen / 2);
     DMANow(3, winBGTiles, CHARBLOCK + 2, winBGTilesLen / 2);

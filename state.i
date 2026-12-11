@@ -36,6 +36,11 @@ void initWin(void);
 void doWin(void);
 void driveStates(void);
 
+void setupInterrupts(void);
+void interruptHandler(void);
+void playMusic(void);
+void playSFX(void);
+
 extern State game_states[6];
 extern State current_state;
 
@@ -63,6 +68,13 @@ extern int textDelay;
 extern int dialogueNum;
 
 extern int cheatActive;
+
+
+extern int musicStartTime;
+extern int songTimerInterval;
+extern int currentMusicLength;
+extern const signed char *currentSongData;
+extern int vBlankCount;
 
 
 extern int scoreBoost;
@@ -622,6 +634,51 @@ extern const char* const endingDialogue[6];
 extern const int endingDialogueSizes[6];
 # 32 "state.c" 2
 
+# 1 "menuSong.h" 1
+
+
+extern const unsigned int menuSong_sampleRate;
+extern const unsigned int menuSong_length;
+extern const signed char menuSong_data[];
+# 34 "state.c" 2
+# 1 "level1Song.h" 1
+
+
+extern const unsigned int level1Song_sampleRate;
+extern const unsigned int level1Song_length;
+extern const signed char level1Song_data[];
+# 35 "state.c" 2
+# 1 "level2Song.h" 1
+
+
+extern const unsigned int level2Song_sampleRate;
+extern const unsigned int level2Song_length;
+extern const signed char level2Song_data[];
+# 36 "state.c" 2
+# 1 "level3Song.h" 1
+
+
+extern const unsigned int level3Song_sampleRate;
+extern const unsigned int level3Song_length;
+extern const signed char level3Song_data[];
+# 37 "state.c" 2
+# 1 "correctEffect.h" 1
+
+
+extern const unsigned int correctEffect_sampleRate;
+extern const unsigned int correctEffect_length;
+extern const signed char correctEffect_data[];
+# 38 "state.c" 2
+# 1 "wrongEffect.h" 1
+
+
+extern const unsigned int wrongEffect_sampleRate;
+extern const unsigned int wrongEffect_length;
+extern const signed char wrongEffect_data[];
+# 39 "state.c" 2
+# 1 "sound.h" 1
+# 40 "state.c" 2
+
 
 
 
@@ -681,6 +738,62 @@ int jeapordy = 0;
 int multBoost = 0;
 int shield = 0;
 
+int musicStartTime = 0;
+int songTimerInterval = 0;
+int vBlankCount = 0;
+int currentMusicLength = 0;
+const signed char *currentSongData;
+
+void playMusic(void) {
+    *(volatile unsigned short*)0x4000102 = 0;
+
+    if (current_state.state != GAME) {
+        currentMusicLength = (59.727) * menuSong_length / menuSong_sampleRate;
+        songTimerInterval = ((1 << 16) - ((16777216) / (menuSong_sampleRate)));
+        currentSongData = menuSong_data;
+    } else if (current_progress == LEVEL1) {
+        currentMusicLength = (59.727) * level1Song_length / level1Song_sampleRate;
+        songTimerInterval = ((1 << 16) - ((16777216) / (level1Song_sampleRate)));
+        currentSongData = level1Song_data;
+    } else if (current_progress == LEVEL2) {
+        currentMusicLength = (59.727) * level2Song_length / level2Song_sampleRate;
+        songTimerInterval = ((1 << 16) - ((16777216) / (level2Song_sampleRate)));
+        currentSongData = level2Song_data;
+    } else {
+        currentMusicLength = (59.727) * level3Song_length / level3Song_sampleRate;
+        songTimerInterval = ((1 << 16) - ((16777216) / (level3Song_sampleRate)));
+        currentSongData = level3Song_data;
+    }
+
+    *(volatile unsigned short*)0x4000100 = songTimerInterval;
+    *(volatile unsigned short*)0x4000102 = (1<<7);
+
+    DMANow(1, currentSongData, (volatile unsigned int*)0x040000A0, (3 << 28) | (2 << 21) | (1 << 26) | (1 << 25));
+
+    musicStartTime = vBlankCount;
+}
+
+void interruptHandler(void) {
+    *(unsigned short*)0x4000208 = 0;
+    if (*(volatile unsigned short*)0x4000202 & 1 << 0) {
+        vBlankCount++;
+        if ((vBlankCount - musicStartTime) > currentMusicLength) {
+            playMusic();
+        }
+    }
+
+    *(volatile unsigned short*)0x4000202 = *(volatile unsigned short*)0x4000202;
+    *(unsigned short*)0x4000208 = 1;
+}
+
+void setupInterrupts(void) {
+    *(unsigned short*)0x4000208 = 0;
+    *((ihp*)0x03007FFC) = interruptHandler;
+    *(unsigned short*)0x4000200 |= 1 << 0;
+    *(unsigned short*)0x4000004 |= (1 << 3);
+    *(unsigned short*)0x4000208 = 1;
+}
+
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
         current_state.initState();
@@ -691,6 +804,12 @@ void driveStates(void) {
 
 void initStart(void) {
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << (8 + (2 % 4))) | (1 << 12);
+
+    (*(volatile u16*)0x04000080) = 0;
+    (*(volatile u16*)0x04000084) = 0x0080;
+    (*(volatile u16*)0x04000082) = 0x0002 | 0x0004 | 0x0300 | 0x0000 | 0x0800;
+
+    setupInterrupts();
 
     DMANow(3, startBGPal, ((unsigned short *)0x5000000), 512 / 2);
     DMANow(3, startBGTiles, ((CB*) 0x6000000) + 2, 11264 / 2);
@@ -828,6 +947,7 @@ void initGame(void) {
     (*(volatile unsigned short*) 0x04000012) = 0;
 
     if (!fromPause) {
+        playMusic();
         hOff = 36;
         vOff = 52;
 
@@ -1023,6 +1143,7 @@ void doGame(void) {
             current_progress = ENDING;
             highScore = score;
         }
+        playMusic();
         return;
     }
 
@@ -1207,6 +1328,7 @@ void doMenu(void) {
 
 void initWin(void) {
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
+    playMusic();
 
     DMANow(3, winBGPal, ((unsigned short *)0x5000000), 512 / 2);
     DMANow(3, winBGTiles, ((CB*) 0x6000000) + 2, 11808 / 2);

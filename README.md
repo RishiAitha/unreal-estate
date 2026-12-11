@@ -13,6 +13,14 @@
 - You can also use the cheat to instantly know where the next house is.
 - After completing all three levels, your final score is shown and you win! You can try to play the game through again to get a higher score if you want.
 
+#### Credits
+- "Music Pack for Fast Paced Games" - Magory
+    - [itch.io](https://magory.itch.io/music-pack-for-fast-paced-games)
+- "Retro Sci-fi Sound Effects" - Towball
+    - [itch.io](https://towball.itch.io/retro-sci-fi)
+- "6x6 Pixel Font" - asciimario
+    - [fontstruct.com](https://fontstruct.com/fontstructions/show/821131/6x6_pixel_font)
+
 #### Controls
 - START to select/advance dialogue
 - LEFT and RIGHT to choose menu option

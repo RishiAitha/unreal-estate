@@ -16,6 +16,7 @@ void initialize(void);
 
 int main() {
     initialize();
+    playMusic();
 
     while (1) {
         oldButtons = buttons;

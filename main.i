@@ -351,6 +351,11 @@ void initWin(void);
 void doWin(void);
 void driveStates(void);
 
+void setupInterrupts(void);
+void interruptHandler(void);
+void playMusic(void);
+void playSFX(void);
+
 extern State game_states[6];
 extern State current_state;
 
@@ -380,6 +385,13 @@ extern int dialogueNum;
 extern int cheatActive;
 
 
+extern int musicStartTime;
+extern int songTimerInterval;
+extern int currentMusicLength;
+extern const signed char *currentSongData;
+extern int vBlankCount;
+
+
 extern int scoreBoost;
 extern int jeapordy;
 extern int multBoost;
@@ -407,6 +419,7 @@ void initialize(void);
 
 int main() {
     initialize();
+    playMusic();
 
     while (1) {
         oldButtons = buttons;

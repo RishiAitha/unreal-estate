@@ -140,6 +140,14 @@ void DMANow(int channel, volatile void *src, volatile void *dest, unsigned int c
 #define DISPSTAT_VCOUNT_IRQ   (1 << 5) // Enables scanline/VCount interrupts in REG_DISPSTAT
 #define DISPSTAT_SETVCOUNT(x) ((x % 255) << 8) // Set scanline to trigger interrupt in REG_DISPSTAT, requires bit 5 in REG_DISPSTAT
 
+// Interrupt constants
+#define INT_VBLANK 1 << 0
+#define INT_TM0 1<<3
+#define INT_TM1 1<<4
+#define INT_TM2 1<<5
+#define INT_TM3 1<<6
+#define INT_BUTTON 1 << 12
+
 // Button interrupt requests
 // Note: to set which buttons trigger the int., use button masks
 #define KEYCNT_IRQ (1 << 14) // Enables button interrupts
