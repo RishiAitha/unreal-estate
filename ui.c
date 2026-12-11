@@ -57,18 +57,18 @@ void drawUI(void) {
     shadowOAM[SCORE_LABEL_OAMINDEX].attr2 = ATTR2_TILEID(24, 8);
 
     shadowOAM[CHARACTER_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_TALL | ATTR0_Y(48);
-    shadowOAM[CHARACTER_OAMINDEX].attr1 = ATTR1_LARGE | ATTR1_X(212);
+    shadowOAM[CHARACTER_OAMINDEX].attr1 = ATTR1_LARGE | ATTR1_X(211);
     shadowOAM[CHARACTER_OAMINDEX].attr2 = ATTR2_TILEID(20, 14);
 }
 
 void drawGuessFeedback(int type) {
     if (type == 0) {
         shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_WIDE | ATTR0_Y(95);
-        shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr1 = ATTR1_MEDIUM | ATTR1_X(212);
+        shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr1 = ATTR1_MEDIUM | ATTR1_X(211);
         shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr2 = ATTR2_TILEID(20, 12);
     } else {
         shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_WIDE | ATTR0_Y(95);
-        shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr1 = ATTR1_MEDIUM | ATTR1_X(212);
+        shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr1 = ATTR1_MEDIUM | ATTR1_X(211);
         shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr2 = ATTR2_TILEID(20, 8 + ((type - 1) * 2));
     }
 }

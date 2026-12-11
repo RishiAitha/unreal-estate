@@ -241,7 +241,7 @@ drawUI:
 	.word	-32768
 	.word	-16192
 	.word	-32720
-	.word	-16172
+	.word	-16173
 	.size	drawUI, .-drawUI
 	.align	2
 	.global	drawGuessFeedback
@@ -270,7 +270,7 @@ drawGuessFeedback:
 .L23:
 	.word	shadowOAM
 	.word	16479
-	.word	-32556
+	.word	-32557
 	.size	drawGuessFeedback, .-drawGuessFeedback
 	.align	2
 	.global	drawButton
