@@ -1299,7 +1299,7 @@ void initializeHouses(void) {
     int startY = 24;
     int count = 0;
 # 32 "houses.c"
-    int bitset[256 / 32];
+    unsigned int bitset[256 / 32];
 
     for (int i = 0; i < 256 / 32; i++) {
         bitset[i] = 0;
@@ -1313,15 +1313,15 @@ void initializeHouses(void) {
 
     int houseIndex = 0;
     for (int i = 256 - 25; i < 256; i++) {
-        int num = rand() % 255;
+        int num = rand() % (i + 1);
         int setItem = num / 32;
         int itemIndex = num % 32;
-        if ((bitset[setItem] & (1 << itemIndex) >> itemIndex)) {
+        if ((bitset[setItem] & (1u << itemIndex))) {
             houseChoices[houseIndex] = i;
         } else {
             houseChoices[houseIndex] = num;
         }
-        bitset[setItem] |= (1 << itemIndex);
+        bitset[houseChoices[houseIndex] / 32] |= (1u << (houseChoices[houseIndex] % 32));
         houseIndex++;
     }
 

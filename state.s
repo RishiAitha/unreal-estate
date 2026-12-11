@@ -684,7 +684,7 @@ doInstructions:
 	str	lr, [sp, #-4]!
 	ldr	lr, .L130+8
 	ldr	r1, .L130+12
-	add	r2, lr, #48
+	add	r2, lr, #80
 	str	r3, [r1]
 	ldm	r2, {r0, r1, r2, r3}
 	tst	ip, #4
@@ -767,8 +767,8 @@ doWin:
 	tst	r3, #8
 	bxeq	lr
 	ldr	r3, .L148+4
-	ldrh	r3, [r3]
-	ands	ip, r3, #8
+	ldrh	ip, [r3]
+	ands	ip, ip, #8
 	bxne	lr
 	str	lr, [sp, #-4]!
 	ldr	lr, .L148+8
@@ -778,6 +778,10 @@ doWin:
 	ldr	r3, .L148+12
 	strb	ip, [r3, #48]
 	str	ip, [r3, #84]
+	str	ip, [r3, #68]
+	str	ip, [r3, #72]
+	str	ip, [r3, #76]
+	str	ip, [r3, #80]
 	ldr	lr, [sp], #4
 	bx	lr
 .L149:
@@ -1412,20 +1416,20 @@ interruptHandler:
 	.type	initGame, %function
 initGame:
 	@ Function supports interworking.
-	@ args = 0, pretend = 0, frame = 0
+	@ args = 0, pretend = 0, frame = 8
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, r5, r6, lr}
 	ldr	r4, .L205
 	ldr	r3, .L205+4
-	sub	sp, sp, #8
+	sub	sp, sp, #16
 	mov	lr, pc
 	bx	r3
-	ldrb	r6, [r4, #48]	@ zero_extendqisi2
-	cmp	r6, #1
+	ldrb	r5, [r4, #48]	@ zero_extendqisi2
+	cmp	r5, #1
 	mov	r3, #256
 	mov	r2, #83886080
 	beq	.L201
-	cmp	r6, #3
+	cmp	r5, #3
 	beq	.L202
 	ldr	r5, .L205+8
 	mov	r0, #3
@@ -1458,47 +1462,51 @@ initGame:
 	bx	r5
 .L193:
 	mov	r3, #67108864
-	mov	ip, #4608
+	mov	r0, #4608
 	ldr	r2, .L205+44
-	ldr	r0, .L205+48
-	strh	ip, [r3]	@ movhi
+	ldr	r5, .L205+48
+	strh	r0, [r3]	@ movhi
 	strh	r2, [r3, #10]	@ movhi
-	ldrh	r2, [r0]
+	ldrh	r2, [r5]
 	strh	r2, [r3, #20]	@ movhi
 	mov	r2, #0
-	ldr	r6, .L205+52
-	ldrh	ip, [r6]
+	ldr	r0, .L205+52
+	ldrh	ip, [r0]
 	ldr	r1, .L205+28
 	strh	ip, [r3, #22]	@ movhi
 	ldrh	ip, [r1, #34]
-	ldr	r5, [r4]
 	str	ip, [r4, #136]
 	ldrh	ip, [r1, #44]
 	ldrh	r1, [r1, #46]
-	cmp	r5, r2
 	str	ip, [r4, #140]
 	str	r1, [r4, #144]
 	strh	r2, [r3, #8]	@ movhi
 	strh	r2, [r3, #16]	@ movhi
 	strh	r2, [r3, #18]	@ movhi
+	ldr	r3, [r4]
+	cmp	r3, r2
 	str	r2, [r4, #148]
 	beq	.L203
-	add	sp, sp, #8
+	add	sp, sp, #16
 	@ sp needed
 	pop	{r4, r5, r6, lr}
 	bx	lr
 .L203:
+	str	r3, [sp, #12]
 	bl	playMusic
 	mov	r2, #52
-	mov	r3, #36
-	str	r2, [r6]
+	ldr	r0, .L205+52
+	mov	r1, #36
+	str	r2, [r0]
 	mov	r2, #60
-	ldr	r0, .L205+48
-	str	r3, [r0]
+	ldr	r3, [sp, #12]
+	str	r3, [r4, #156]
+	str	r3, [r4, #160]
+	str	r3, [r4, #164]
+	str	r3, [r4, #168]
+	str	r3, [r4, #172]
 	ldr	r3, .L205+56
-	str	r5, [r4, #156]
-	str	r5, [r4, #160]
-	str	r5, [r4, #164]
+	str	r1, [r5]
 	str	r2, [r4, #152]
 	mov	lr, pc
 	bx	r3
@@ -1530,40 +1538,41 @@ initGame:
 	ldr	r3, .L205+76
 	mov	lr, pc
 	bx	r3
-	add	sp, sp, #8
+	add	sp, sp, #16
 	@ sp needed
 	pop	{r4, r5, r6, lr}
 	bx	lr
 .L202:
-	ldr	r5, .L205+8
-	mov	r0, r6
+	ldr	ip, .L205+8
+	mov	r0, r5
 	ldr	r1, .L205+80
+	mov	r6, ip
 	mov	lr, pc
-	bx	r5
-	mov	r0, r6
+	bx	ip
+	mov	r0, r5
 	mov	r3, #400
 	ldr	r2, .L205+16
 	ldr	r1, .L205+84
 	mov	lr, pc
-	bx	r5
-	mov	r0, r6
+	bx	r6
+	mov	r0, r5
 	mov	r3, #4096
 	mov	r2, #100663296
 	ldr	r1, .L205+88
 	mov	lr, pc
-	bx	r5
-	mov	r0, r6
+	bx	r6
+	mov	r0, r5
 	mov	r3, #256
 	ldr	r2, .L205+28
 	ldr	r1, .L205+92
 	mov	lr, pc
-	bx	r5
+	bx	r6
 	mov	r3, #16384
-	mov	r0, r6
+	mov	r0, r5
 	ldr	r2, .L205+36
 	ldr	r1, .L205+96
 	mov	lr, pc
-	bx	r5
+	bx	r6
 	b	.L193
 .L201:
 	ldr	r5, .L205+8
@@ -1660,7 +1669,7 @@ doGame:
 	stmeq	ip, {r0, r1, r2, r3}
 .L208:
 	ldr	r4, .L299+12
-	ldr	r0, [r4, #168]
+	ldr	r0, [r4, #176]
 	cmp	r0, #0
 	movgt	r0, #0
 	movle	r0, #1
@@ -1690,7 +1699,7 @@ doGame:
 	cmp	r3, #0
 	ble	.L291
 .L287:
-	ldr	r3, [r4, #176]
+	ldr	r3, [r4, #180]
 	cmp	r3, #0
 	bne	.L222
 .L220:
@@ -1744,7 +1753,7 @@ doGame:
 	ldr	r2, [r4, #84]
 	mov	lr, pc
 	bx	r7
-	ldr	r0, [r4, #180]
+	ldr	r0, [r4, #168]
 	cmp	r0, #59
 	ldr	r3, [r4, #156]
 	beq	.L294
@@ -1784,14 +1793,14 @@ doGame:
 	cmp	r2, #0
 	str	r3, [r4, #160]
 	blt	.L295
-	ldr	r2, [r4, #168]
+	ldr	r2, [r4, #176]
 	ldr	r1, [r4, #184]
 	adds	r2, r2, #1
 	and	r2, r2, #1
 	ldr	ip, .L299+76
 	rsbmi	r2, r2, #0
 	add	r1, r1, #1
-	str	r2, [r4, #168]
+	str	r2, [r4, #176]
 	smull	r2, ip, r1, ip
 	add	r3, r0, #1
 	ldr	r0, .L299+80
@@ -1806,7 +1815,7 @@ doGame:
 	rsb	r2, r2, r0, asr #5
 	rsb	r2, r2, r2, lsl #4
 	sub	r3, r3, r2, lsl #2
-	str	r3, [r4, #180]
+	str	r3, [r4, #168]
 	ldr	r3, [r4, #172]
 	cmp	r3, #0
 	subgt	r3, r3, #1
@@ -1954,7 +1963,7 @@ doGame:
 	strne	r3, [r4, #156]
 	mov	r3, #1
 	str	r2, [r4, #172]
-	str	r3, [r4, #176]
+	str	r3, [r4, #180]
 	str	r3, [r4, #164]
 .L222:
 	mov	r2, #31
@@ -2139,7 +2148,7 @@ doGame:
 	mov	r1, #0
 	mov	r2, #1
 	mov	r3, #60
-	str	r1, [r4, #176]
+	str	r1, [r4, #180]
 	str	r2, [r4, #164]
 	str	r3, [r4, #172]
 	b	.L220
@@ -2598,21 +2607,21 @@ displayMult:
 	.size	immunityActive, 4
 immunityActive:
 	.space	4
-	.type	playerDelay, %object
-	.size	playerDelay, 4
-playerDelay:
+	.type	timerDelay, %object
+	.size	timerDelay, 4
+timerDelay:
 	.space	4
 	.type	immunityDelay, %object
 	.size	immunityDelay, 4
 immunityDelay:
 	.space	4
+	.type	playerDelay, %object
+	.size	playerDelay, 4
+playerDelay:
+	.space	4
 	.type	immunityColor, %object
 	.size	immunityColor, 4
 immunityColor:
-	.space	4
-	.type	timerDelay, %object
-	.size	timerDelay, 4
-timerDelay:
 	.space	4
 	.type	scoreDelay, %object
 	.size	scoreDelay, 4

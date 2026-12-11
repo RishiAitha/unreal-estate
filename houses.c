@@ -29,7 +29,7 @@ void initializeHouses(void) {
     // I learned Floyd algorithm for this
     // range = 255, size = 20
     // not sure if the bitset is the smartest way to do this but its fun
-    int bitset[HOUSES_POSSIBILITIES / 32];
+    unsigned int bitset[HOUSES_POSSIBILITIES / 32];
 
     for (int i = 0; i < HOUSES_POSSIBILITIES / 32; i++) {
         bitset[i] = 0;
@@ -43,15 +43,15 @@ void initializeHouses(void) {
     
     int houseIndex = 0;
     for (int i = HOUSES_POSSIBILITIES - HOUSES_COUNT; i < HOUSES_POSSIBILITIES; i++) {
-        int num = rand() % 255;
+        int num = rand() % (i + 1);
         int setItem = num / 32;
         int itemIndex = num % 32;
-        if ((bitset[setItem] & (1 << itemIndex) >> itemIndex)) {
+        if ((bitset[setItem] & (1u << itemIndex))) {
             houseChoices[houseIndex] = i;
         } else {
             houseChoices[houseIndex] = num;
         }
-        bitset[setItem] |= (1 << itemIndex);
+        bitset[houseChoices[houseIndex] / 32] |= (1u << (houseChoices[houseIndex] % 32));
         houseIndex++;
     }
 

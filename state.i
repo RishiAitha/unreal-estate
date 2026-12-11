@@ -1642,7 +1642,7 @@ void doInstructions(void) {
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
         current_state.initialized = 0;
         fromPause = 0;
-        current_state = game_states[2];
+        current_state = game_states[4];
     }
 
     if ((!(~(oldButtons) & ((1<<2))) && (~(buttons) & ((1<<2))))) {
@@ -1702,6 +1702,8 @@ void initGame(void) {
         displayMult = 0;
 
         immunityActive = 0;
+        timerDelay = 0;
+        immunityDelay = 0;
 
         initializePlayer();
 
@@ -2110,5 +2112,9 @@ void doWin(void) {
         current_state = game_states[0];
         current_progress = OPENING;
         score = 0;
+        scoreBoost = 0;
+        jeapordy = 0;
+        multBoost = 0;
+        shield = 0;
     }
 }
