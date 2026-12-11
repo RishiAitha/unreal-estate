@@ -213,12 +213,18 @@ drawUI:
 	strh	lr, [r3, r0]	@ movhi
 	strh	r1, [r4, #2]	@ movhi
 	bne	.L13
-	mov	r1, #16384
-	mov	r2, #280
-	ldr	r0, .L18+28
-	strh	r1, [r3, #120]	@ movhi
-	strh	r0, [r3, #122]	@ movhi
-	strh	r2, [r3, #124]	@ movhi
+	mov	r0, #16384
+	mov	r1, #280
+	mov	r2, #404
+	ldr	ip, .L18+28
+	strh	ip, [r3, #122]	@ movhi
+	ldr	ip, .L18+32
+	strh	ip, [r3, #40]	@ movhi
+	ldr	ip, .L18+36
+	strh	r0, [r3, #120]	@ movhi
+	strh	ip, [r3, #42]	@ movhi
+	strh	r1, [r3, #124]	@ movhi
+	strh	r2, [r3, #44]	@ movhi
 	pop	{r4, r5, r6, r7, r8, lr}
 	bx	lr
 .L19:
@@ -232,6 +238,8 @@ drawUI:
 	.word	.LANCHOR0+288
 	.word	-32768
 	.word	-16192
+	.word	-32720
+	.word	-16172
 	.size	drawUI, .-drawUI
 	.align	2
 	.global	drawGuessFeedback
@@ -244,24 +252,24 @@ drawGuessFeedback:
 	@ frame_needed = 0, uses_anonymous_args = 0
 	@ link register save eliminated.
 	cmp	r0, #0
-	movne	r2, #96
 	moveq	r2, #512
-	ldrne	r1, .L23
-	ldrne	r3, .L23+4
-	ldrne	ip, .L23+8
-	ldreq	r3, .L23+4
-	addne	r0, r0, #137
-	andne	r1, r1, r0, lsl #1
-	strhne	ip, [r3, #74]	@ movhi
-	strhne	r1, [r3, #76]	@ movhi
+	ldrne	r3, .L23
+	ldrne	r2, .L23+4
+	lslne	r0, r0, #6
+	addne	r0, r0, #212
+	strhne	r2, [r3, #74]	@ movhi
+	ldreq	r3, .L23
+	ldrne	r2, .L23+8
+	andne	r0, r0, #1020
+	strhne	r0, [r3, #76]	@ movhi
 	strh	r2, [r3, #72]	@ movhi
 	bx	lr
 .L24:
 	.align	2
 .L23:
-	.word	1022
 	.word	shadowOAM
-	.word	16600
+	.word	-32556
+	.word	16478
 	.size	drawGuessFeedback, .-drawGuessFeedback
 	.global	multDisplay
 	.global	timerDisplay

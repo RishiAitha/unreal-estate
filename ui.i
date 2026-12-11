@@ -9,6 +9,7 @@
 
 
 
+
 void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
@@ -230,14 +231,18 @@ void drawUI(void) {
     shadowOAM[15].attr0 = (0<<13) | (1<<14) | ((0) & 0xFF);
     shadowOAM[15].attr1 = (3<<14) | ((192) & 0x1FF);
     shadowOAM[15].attr2 = ((((8) * (32) + (24))) & 0x3FF);
+
+    shadowOAM[5].attr0 = (0<<13) | (2<<14) | ((48) & 0xFF);
+    shadowOAM[5].attr1 = (3<<14) | ((212) & 0x1FF);
+    shadowOAM[5].attr2 = ((((12) * (32) + (20))) & 0x3FF);
 }
 
 void drawGuessFeedback(int type) {
     if (type == 0) {
         shadowOAM[9].attr0 = (2<<8);
     } else {
-        shadowOAM[9].attr0 = (0<<13) | (0<<14) | ((96) & 0xFF);
-        shadowOAM[9].attr1 = (1<<14) | ((216) & 0x1FF);
-        shadowOAM[9].attr2 = ((((8) * (32) + (20 + ((type - 1) * 2)))) & 0x3FF);
+        shadowOAM[9].attr0 = (0<<13) | (1<<14) | ((94) & 0xFF);
+        shadowOAM[9].attr1 = (2<<14) | ((212) & 0x1FF);
+        shadowOAM[9].attr2 = ((((8 + ((type - 1) * 2)) * (32) + (20))) & 0x3FF);
     }
 }

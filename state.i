@@ -502,6 +502,7 @@ void drawCorrectHouse(int palRow);
 
 
 
+
 void initializeUI(void);
 void updateUI(void);
 void drawUI(void);

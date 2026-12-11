@@ -3,6 +3,7 @@
 
 #define SCORE_LABEL_OAMINDEX 15
 #define GUESS_FEEDBACK_OAMINDEX 9
+#define CHARACTER_OAMINDEX 5
 
 void initializeUI(void);
 void updateUI(void);
