@@ -56,6 +56,8 @@ extern int bgShiftDelay;
 extern int bg1hOff;
 
 extern int dialogueNum;
+
+extern int cheatActive;
 # 2 "state.c" 2
 # 1 "mode0.h" 1
 
@@ -465,13 +467,23 @@ extern const unsigned short level3BGMap[4096];
 
 extern const unsigned short level3BGPal[256];
 # 15 "state.c" 2
+# 1 "cheatBG.h" 1
+# 22 "cheatBG.h"
+extern const unsigned short cheatBGTiles[144];
+
+
+extern const unsigned short cheatBGMap[4096];
+
+
+extern const unsigned short cheatBGPal[256];
+# 16 "state.c" 2
 # 1 "gameCollisionMap.h" 1
 # 21 "gameCollisionMap.h"
 extern const unsigned short gameCollisionMapBitmap[131072];
 
 
 extern const unsigned short gameCollisionMapPal[256];
-# 16 "state.c" 2
+# 17 "state.c" 2
 
 # 1 "menu.h" 1
 # 22 "menu.h"
@@ -482,7 +494,7 @@ extern const unsigned short menuMap[1024];
 
 
 extern const unsigned short menuPal[256];
-# 18 "state.c" 2
+# 19 "state.c" 2
 
 # 1 "spritesheet.h" 1
 # 21 "spritesheet.h"
@@ -490,35 +502,35 @@ extern const unsigned short spritesheetTiles[16384];
 
 
 extern const unsigned short spritesheetPal[256];
-# 20 "state.c" 2
+# 21 "state.c" 2
 # 1 "spritesheet1.h" 1
 # 21 "spritesheet1.h"
 extern const unsigned short spritesheet1Tiles[16384];
 
 
 extern const unsigned short spritesheet1Pal[256];
-# 21 "state.c" 2
+# 22 "state.c" 2
 # 1 "spritesheet2.h" 1
 # 21 "spritesheet2.h"
 extern const unsigned short spritesheet2Tiles[16384];
 
 
 extern const unsigned short spritesheet2Pal[256];
-# 22 "state.c" 2
+# 23 "state.c" 2
 # 1 "menuSpritesheet.h" 1
 # 21 "menuSpritesheet.h"
 extern const unsigned short menuSpritesheetTiles[16384];
 
 
 extern const unsigned short menuSpritesheetPal[256];
-# 23 "state.c" 2
+# 24 "state.c" 2
 
 # 1 "player.h" 1
 # 15 "player.h"
 void initializePlayer(void);
 void updatePlayer(int);
 void drawPlayer(void);
-# 25 "state.c" 2
+# 26 "state.c" 2
 # 1 "houses.h" 1
 # 11 "houses.h"
 extern int correctHouse;
@@ -529,7 +541,7 @@ void drawHouses(int palRow);
 
 void chooseCorrectHouse(void);
 void drawCorrectHouse(int palRow);
-# 26 "state.c" 2
+# 27 "state.c" 2
 # 1 "ui.h" 1
 
 
@@ -543,7 +555,7 @@ void updateUI(void);
 void drawUI(void);
 void drawGuessFeedback(int type);
 void drawButton(int x, int y);
-# 27 "state.c" 2
+# 28 "state.c" 2
 
 # 1 "dialogue.h" 1
 
@@ -576,7 +588,7 @@ extern const int menu2OptionSizes[2];
 
 extern const char* const endingDialogue[3];
 extern const int endingDialogueSizes[3];
-# 29 "state.c" 2
+# 30 "state.c" 2
 
 
 
@@ -606,6 +618,7 @@ int timer;
 int immunityActive = 0;
 int immunityColor;
 int originalColors[3];
+int cheatActive = 0;
 
 
 int playerDelay = 0;
@@ -730,10 +743,10 @@ void initGame(void) {
     originalColors[1] = ((u16 *)0x5000200)[22];
     originalColors[2] = ((u16 *)0x5000200)[23];
 
-    (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
-    (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (3 << 14);
-    (*(volatile unsigned short*) 0x04000010) = hOff;
-    (*(volatile unsigned short*) 0x04000012) = vOff;
+    (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (1 % 4))) | (1 << 12);
+    (*(volatile unsigned short*) 0x400000A) = ((2) << 2) | ((0) << 8) | (3 << 14);
+    (*(volatile unsigned short*) 0x04000014) = hOff;
+    (*(volatile unsigned short*) 0x04000016) = vOff;
 
     if (!fromPause) {
         hOff = 36;
@@ -812,6 +825,30 @@ void doGame(void) {
         }
     }
 
+    if ((!(~(oldButtons) & ((1<<9))) && (~(buttons) & ((1<<9))))) {
+        if (cheatActive == 0) {
+            cheatActive = 1;
+        } else {
+            cheatActive = 0;
+        }
+
+        if (cheatActive) {
+            DMANow(3, cheatBGTiles, ((CB*) 0x6000000) + 3, 288 / 2);
+            DMANow(3, cheatBGMap, ((SB*) 0x6000000) + 4, 8192 / 2);
+
+            (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << 12);
+            (*(volatile unsigned short*) 0x4000008) = ((3) << 2) | ((4) << 8) | (3 << 14);
+
+            (*(volatile unsigned short*) 0x04000010) = hOff + ((4 - (correctHouse % 5)) * 48);
+            (*(volatile unsigned short*) 0x04000012) = vOff + ((4 - (correctHouse / 5)) * 48);
+        } else {
+            (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (1 % 4))) | (1 << 12);
+            (*(volatile unsigned short*) 0x4000008) = 0;
+            (*(volatile unsigned short*) 0x04000010) = 0;
+            (*(volatile unsigned short*) 0x04000012) = 0;
+        }
+    }
+
     drawPlayer();
     drawUI();
     drawNumberSprites(196, 16, score, 10, 5);
@@ -857,8 +894,8 @@ void doGame(void) {
         current_state = game_states[4];
         hOff = 0;
         vOff = 0;
-        (*(volatile unsigned short*) 0x04000010) = hOff;
-        (*(volatile unsigned short*) 0x04000012) = vOff;
+        (*(volatile unsigned short*) 0x04000014) = hOff;
+        (*(volatile unsigned short*) 0x04000016) = vOff;
         hideSprites();
         if (current_progress == LEVEL1) {
             current_progress = MENU1;
@@ -880,8 +917,12 @@ void doGame(void) {
 
     DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 
-    (*(volatile unsigned short*) 0x04000010) = hOff;
-    (*(volatile unsigned short*) 0x04000012) = vOff;
+    if (cheatActive) {
+        (*(volatile unsigned short*) 0x04000010) = hOff + ((4 - (correctHouse % 5)) * 48);
+        (*(volatile unsigned short*) 0x04000012) = vOff + ((4 - (correctHouse / 5)) * 48);
+    }
+    (*(volatile unsigned short*) 0x04000014) = hOff;
+    (*(volatile unsigned short*) 0x04000016) = vOff;
 }
 
 void initPause(void) {

@@ -21,13 +21,13 @@
 	.size	level1BGPal, 512
 level1BGPal:
 	.short	0
-	.short	11592
-	.short	18991
-	.short	9478
 	.short	16877
+	.short	18991
+	.short	16876
 	.short	12649
-	.short	0
-	.short	0
+	.short	11592
+	.short	9478
+	.short	19440
 	.short	0
 	.short	0
 	.short	0
@@ -4394,102 +4394,332 @@ level1BGTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	8740
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	8737
+	.short	8721
+	.short	8738
+	.short	8721
+	.short	8738
+	.short	8721
+	.short	8738
+	.short	8737
+	.short	8738
+	.short	8737
+	.short	8738
+	.short	8737
+	.short	8738
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8722
+	.short	8738
+	.short	8722
 	.short	8772
 	.short	8738
-	.short	8772
+	.short	9284
 	.short	8738
-	.short	8772
 	.short	8738
-	.short	8740
-	.short	8738
-	.short	8740
-	.short	8738
-	.short	8740
-	.short	8738
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
 	.short	8738
 	.short	8738
 	.short	8738
+	.short	9250
+	.short	8466
+	.short	8738
+	.short	4386
+	.short	8737
 	.short	8738
 	.short	8738
+	.short	8721
 	.short	8738
+	.short	8721
 	.short	8738
+	.short	8721
 	.short	8738
+	.short	8721
 	.short	8738
+	.short	8721
 	.short	8738
+	.short	8721
 	.short	8738
+	.short	8721
 	.short	8738
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
+	.short	8721
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
 	.short	8738
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	8770
-	.short	8738
-	.short	8770
-	.short	8789
-	.short	8738
-	.short	9557
 	.short	8738
 	.short	8738
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
 	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8738
+	.short	4386
+	.short	8738
+	.short	8466
 	.short	8738
 	.short	8738
 	.short	9506
+	.short	8738
+	.short	9554
+	.short	8738
+	.short	8786
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8770
+	.short	8770
+	.short	8738
+	.short	9284
+	.short	8738
+	.short	8738
+	.short	4642
+	.short	8738
+	.short	4370
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8738
+	.short	4370
+	.short	8738
+	.short	4370
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	9282
+	.short	8738
+	.short	8738
+	.short	9250
+	.short	8738
+	.short	8738
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	8721
+	.short	8738
+	.short	8721
+	.short	8738
+	.short	8721
+	.short	8738
+	.short	8721
+	.short	8738
+	.short	8721
+	.short	8739
+	.short	8721
+	.short	8755
+	.short	8721
+	.short	8754
+	.short	8721
+	.short	8738
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	8738
+	.short	4370
+	.short	8738
+	.short	4370
+	.short	8738
+	.short	4370
+	.short	8738
+	.short	4370
+	.short	8738
+	.short	4370
+	.short	8994
+	.short	4370
+	.short	9010
+	.short	4370
+	.short	8738
+	.short	4370
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8482
+	.short	8465
+	.short	8466
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8738
+	.short	8465
+	.short	8721
+	.short	8465
+	.short	8738
+	.short	8738
+	.short	4386
+	.short	8738
+	.short	4386
+	.short	8738
+	.short	4386
+	.short	8738
+	.short	4386
+	.short	8738
+	.short	4386
+	.short	8738
+	.short	4385
+	.short	4386
+	.short	4386
+	.short	8738
+	.short	4386
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	8465
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	8738
+	.short	8738
+	.short	8738
+	.short	8738
 	.short	9282
 	.short	8738
 	.short	17442
 	.short	8740
 	.short	8738
 	.short	8738
-	.short	8772
 	.short	8738
-	.short	8772
 	.short	8738
-	.short	8772
+	.short	8466
 	.short	8738
-	.short	8772
 	.short	8738
-	.short	8772
+	.short	8770
 	.short	8738
-	.short	8772
 	.short	8738
-	.short	8772
-	.short	8738
-	.short	8772
-	.short	8738
+	.short	4369
+	.short	8465
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
 	.short	8738
 	.short	8738
 	.short	8738
@@ -4502,17 +4732,11 @@ level1BGTiles:
 	.short	8738
 	.short	8738
 	.short	8738
+	.short	8722
 	.short	8738
+	.short	8722
 	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	17442
-	.short	8738
-	.short	17442
-	.short	8738
-	.short	9282
+	.short	8466
 	.short	8738
 	.short	8738
 	.short	8482
@@ -4525,235 +4749,11 @@ level1BGTiles:
 	.short	8738
 	.short	8738
 	.short	8738
+	.short	8722
 	.short	8738
-	.short	8786
-	.short	8786
-	.short	8738
-	.short	9557
-	.short	8738
-	.short	8738
-	.short	16930
-	.short	8738
-	.short	17474
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	17442
-	.short	8738
-	.short	17474
-	.short	8738
-	.short	17474
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	9554
-	.short	8738
-	.short	8738
-	.short	9506
-	.short	8738
-	.short	8738
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	8772
-	.short	8738
-	.short	8772
-	.short	8738
-	.short	8772
-	.short	8738
-	.short	8772
-	.short	8738
-	.short	8772
-	.short	8739
-	.short	8772
-	.short	8755
-	.short	8772
-	.short	8754
-	.short	8772
-	.short	8738
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	8738
-	.short	17474
-	.short	8738
-	.short	17474
-	.short	8738
-	.short	17474
-	.short	8738
-	.short	17474
-	.short	8738
-	.short	17474
-	.short	8994
-	.short	17474
-	.short	9010
-	.short	17474
-	.short	8738
-	.short	17474
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	9250
-	.short	9284
+	.short	8466
 	.short	9282
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8738
-	.short	9284
-	.short	8772
-	.short	9284
-	.short	8738
-	.short	8738
-	.short	17442
-	.short	8738
-	.short	17442
-	.short	8738
-	.short	17442
-	.short	8738
-	.short	17442
-	.short	8738
-	.short	17442
-	.short	8738
-	.short	17444
-	.short	17442
-	.short	17442
-	.short	8738
-	.short	17442
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	9284
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	9554
-	.short	8738
-	.short	21794
-	.short	8741
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	9282
-	.short	8738
-	.short	8738
-	.short	8786
-	.short	8738
-	.short	8738
-	.short	17476
-	.short	9284
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8770
-	.short	8738
-	.short	8770
-	.short	8738
-	.short	9282
-	.short	8738
-	.short	8738
-	.short	9250
-	.short	8738
-	.short	9282
-	.short	8738
-	.short	8770
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8738
-	.short	8770
-	.short	8738
-	.short	9282
-	.short	9554
-	.short	9250
+	.short	8482
 	.short	8738
 	.short	8738
 	.short	8738
@@ -4768,14 +4768,14 @@ level1BGTiles:
 	.short	8754
 	.short	8738
 	.short	8738
-	.short	9282
+	.short	8466
 	.short	8738
-	.short	17442
+	.short	4386
 	.short	8738
 	.short	8738
 	.short	8738
-	.short	17476
-	.short	17476
-	.short	17476
-	.short	17476
+	.short	4369
+	.short	4369
+	.short	4369
+	.short	4369
 	.ident	"GCC: (devkitARM) 15.2.0"

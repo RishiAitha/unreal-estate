@@ -9,7 +9,7 @@
 //	+ regular map (in SBBs), not compressed, 64x64 
 //	Total size: 512 + 1312 + 8192 = 10016
 //
-//	Time-stamp: 2026-12-09, 23:52:39
+//	Time-stamp: 2026-12-11, 01:28:01
 //	Exported by Cearn's GBA Image Transmogrifier, v0.8.3
 //	( http://www.coranac.com/projects/#grit )
 //

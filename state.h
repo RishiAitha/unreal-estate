@@ -52,4 +52,6 @@ extern int bg1hOff;
 
 extern int dialogueNum;
 
+extern int cheatActive;
+
 #endif

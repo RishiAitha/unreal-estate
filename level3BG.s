@@ -27,7 +27,7 @@ level3BGPal:
 	.short	17181
 	.short	15067
 	.short	14010
-	.short	0
+	.short	19440
 	.short	0
 	.short	0
 	.short	0

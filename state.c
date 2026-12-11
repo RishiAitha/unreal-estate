@@ -12,6 +12,7 @@
 #include "level1BG.h"
 #include "level2BG.h"
 #include "level3BG.h"
+#include "cheatBG.h"
 #include "gameCollisionMap.h"
 
 #include "menu.h"
@@ -55,6 +56,7 @@ int timer;
 int immunityActive = 0;
 int immunityColor;
 int originalColors[3];
+int cheatActive = 0;
 
 // Fixed Point Delays
 int playerDelay = 0;
@@ -179,10 +181,10 @@ void initGame(void) {
     originalColors[1] = SPRITE_PAL[22];
     originalColors[2] = SPRITE_PAL[23];
 
-    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
-    REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
-    REG_BG0HOFF = hOff;
-    REG_BG0VOFF = vOff;
+    REG_DISPCTL = MODE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
+    REG_BG1CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
+    REG_BG1HOFF = hOff;
+    REG_BG1VOFF = vOff;
 
     if (!fromPause) {
         hOff = STARTINGHOFF;
@@ -261,6 +263,30 @@ void doGame(void) {
         }
     }
 
+    if (BUTTON_PRESSED(BUTTON_LSHOULDER)) {
+        if (cheatActive == 0) {
+            cheatActive = 1;
+        } else {
+            cheatActive = 0;
+        }
+
+        if (cheatActive) {
+            DMANow(3, cheatBGTiles, CHARBLOCK + 3, cheatBGTilesLen / 2);
+            DMANow(3, cheatBGMap, SCREENBLOCK + 4, cheatBGMapLen / 2);
+
+            REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
+            REG_BG0CNT = BG_CHARBLOCK(3) | BG_SCREENBLOCK(4) | BG_SIZE_LARGE;
+
+            REG_BG0HOFF = hOff + ((4 - (correctHouse % 5)) * 48);
+            REG_BG0VOFF = vOff + ((4 - (correctHouse / 5)) * 48);
+        } else {
+            REG_DISPCTL = MODE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
+            REG_BG0CNT = 0;
+            REG_BG0HOFF = 0;
+            REG_BG0VOFF = 0;
+        }
+    }
+
     drawPlayer();
     drawUI();
     drawNumberSprites(196, 16, score, 10, 5);
@@ -293,6 +319,10 @@ void doGame(void) {
         multiplier = 0;
     }
 
+    if (score >= 99999) {
+        score = 99999;
+    }
+
     if (displayMult < multiplier) {
         displayMult++;
     } else if (displayMult > multiplier) {
@@ -306,8 +336,8 @@ void doGame(void) {
         current_state = game_states[4];
         hOff = 0;
         vOff = 0;
-        REG_BG0HOFF = hOff;
-        REG_BG0VOFF = vOff;
+        REG_BG1HOFF = hOff;
+        REG_BG1VOFF = vOff;
         hideSprites();
         if (current_progress == LEVEL1) {
             current_progress = MENU1;
@@ -329,8 +359,12 @@ void doGame(void) {
 
     DMANow(3, shadowOAM, OAM, 128 * 4);
 
-    REG_BG0HOFF = hOff;
-    REG_BG0VOFF = vOff;
+    if (cheatActive) {
+        REG_BG0HOFF = hOff + ((4 - (correctHouse % 5)) * 48);
+        REG_BG0VOFF = vOff + ((4 - (correctHouse / 5)) * 48);
+    }
+    REG_BG1HOFF = hOff;
+    REG_BG1VOFF = vOff;
 }
 
 void initPause(void) {

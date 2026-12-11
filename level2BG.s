@@ -27,7 +27,7 @@ level2BGPal:
 	.short	2125
 	.short	11
 	.short	10
-	.short	0
+	.short	19440
 	.short	0
 	.short	0
 	.short	0

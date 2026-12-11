@@ -1,15 +1,27 @@
 {
-    "activeFile": "level3BG.tmx",
+    "activeFile": "cheatBG.tmx",
     "expandedProjectPaths": [
     ],
     "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
+        "cheatBG.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 178.66666666666666,
+                "y": 197.99999999999997
+            }
+        },
+        "cheatTiles.tsx": {
+            "scaleInDock": 11,
+            "scaleInEditor": 11
+        },
         "level1BG.tmx": {
             "scale": 3,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 95.33333333333334,
-                "y": 129.16666666666669
+                "x": 256,
+                "y": 255.66666666666669
             }
         },
         "level1BGTiles.tsx": {
@@ -20,8 +32,8 @@
             "scale": 3,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 107.66666666666666,
-                "y": 124.49999999999999
+                "x": 256,
+                "y": 255.99999999999997
             }
         },
         "level2BGTiles.tsx": {
@@ -32,8 +44,8 @@
             "scale": 3,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 110.99999999999997,
-                "y": 128.83333333333331
+                "x": 256,
+                "y": 255.99999999999997
             }
         },
         "level3BGTiles.tsx": {
@@ -51,18 +63,22 @@
         "level1BG.tmx",
         "level2BG.tmx",
         "level3BG.tmx",
+        "cheatBG.tmx",
         "level1BGTiles.tsx",
         "level2BGTiles.tsx",
-        "level3BGTiles.tsx"
+        "level3BGTiles.tsx",
+        "cheatTiles.tsx"
     ],
     "project": "unreal-estate.tiled-project",
     "recentFiles": [
         "level1BG.tmx",
         "level2BG.tmx",
+        "level3BG.tmx",
+        "cheatTiles.tsx",
         "level3BGTiles.tsx",
         "level2BGTiles.tsx",
         "level1BGTiles.tsx",
-        "level3BG.tmx"
+        "cheatBG.tmx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {
