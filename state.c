@@ -30,6 +30,13 @@
 
 #include "dialogue.h"
 
+#include "menuSong.h"
+#include "level1Song.h"
+#include "level2Song.h"
+#include "level3Song.h"
+#include "correctEffect.h"
+#include "wrongEffect.h"
+
 #define PAUSE_OAMINDEX 0
 
 // State Management
