@@ -170,6 +170,7 @@ extern Sprite menuButton;
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
 void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map);
+void clearDialogue();
 
 int getCharacterPos(char c);
 # 5 "state.c" 2
@@ -474,7 +475,7 @@ extern const unsigned short openingPal[256];
 # 17 "state.c" 2
 # 1 "menu1.h" 1
 # 22 "menu1.h"
-extern const unsigned short menu1Tiles[608];
+extern const unsigned short menu1Tiles[688];
 
 
 extern const unsigned short menu1Map[1024];
@@ -484,7 +485,7 @@ extern const unsigned short menu1Pal[256];
 # 18 "state.c" 2
 # 1 "menu2.h" 1
 # 22 "menu2.h"
-extern const unsigned short menu2Tiles[608];
+extern const unsigned short menu2Tiles[688];
 
 
 extern const unsigned short menu2Map[1024];
@@ -494,7 +495,7 @@ extern const unsigned short menu2Pal[256];
 # 19 "state.c" 2
 # 1 "ending.h" 1
 # 22 "ending.h"
-extern const unsigned short endingTiles[608];
+extern const unsigned short endingTiles[688];
 
 
 extern const unsigned short endingMap[1024];
@@ -946,7 +947,7 @@ void initMenu(void) {
         currentOptionSizes = menu1OptionSizes;
     } else if (current_progress == MENU1) {
         DMANow(3, menu1Pal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, menu1Tiles, ((CB*) 0x6000000) + 2, 1216 / 2);
+        DMANow(3, menu1Tiles, ((CB*) 0x6000000) + 2, 1376 / 2);
         DMANow(3, menu1Map, ((SB*) 0x6000000), 2048 / 2);
         dialogueMax = 3;
         buttonActive = 1;
@@ -956,7 +957,7 @@ void initMenu(void) {
         currentOptionSizes = menu1OptionSizes;
     } else if (current_progress == MENU2) {
         DMANow(3, menu2Pal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, menu2Tiles, ((CB*) 0x6000000) + 2, 1216 / 2);
+        DMANow(3, menu2Tiles, ((CB*) 0x6000000) + 2, 1376 / 2);
         DMANow(3, menu2Map, ((SB*) 0x6000000), 2048 / 2);
         dialogueMax = 3;
         buttonActive = 1;
@@ -966,7 +967,7 @@ void initMenu(void) {
         currentOptionSizes = menu2OptionSizes;
     } else {
         DMANow(3, endingPal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, endingTiles, ((CB*) 0x6000000) + 2, 1216 / 2);
+        DMANow(3, endingTiles, ((CB*) 0x6000000) + 2, 1376 / 2);
         DMANow(3, endingMap, ((SB*) 0x6000000), 2048 / 2);
         dialogueMax = 3;
         buttonActive = 0;
@@ -1003,7 +1004,7 @@ void doMenu(void) {
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
 
         if (dialogueCount < dialogueMax) {
-            drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, openingMap);
+            clearDialogue();
             drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], openingMap);
             dialogueCount++;
 

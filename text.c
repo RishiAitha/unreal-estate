@@ -40,6 +40,10 @@ void drawDialogue(int x, int y, char* c, int width, int size, const unsigned sho
     }
 }
 
+void clearDialogue() {
+    drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, openingMap);
+}
+
 int getCharacterPos(char c) {
     if (c >= 65 && c <= 90) {
         return c - 65;

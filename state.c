@@ -435,7 +435,7 @@ void doMenu(void) {
     if (BUTTON_PRESSED(BUTTON_START)) {
 
         if (dialogueCount < dialogueMax) {
-            drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, openingMap);
+            clearDialogue();
             drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], openingMap);
             dialogueCount++;
 

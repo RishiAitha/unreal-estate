@@ -274,6 +274,44 @@ drawDialogue:
 	.word	1430
 	.word	1428
 	.size	drawDialogue, .-drawDialogue
+	.section	.rodata.str1.4,"aMS",%progbits,1
+	.align	2
+.LC1:
+	.ascii	"                                                   "
+	.ascii	"                                                   "
+	.ascii	"                                                   "
+	.ascii	"                                  \000"
+	.text
+	.align	2
+	.global	clearDialogue
+	.syntax unified
+	.arm
+	.type	clearDialogue, %function
+clearDialogue:
+	@ Function supports interworking.
+	@ args = 0, pretend = 0, frame = 0
+	@ frame_needed = 0, uses_anonymous_args = 0
+	mov	r1, #2
+	mov	r0, #187
+	str	lr, [sp, #-4]!
+	ldr	r2, .L35
+	sub	sp, sp, #12
+	str	r2, [sp, #4]
+	str	r0, [sp]
+	mov	r3, #17
+	mov	r0, r1
+	ldr	r2, .L35+4
+	bl	drawDialogue
+	add	sp, sp, #12
+	@ sp needed
+	ldr	lr, [sp], #4
+	bx	lr
+.L36:
+	.align	2
+.L35:
+	.word	openingMap
+	.word	.LC1
+	.size	clearDialogue, .-clearDialogue
 	.align	2
 	.global	getCharacterPos
 	.syntax unified
@@ -284,100 +322,100 @@ getCharacterPos:
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	@ link register save eliminated.
-	ldr	r2, .L43
+	ldr	r2, .L47
 	sub	r3, r0, #32
 	cmp	r3, #58
-	bhi	.L33
+	bhi	.L37
 	ldrb	r3, [r2, r3]
 	add	pc, pc, r3, lsl #2
-.Lrtx36:
+.Lrtx40:
 	nop
 	.section	.rodata
-.L36:
-	.byte	(.L41-.Lrtx36-4)/4
-	.byte	(.L40-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L42-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L38-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L37-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L33-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
-	.byte	(.L35-.Lrtx36-4)/4
+.L40:
+	.byte	(.L45-.Lrtx40-4)/4
+	.byte	(.L44-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L46-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L42-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L41-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L37-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
+	.byte	(.L39-.Lrtx40-4)/4
 	.text
 	.p2align 2
-.L42:
+.L46:
 	mov	r0, #37
-.L33:
+.L37:
 	bx	lr
-.L35:
+.L39:
 	sub	r0, r0, #65
 	bx	lr
-.L37:
+.L41:
 	sub	r0, r0, #22
 	bx	lr
-.L38:
+.L42:
 	mov	r0, #38
 	bx	lr
-.L41:
+.L45:
 	mov	r0, #39
 	bx	lr
-.L40:
+.L44:
 	mov	r0, #36
 	bx	lr
-.L44:
+.L48:
 	.align	2
-.L43:
-	.word	.L36
+.L47:
+	.word	.L40
 	.size	getCharacterPos, .-getCharacterPos
 	.global	__aeabi_idivmod
 	.ident	"GCC: (devkitARM) 15.2.0"

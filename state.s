@@ -783,7 +783,7 @@ initMenu:
 	ldr	r1, .L109+12
 	mov	lr, pc
 	bx	r5
-	mov	r3, #608
+	mov	r3, #688
 	mov	r0, #3
 	ldr	r2, .L109+16
 	ldr	r1, .L109+20
@@ -887,7 +887,7 @@ initMenu:
 	ldr	r1, .L109+92
 	mov	lr, pc
 	bx	r5
-	mov	r3, #608
+	mov	r3, #688
 	mov	r0, #3
 	ldr	r2, .L109+16
 	ldr	r1, .L109+96
@@ -920,7 +920,7 @@ initMenu:
 	ldr	r1, .L109+120
 	mov	lr, pc
 	bx	r5
-	mov	r3, #608
+	mov	r3, #688
 	mov	r0, #3
 	ldr	r2, .L109+16
 	ldr	r1, .L109+124
@@ -976,14 +976,6 @@ initMenu:
 	.word	menu1Dialogue
 	.word	menu1DialogueSizes
 	.size	initMenu, .-initMenu
-	.section	.rodata.str1.4
-	.align	2
-.LC1:
-	.ascii	"                                                   "
-	.ascii	"                                                   "
-	.ascii	"                                                   "
-	.ascii	"                                  \000"
-	.text
 	.align	2
 	.global	doMenu
 	.syntax unified
@@ -1101,29 +1093,23 @@ doMenu:
 	tst	r2, #8
 	bne	.L129
 .L131:
-	mov	r1, #2
-	mov	r0, #187
-	ldr	r5, .L170+24
-	mov	r3, #17
-	ldr	r2, .L170+28
-	str	r0, [sp]
-	ldr	r6, .L170+32
-	mov	r0, r1
-	str	r5, [sp, #4]
+	ldr	r3, .L170+24
 	mov	lr, pc
-	bx	r6
+	bx	r3
 	mov	r1, #2
 	ldr	r0, [r4, #72]
 	ldr	r2, [r4, #88]
+	ldr	ip, .L170+28
 	ldr	r2, [r2, r0, lsl #2]
-	str	r5, [sp, #4]
+	str	ip, [sp, #4]
 	ldr	ip, [r4, #92]
 	ldr	r0, [ip, r0, lsl #2]
 	mov	r3, #17
 	str	r0, [sp]
+	ldr	ip, .L170+32
 	mov	r0, r1
 	mov	lr, pc
-	bx	r6
+	bx	ip
 	ldr	r3, [r4, #72]
 	ldr	r2, [r4, #76]
 	add	r3, r3, #1
@@ -1135,6 +1121,7 @@ doMenu:
 	beq	.L111
 	add	r2, r4, #96
 	ldm	r2, {r2, r3}
+	ldr	r5, .L170+28
 	ldr	r2, [r2]
 	str	r5, [sp, #4]
 	ldr	r3, [r3]
@@ -1142,6 +1129,7 @@ doMenu:
 	str	r3, [sp]
 	mov	r0, #5
 	mov	r3, #12
+	ldr	r6, .L170+32
 	mov	lr, pc
 	bx	r6
 	add	r2, r4, #96
@@ -1202,8 +1190,8 @@ doMenu:
 	.word	waitForVBlank
 	.word	DMANow
 	.word	shadowOAM
+	.word	clearDialogue
 	.word	openingMap
-	.word	.LC1
 	.word	drawDialogue
 	.word	drawButton
 	.word	.LANCHOR1

@@ -8,6 +8,7 @@
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
 void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map);
+void clearDialogue();
 
 int getCharacterPos(char c);
 # 2 "text.c" 2
@@ -377,6 +378,10 @@ void drawDialogue(int x, int y, char* c, int width, int size, const unsigned sho
         }
         ((SB*) 0x6000000)->tilemap[((newY) * (32) + (newX))] = map[((charY) * (32) + (charX))];
     }
+}
+
+void clearDialogue() {
+    drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, openingMap);
 }
 
 int getCharacterPos(char c) {
