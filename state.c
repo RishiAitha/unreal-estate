@@ -370,7 +370,7 @@ void doGame(void) {
         if (multiplier > 0) multiplier -= 1;
     }
 
-    if (multiplier > 0 && scoreDelay >= (MAX_MULT - multiplier)) { // TODO: improve scoring curve
+    if (multiplier > 0 && scoreDelay >= (MAX_MULT - multiplier)) {
         score += 5;
         if (scoreBoost) {
             score += 1;
