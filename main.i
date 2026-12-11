@@ -384,7 +384,7 @@ extern int shield;
 # 6 "main.c" 2
 # 1 "startBG.h" 1
 # 22 "startBG.h"
-extern const unsigned short startBGTiles[5616];
+extern const unsigned short startBGTiles[5632];
 
 
 extern const unsigned short startBGMap[1024];

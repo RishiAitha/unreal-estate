@@ -398,7 +398,7 @@ void mgba_close(void);
 
 # 1 "startBG.h" 1
 # 22 "startBG.h"
-extern const unsigned short startBGTiles[5616];
+extern const unsigned short startBGTiles[5632];
 
 
 extern const unsigned short startBGMap[1024];
@@ -675,7 +675,7 @@ void initStart(void) {
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << 12);
 
     DMANow(3, startBGPal, ((unsigned short *)0x5000000), 512 / 2);
-    DMANow(3, startBGTiles, ((CB*) 0x6000000) + 2, 11232 / 2);
+    DMANow(3, startBGTiles, ((CB*) 0x6000000) + 2, 11264 / 2);
     DMANow(3, startBGMap, ((SB*) 0x6000000), 2048 / 2);
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
 

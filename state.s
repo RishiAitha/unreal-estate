@@ -94,53 +94,53 @@ initStart:
 	ldr	r1, .L22+4
 	mov	lr, pc
 	bx	r4
+	mov	r3, #5632
 	mov	r0, #3
-	ldr	r3, .L22+8
-	ldr	r2, .L22+12
-	ldr	r1, .L22+16
+	ldr	r2, .L22+8
+	ldr	r1, .L22+12
 	mov	lr, pc
 	bx	r4
 	mov	r3, #1024
 	mov	r2, #100663296
 	mov	r0, #3
-	ldr	r1, .L22+20
+	ldr	r1, .L22+16
 	mov	lr, pc
 	bx	r4
 	mov	ip, #8
 	mov	r3, #848
 	strh	ip, [r5, #8]	@ movhi
 	mov	r0, #3
-	ldr	r2, .L22+24
-	ldr	r1, .L22+28
+	ldr	r2, .L22+20
+	ldr	r1, .L22+24
 	mov	lr, pc
 	bx	r4
 	mov	r3, #1024
 	mov	r0, #3
-	ldr	r2, .L22+32
-	ldr	r1, .L22+36
+	ldr	r2, .L22+28
+	ldr	r1, .L22+32
 	mov	lr, pc
 	bx	r4
 	mov	ip, #268
 	mov	r3, #256
 	strh	ip, [r5, #10]	@ movhi
 	mov	r0, #3
-	ldr	r2, .L22+40
-	ldr	r1, .L22+44
+	ldr	r2, .L22+36
+	ldr	r1, .L22+40
 	mov	lr, pc
 	bx	r4
 	mov	r0, #3
-	ldr	r2, .L22+48
-	ldr	r1, .L22+52
+	ldr	r2, .L22+44
+	ldr	r1, .L22+48
 	mov	r3, #16384
 	mov	lr, pc
 	bx	r4
-	ldr	r3, .L22+56
+	ldr	r3, .L22+52
 	mov	lr, pc
 	bx	r3
 	mov	r3, #512
 	mov	r2, #117440512
 	mov	r0, #3
-	ldr	r1, .L22+60
+	ldr	r1, .L22+56
 	mov	lr, pc
 	bx	r4
 	pop	{r4, r5, r6, lr}
@@ -150,7 +150,6 @@ initStart:
 .L22:
 	.word	DMANow
 	.word	startBGPal
-	.word	5616
 	.word	100696064
 	.word	startBGTiles
 	.word	startBGMap
