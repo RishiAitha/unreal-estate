@@ -881,6 +881,10 @@ void doGame(void) {
         multiplier = 0;
     }
 
+    if (score >= 99999) {
+        score = 99999;
+    }
+
     if (displayMult < multiplier) {
         displayMult++;
     } else if (displayMult > multiplier) {
