@@ -972,6 +972,7 @@ extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
+extern Sprite menuButton;
 # 4 "houses.c" 2
 # 1 "mode0.h" 1
 # 32 "mode0.h"

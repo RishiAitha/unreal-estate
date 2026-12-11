@@ -7,6 +7,9 @@
 
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
+void drawDialogue(int x, int y, char* c, int width, int size, unsigned short* map);
+
+int getCharacterPos(char c);
 # 2 "text.c" 2
 # 1 "sprites.h" 1
 
@@ -100,6 +103,7 @@ extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
+extern Sprite menuButton;
 # 3 "text.c" 2
 # 1 "print.h" 1
 # 25 "print.h"
@@ -311,6 +315,33 @@ void mgba_printf(const char* string, ...);
 void mgba_break(void);
 void mgba_close(void);
 # 4 "text.c" 2
+# 1 "mode0.h" 1
+# 32 "mode0.h"
+typedef struct {
+ u16 tileimg[8192];
+} CB;
+
+
+
+typedef struct {
+ u16 tilemap[1024];
+} SB;
+# 50 "mode0.h"
+u8 colorAt(int, int, void*, int);
+
+extern int hOff;
+extern int vOff;
+# 5 "text.c" 2
+# 1 "opening.h" 1
+# 22 "opening.h"
+extern const unsigned short openingTiles[768];
+
+
+extern const unsigned short openingMap[1024];
+
+
+extern const unsigned short openingPal[256];
+# 6 "text.c" 2
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
     int digits[space];
@@ -331,4 +362,31 @@ void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
         shadowOAM[oamIndex + i].attr1 = (0<<14) | ((x + (i * 8)) & 0x1FF);
         shadowOAM[oamIndex + i].attr2 = ((((6) * (32) + (19 + (digits[i])))) & 0x3FF) | (((0) & 0xF) <<12);
     }
+}
+
+void drawDialogue(int x, int y, char* c, int width, int size, unsigned short* map) {
+    for (int i = 0; i < size; i++) {
+        char curr = c[i];
+        int pos = getCharacterPos(curr);
+        int newX = x + (i % width);
+        int newY = y + (i / width);
+        int charX = pos % 13;
+        int charY = 20 + (pos / 13);
+        ((SB*) 0x6000000)->tilemap[((newY) * (32) + (newX))] = map[((charY) * (32) + (charX))];
+    }
+}
+
+int getCharacterPos(char c) {
+    if (c >= 65 && c <= 90) {
+        return c - 65;
+    } else if (c >= 48 && c <= 57) {
+        return c - 48 + 26;
+    } else if (c == '!') {
+        return 36;
+    } else if (c == ',') {
+        return 37;
+    } else if (c == '.') {
+        return 38;
+    }
+    return c;
 }

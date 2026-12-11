@@ -1,6 +1,8 @@
 #include "text.h"
 #include "sprites.h"
 #include "print.h"
+#include "mode0.h"
+#include "opening.h"
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
     int digits[space];
@@ -21,4 +23,31 @@ void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
         shadowOAM[oamIndex + i].attr1 = ATTR1_TINY | ATTR1_X(x + (i * 8));
         shadowOAM[oamIndex + i].attr2 = ATTR2_TILEID(19 + (digits[i]), 6) | ATTR2_PALROW(0);
     }
+}
+
+void drawDialogue(int x, int y, char* c, int width, int size, unsigned short* map) {
+    for (int i = 0; i < size; i++) {
+        char curr = c[i];
+        int pos = getCharacterPos(curr);
+        int newX = x + (i % width);
+        int newY = y + (i / width);
+        int charX = pos % 13;
+        int charY = 20 + (pos / 13);
+        SCREENBLOCK->tilemap[OFFSET(newX, newY, 32)] = map[OFFSET(charX, charY, 32)];
+    }
+}
+
+int getCharacterPos(char c) {
+    if (c >= 65 && c <= 90) {
+        return c - 65;
+    } else if (c >= 48 && c <= 57) {
+        return c - 48 + 26;
+    } else if (c == '!') {
+        return 36;
+    } else if (c == ',') {
+        return 37;
+    } else if (c == '.') {
+        return 38;
+    }
+    return c;
 }

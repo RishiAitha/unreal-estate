@@ -94,6 +94,7 @@ extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
+extern Sprite menuButton;
 # 2 "sprites.c" 2
 
 

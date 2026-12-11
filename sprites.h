@@ -101,5 +101,6 @@ extern House houses[HOUSES_COUNT];
 extern Sprite sidebarPanels[SIDEBAR_PANELS_COUNT];
 extern Sprite timerDisplay[TIMER_DISPLAY_COUNT];
 extern Sprite multDisplay[MULT_DISPLAY_COUNT];
+extern Sprite menuButton;
 
 #endif

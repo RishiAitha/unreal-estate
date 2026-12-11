@@ -13,6 +13,11 @@
 #include "level3BG.h"
 #include "gameCollisionMap.h"
 
+#include "opening.h"
+#include "menu1.h"
+#include "menu2.h"
+#include "ending.h"
+
 #include "spritesheet.h"
 #include "spritesheet1.h"
 #include "spritesheet2.h"
@@ -67,6 +72,7 @@ void driveStates(void) {
 }
 
 void initStart(void) {
+    mgba_printf("%d, %d, %d, %d", 'A', 'Z', '0', '9'); // 65, 90, 48, 57
     REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
 
     DMANow(3, startBGPal, BG_PALETTE, startBGPalLen / 2);
@@ -342,14 +348,30 @@ void initMenu(void) {
     REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
     hideSprites();
 
-    DMANow(3, instructionsBGPal, BG_PALETTE, instructionsBGPalLen / 2);
-    DMANow(3, instructionsBGTiles, CHARBLOCK + 2, instructionsBGTilesLen / 2);
-    DMANow(3, instructionsBGMap, SCREENBLOCK, instructionsBGMapLen / 2);
+    if (current_progress == OPENING) {
+        DMANow(3, openingPal, BG_PALETTE, openingPalLen / 2);
+        DMANow(3, openingTiles, CHARBLOCK + 2, openingTilesLen / 2);
+        DMANow(3, openingMap, SCREENBLOCK, openingMapLen / 2);
+    } else if (current_progress == MENU1) {
+        DMANow(3, menu1Pal, BG_PALETTE, menu1PalLen / 2);
+        DMANow(3, menu1Tiles, CHARBLOCK + 2, menu1TilesLen / 2);
+        DMANow(3, menu1Map, SCREENBLOCK, menu1MapLen / 2);
+    } else if (current_progress == MENU2) {
+        DMANow(3, menu2Pal, BG_PALETTE, menu2PalLen / 2);
+        DMANow(3, menu2Tiles, CHARBLOCK + 2, menu2TilesLen / 2);
+        DMANow(3, menu2Map, SCREENBLOCK, menu2MapLen / 2);
+    } else {
+        DMANow(3, endingPal, BG_PALETTE, endingPalLen / 2);
+        DMANow(3, endingTiles, CHARBLOCK + 2, endingTilesLen / 2);
+        DMANow(3, endingMap, SCREENBLOCK, endingMapLen / 2);
+    }
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
 
     waitForVBlank();
 
     DMANow(3, shadowOAM, OAM, 128 * 4);
+
+    drawDialogue(3, 3, "A7.", 10, 3, openingMap);
 }
 
 void doMenu(void) {

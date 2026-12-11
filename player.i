@@ -113,6 +113,7 @@ extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
+extern Sprite menuButton;
 # 4 "player.c" 2
 # 1 "gameCollisionMap.h" 1
 # 21 "gameCollisionMap.h"

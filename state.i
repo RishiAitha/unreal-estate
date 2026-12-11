@@ -54,6 +54,9 @@ extern int scoreDelay;
 extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
+
+extern int dialogueNum;
+extern int dialogueCounts[4];
 # 2 "state.c" 2
 # 1 "mode0.h" 1
 
@@ -160,12 +163,16 @@ extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
+extern Sprite menuButton;
 # 4 "state.c" 2
 # 1 "text.h" 1
 
 
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
+void drawDialogue(int x, int y, char* c, int width, int size, unsigned short* map);
+
+int getCharacterPos(char c);
 # 5 "state.c" 2
 # 1 "print.h" 1
 # 25 "print.h"
@@ -456,34 +463,75 @@ extern const unsigned short gameCollisionMapBitmap[131072];
 extern const unsigned short gameCollisionMapPal[256];
 # 15 "state.c" 2
 
+# 1 "opening.h" 1
+# 22 "opening.h"
+extern const unsigned short openingTiles[768];
+
+
+extern const unsigned short openingMap[1024];
+
+
+extern const unsigned short openingPal[256];
+# 17 "state.c" 2
+# 1 "menu1.h" 1
+# 22 "menu1.h"
+extern const unsigned short menu1Tiles[672];
+
+
+extern const unsigned short menu1Map[1024];
+
+
+extern const unsigned short menu1Pal[256];
+# 18 "state.c" 2
+# 1 "menu2.h" 1
+# 22 "menu2.h"
+extern const unsigned short menu2Tiles[720];
+
+
+extern const unsigned short menu2Map[1024];
+
+
+extern const unsigned short menu2Pal[256];
+# 19 "state.c" 2
+# 1 "ending.h" 1
+# 22 "ending.h"
+extern const unsigned short endingTiles[736];
+
+
+extern const unsigned short endingMap[1024];
+
+
+extern const unsigned short endingPal[256];
+# 20 "state.c" 2
+
 # 1 "spritesheet.h" 1
 # 21 "spritesheet.h"
 extern const unsigned short spritesheetTiles[16384];
 
 
 extern const unsigned short spritesheetPal[256];
-# 17 "state.c" 2
+# 22 "state.c" 2
 # 1 "spritesheet1.h" 1
 # 21 "spritesheet1.h"
 extern const unsigned short spritesheet1Tiles[16384];
 
 
 extern const unsigned short spritesheet1Pal[256];
-# 18 "state.c" 2
+# 23 "state.c" 2
 # 1 "spritesheet2.h" 1
 # 21 "spritesheet2.h"
 extern const unsigned short spritesheet2Tiles[16384];
 
 
 extern const unsigned short spritesheet2Pal[256];
-# 19 "state.c" 2
+# 24 "state.c" 2
 
 # 1 "player.h" 1
 # 15 "player.h"
 void initializePlayer(void);
 void updatePlayer(int);
 void drawPlayer(void);
-# 21 "state.c" 2
+# 26 "state.c" 2
 # 1 "houses.h" 1
 # 11 "houses.h"
 extern int correctHouse;
@@ -494,7 +542,7 @@ void drawHouses(int palRow);
 
 void chooseCorrectHouse(void);
 void drawCorrectHouse(int palRow);
-# 22 "state.c" 2
+# 27 "state.c" 2
 # 1 "ui.h" 1
 
 
@@ -507,7 +555,7 @@ void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
 void drawGuessFeedback(int type);
-# 23 "state.c" 2
+# 28 "state.c" 2
 
 
 
@@ -555,6 +603,7 @@ void driveStates(void) {
 }
 
 void initStart(void) {
+    mgba_printf("%d, %d, %d, %d", 'A', 'Z', '0', '9');
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << 12);
 
     DMANow(3, startBGPal, ((unsigned short *)0x5000000), 512 / 2);
@@ -830,14 +879,30 @@ void initMenu(void) {
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
     hideSprites();
 
-    DMANow(3, instructionsBGPal, ((unsigned short *)0x5000000), 512 / 2);
-    DMANow(3, instructionsBGTiles, ((CB*) 0x6000000) + 2, 4256 / 2);
-    DMANow(3, instructionsBGMap, ((SB*) 0x6000000), 2048 / 2);
+    if (current_progress == OPENING) {
+        DMANow(3, openingPal, ((unsigned short *)0x5000000), 512 / 2);
+        DMANow(3, openingTiles, ((CB*) 0x6000000) + 2, 1536 / 2);
+        DMANow(3, openingMap, ((SB*) 0x6000000), 2048 / 2);
+    } else if (current_progress == MENU1) {
+        DMANow(3, menu1Pal, ((unsigned short *)0x5000000), 512 / 2);
+        DMANow(3, menu1Tiles, ((CB*) 0x6000000) + 2, 1344 / 2);
+        DMANow(3, menu1Map, ((SB*) 0x6000000), 2048 / 2);
+    } else if (current_progress == MENU2) {
+        DMANow(3, menu2Pal, ((unsigned short *)0x5000000), 512 / 2);
+        DMANow(3, menu2Tiles, ((CB*) 0x6000000) + 2, 1440 / 2);
+        DMANow(3, menu2Map, ((SB*) 0x6000000), 2048 / 2);
+    } else {
+        DMANow(3, endingPal, ((unsigned short *)0x5000000), 512 / 2);
+        DMANow(3, endingTiles, ((CB*) 0x6000000) + 2, 1472 / 2);
+        DMANow(3, endingMap, ((SB*) 0x6000000), 2048 / 2);
+    }
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
 
     waitForVBlank();
 
     DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
+
+    drawDialogue(3, 3, "A7.", 10, 3, openingMap);
 }
 
 void doMenu(void) {

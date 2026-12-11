@@ -269,7 +269,7 @@ drawGuessFeedback:
 .L23:
 	.word	shadowOAM
 	.word	-32556
-	.word	16478
+	.word	16479
 	.size	drawGuessFeedback, .-drawGuessFeedback
 	.global	multDisplay
 	.global	timerDisplay

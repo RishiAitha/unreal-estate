@@ -104,6 +104,7 @@ extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
+extern Sprite menuButton;
 # 4 "main.c" 2
 # 1 "print.h" 1
 # 25 "print.h"
@@ -367,6 +368,9 @@ extern int scoreDelay;
 extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
+
+extern int dialogueNum;
+extern int dialogueCounts[4];
 # 6 "main.c" 2
 # 1 "startBG.h" 1
 # 22 "startBG.h"

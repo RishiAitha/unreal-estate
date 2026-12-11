@@ -107,6 +107,7 @@ extern House houses[25];
 extern Sprite sidebarPanels[3];
 extern Sprite timerDisplay[3];
 extern Sprite multDisplay[3];
+extern Sprite menuButton;
 # 3 "ui.c" 2
 # 1 "mode0.h" 1
 # 32 "mode0.h"
@@ -177,6 +178,9 @@ extern int scoreDelay;
 extern int immunityDelay;
 extern int bgShiftDelay;
 extern int bg1hOff;
+
+extern int dialogueNum;
+extern int dialogueCounts[4];
 # 5 "ui.c" 2
 
 Sprite sidebarPanels[3];
@@ -241,7 +245,7 @@ void drawGuessFeedback(int type) {
     if (type == 0) {
         shadowOAM[9].attr0 = (2<<8);
     } else {
-        shadowOAM[9].attr0 = (0<<13) | (1<<14) | ((94) & 0xFF);
+        shadowOAM[9].attr0 = (0<<13) | (1<<14) | ((95) & 0xFF);
         shadowOAM[9].attr1 = (2<<14) | ((212) & 0x1FF);
         shadowOAM[9].attr2 = ((((8 + ((type - 1) * 2)) * (32) + (20))) & 0x3FF);
     }
