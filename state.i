@@ -464,7 +464,7 @@ extern const unsigned short gameCollisionMapPal[256];
 
 # 1 "opening.h" 1
 # 22 "opening.h"
-extern const unsigned short openingTiles[768];
+extern const unsigned short openingTiles[608];
 
 
 extern const unsigned short openingMap[1024];
@@ -474,7 +474,7 @@ extern const unsigned short openingPal[256];
 # 17 "state.c" 2
 # 1 "menu1.h" 1
 # 22 "menu1.h"
-extern const unsigned short menu1Tiles[672];
+extern const unsigned short menu1Tiles[608];
 
 
 extern const unsigned short menu1Map[1024];
@@ -484,7 +484,7 @@ extern const unsigned short menu1Pal[256];
 # 18 "state.c" 2
 # 1 "menu2.h" 1
 # 22 "menu2.h"
-extern const unsigned short menu2Tiles[720];
+extern const unsigned short menu2Tiles[608];
 
 
 extern const unsigned short menu2Map[1024];
@@ -494,7 +494,7 @@ extern const unsigned short menu2Pal[256];
 # 19 "state.c" 2
 # 1 "ending.h" 1
 # 22 "ending.h"
-extern const unsigned short endingTiles[736];
+extern const unsigned short endingTiles[608];
 
 
 extern const unsigned short endingMap[1024];
@@ -579,12 +579,16 @@ extern const int openingDialogueSizes[3];
 
 extern const char* const menu1Dialogue[3];
 extern const int menu1DialogueSizes[3];
+extern const char* const menu1Options[2];
+extern const int menu1OptionSizes[2];
 
 
 
 
 extern const char* const menu2Dialogue[3];
 extern const int menu2DialogueSizes[3];
+extern const char* const menu2Options[2];
+extern const int menu2OptionSizes[2];
 
 
 
@@ -637,6 +641,8 @@ int buttonActive = 0;
 int buttonPos = 0;
 const char* const* currentDialogueList;
 const int* currentDialogueSizes;
+const char* const* currentButtonOptions;
+const int* currentOptionSizes;
 
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
@@ -930,31 +936,37 @@ void initMenu(void) {
 
     if (current_progress == OPENING) {
         DMANow(3, openingPal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, openingTiles, ((CB*) 0x6000000) + 2, 1536 / 2);
+        DMANow(3, openingTiles, ((CB*) 0x6000000) + 2, 1216 / 2);
         DMANow(3, openingMap, ((SB*) 0x6000000), 2048 / 2);
         dialogueMax = 3;
         buttonActive = 1;
         currentDialogueList = openingDialogue;
         currentDialogueSizes = openingDialogueSizes;
+        currentButtonOptions = menu1Options;
+        currentOptionSizes = menu1OptionSizes;
     } else if (current_progress == MENU1) {
         DMANow(3, menu1Pal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, menu1Tiles, ((CB*) 0x6000000) + 2, 1344 / 2);
+        DMANow(3, menu1Tiles, ((CB*) 0x6000000) + 2, 1216 / 2);
         DMANow(3, menu1Map, ((SB*) 0x6000000), 2048 / 2);
         dialogueMax = 3;
         buttonActive = 1;
         currentDialogueList = menu1Dialogue;
         currentDialogueSizes = menu1DialogueSizes;
+        currentButtonOptions = menu1Options;
+        currentOptionSizes = menu1OptionSizes;
     } else if (current_progress == MENU2) {
         DMANow(3, menu2Pal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, menu2Tiles, ((CB*) 0x6000000) + 2, 1440 / 2);
+        DMANow(3, menu2Tiles, ((CB*) 0x6000000) + 2, 1216 / 2);
         DMANow(3, menu2Map, ((SB*) 0x6000000), 2048 / 2);
         dialogueMax = 3;
         buttonActive = 1;
         currentDialogueList = menu2Dialogue;
         currentDialogueSizes = menu2DialogueSizes;
+        currentButtonOptions = menu2Options;
+        currentOptionSizes = menu2OptionSizes;
     } else {
         DMANow(3, endingPal, ((unsigned short *)0x5000000), 512 / 2);
-        DMANow(3, endingTiles, ((CB*) 0x6000000) + 2, 1472 / 2);
+        DMANow(3, endingTiles, ((CB*) 0x6000000) + 2, 1216 / 2);
         DMANow(3, endingMap, ((SB*) 0x6000000), 2048 / 2);
         dialogueMax = 3;
         buttonActive = 0;
@@ -995,6 +1007,11 @@ void doMenu(void) {
             drawDialogue(1, 1, currentDialogueList[dialogueCount], 20, currentDialogueSizes[dialogueCount], openingMap);
             dialogueCount++;
 
+            if (dialogueCount >= dialogueMax && buttonActive != 0) {
+                drawDialogue(5, 16, currentButtonOptions[0], 12, currentOptionSizes[0], openingMap);
+                drawDialogue(19, 16, currentButtonOptions[1], 12, currentOptionSizes[1], openingMap);
+            }
+
             return;
         }
 
@@ -1020,7 +1037,7 @@ void doMenu(void) {
     }
 
     if (dialogueCount >= dialogueMax && buttonActive != 0) {
-        drawButton(64 + (buttonPos * 96), 112);
+        drawButton(32 + (buttonPos * 112), 116);
     }
 
     waitForVBlank();

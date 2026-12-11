@@ -334,7 +334,7 @@ extern int vOff;
 # 5 "text.c" 2
 # 1 "opening.h" 1
 # 22 "opening.h"
-extern const unsigned short openingTiles[768];
+extern const unsigned short openingTiles[608];
 
 
 extern const unsigned short openingMap[1024];

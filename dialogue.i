@@ -17,12 +17,16 @@ extern const int openingDialogueSizes[3];
 
 extern const char* const menu1Dialogue[3];
 extern const int menu1DialogueSizes[3];
+extern const char* const menu1Options[2];
+extern const int menu1OptionSizes[2];
 
 
 
 
 extern const char* const menu2Dialogue[3];
 extern const int menu2DialogueSizes[3];
+extern const char* const menu2Options[2];
+extern const int menu2OptionSizes[2];
 
 
 
@@ -40,3 +44,8 @@ const int openingDialogueSizes[3] = {3, 15, 11};
 const int menu1DialogueSizes[3] = {3, 15, 11};
 const int menu2DialogueSizes[3] = {3, 15, 11};
 const int endingDialogueSizes[3] = {3, 15, 11};
+
+const char* const menu1Options[2] = {"SUPERS", "DUPERS"};
+const int menu1OptionSizes[2] = {6, 6};
+const char* const menu2Options[2] = {"SUPERS", "DUPERS"};
+const int menu2OptionSizes[2] = {6, 6};
