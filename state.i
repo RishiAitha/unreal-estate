@@ -1543,12 +1543,10 @@ void initStart(void) {
 
     if (save.hasData) {
         highScore = save.data.highScore;
-        mgba_printf("save data pulled: %d", highScore);
     } else {
         Save newSave = {0};
         save.data = newSave;
         save_Save_to_ram(&newSave);
-        mgba_printf("saving...");
     }
 
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << (8 + (2 % 4))) | (1 << 12);
@@ -1699,7 +1697,7 @@ void initGame(void) {
         hOff = 36;
         vOff = 52;
 
-        timer = 5;
+        timer = 60;
         multiplier = 0;
         displayMult = 0;
 
@@ -1896,7 +1894,6 @@ void doGame(void) {
                 Save newSave = {highScore};
                 save.data = newSave;
                 save_Save_to_ram(&newSave);
-                mgba_printf("saving...");
             }
         }
         playMusic();
@@ -2054,7 +2051,7 @@ void doMenu(void) {
             }
             current_progress = LEVEL2;
         } else if (current_progress == MENU2) {
-            if (buttonPos = 0) {
+            if (buttonPos == 0) {
                 multBoost = 1;
             } else {
                 shield = 1;

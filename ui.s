@@ -108,36 +108,37 @@ updateUI:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	ldr	r3, .L8
-	ldr	r3, [r3]
-	add	r0, r3, r3, lsl #2
-	add	r3, r3, r0, lsl #1
-	ldr	r1, .L8+4
-	lsl	r3, r3, #2
-	smull	r0, r1, r3, r1
-	ldr	r2, .L8+8
+	ldr	r2, .L8
 	ldr	r2, [r2]
+	add	r1, r2, r2, lsl #2
+	add	r2, r2, r1, lsl #1
+	ldr	r0, .L8+4
+	lsl	r2, r2, #2
+	smull	r1, r0, r2, r0
+	ldr	r3, .L8+8
+	ldr	r3, [r3]
 	ldr	ip, .L8+12
-	rsb	r2, r2, r2, lsl #3
-	lsl	r2, r2, #3
-	asr	r3, r3, #31
-	str	lr, [sp, #-4]!
-	rsb	r3, r3, r1, asr #1
+	rsb	r3, r3, r3, lsl #3
+	lsl	r3, r3, #3
+	push	{r4, lr}
 	asr	r1, r2, #31
-	smull	lr, r2, ip, r2
-	ldr	r0, .L8+16
-	add	r3, r3, #192
-	str	r3, [r0, #192]
-	sub	r3, r1, r2, asr #5
+	add	r2, r0, r2
+	smull	r4, r0, ip, r3
+	asr	r3, r3, #31
+	ldr	lr, .L8+16
+	rsb	r2, r1, r2, asr #5
+	sub	r3, r3, r0, asr #5
+	add	r2, r2, #192
 	add	r3, r3, #48
-	str	r3, [r0, #340]
-	ldr	lr, [sp], #4
+	str	r2, [lr, #192]
+	str	r3, [lr, #340]
+	pop	{r4, lr}
 	bx	lr
 .L9:
 	.align	2
 .L8:
 	.word	timer
-	.word	1717986919
+	.word	-2004318071
 	.word	displayMult
 	.word	1374389535
 	.word	.LANCHOR0
