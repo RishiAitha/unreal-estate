@@ -497,7 +497,7 @@ extern const unsigned short gameCollisionMapPal[256];
 
 # 1 "menu.h" 1
 # 22 "menu.h"
-extern const unsigned short menuTiles[720];
+extern const unsigned short menuTiles[1552];
 
 
 extern const unsigned short menuMap[1024];
@@ -1055,7 +1055,7 @@ void initMenu(void) {
     showingDialogue = 1;
 
     DMANow(3, menuPal, ((unsigned short *)0x5000000), 512 / 2);
-    DMANow(3, menuTiles, ((CB*) 0x6000000) + 2, 1440 / 2);
+    DMANow(3, menuTiles, ((CB*) 0x6000000) + 2, 3104 / 2);
     DMANow(3, menuMap, ((SB*) 0x6000000), 2048 / 2);
 
     if (current_progress == OPENING) {

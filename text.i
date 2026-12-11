@@ -336,7 +336,7 @@ extern int vOff;
 # 5 "text.c" 2
 # 1 "menu.h" 1
 # 22 "menu.h"
-extern const unsigned short menuTiles[720];
+extern const unsigned short menuTiles[1552];
 
 
 extern const unsigned short menuMap[1024];

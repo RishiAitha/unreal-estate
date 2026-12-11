@@ -354,7 +354,7 @@ initMenu:
 	str	r7, [r4, #36]
 	mov	lr, pc
 	bx	r6
-	mov	r3, #720
+	mov	r3, #1552
 	mov	r0, #3
 	ldr	r2, .L40+16
 	ldr	r1, .L40+20
