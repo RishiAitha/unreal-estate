@@ -596,8 +596,8 @@ void drawEnemies(int count);
 
 
 
-extern const char* const openingDialogue[6];
-extern const int openingDialogueSizes[6];
+extern const char* const openingDialogue[7];
+extern const int openingDialogueSizes[7];
 
 
 
@@ -1087,7 +1087,7 @@ void initMenu(void) {
     DMANow(3, menuMap, ((SB*) 0x6000000), 2048 / 2);
 
     if (current_progress == OPENING) {
-        dialogueMax = 6;
+        dialogueMax = 7;
         buttonActive = 0;
         currentDialogueList = openingDialogue;
         currentDialogueSizes = openingDialogueSizes;

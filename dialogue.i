@@ -9,8 +9,8 @@
 
 
 
-extern const char* const openingDialogue[6];
-extern const int openingDialogueSizes[6];
+extern const char* const openingDialogue[7];
+extern const int openingDialogueSizes[7];
 
 
 
@@ -35,12 +35,13 @@ extern const char* const endingDialogue[6];
 extern const int endingDialogueSizes[6];
 # 2 "dialogue.c" 2
 
-const char* const openingDialogue[6] = {
+const char* const openingDialogue[7] = {
     "HELLO! WELCOME TOYOUR NEW REALTOR JOB!",
     "THE MARKET IS    BOOOOOOOOMING    RIGHT NOW!",
     "I NEED YOU TO GETOUT THERE AND    SELL SOME HOMES!",
     "YOULL GO TO THE  MOON FIRST. FIND THE HOUSES PEOPLEPREFER, AND FAST!DO WELL AND YOULLBECOME VERY      POPULAR. AND ILL MAKE MONEY!",
     "GET THINGS WRONG OR BUMP INTO     THOSE PESKY      HAYMOS, AND      PEOPLE WONT LIKE YOU AS MUCH.",
+    "MAKE SURE YOU    SHOW YOUR CLIENTSIN PROPERLY.     DRIVE RIGHT BELOWA HOUSE TO SELECTIT.",
     "GOOD LUCK!"
 };
 const char* const menu1Dialogue[6] = {
@@ -66,7 +67,7 @@ const char* const endingDialogue[6] = {
     "GOODBYE!         COME AGAIN SOON  AND TRY AND DO   EVEN BETTER!"
 };
 
-const int openingDialogueSizes[6] = {38, 44, 50, 130, 97, 10};
+const int openingDialogueSizes[7] = {38, 44, 50, 130, 97, 88, 10};
 const int menu1DialogueSizes[6] = {94, 39, 94, 43, 26, 130};
 const int menu2DialogueSizes[5] = {107, 96, 68, 57, 114};
 const int endingDialogueSizes[6] = {22, 47, 80, 24, 31, 63};

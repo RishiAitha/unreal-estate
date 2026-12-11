@@ -6,6 +6,7 @@ const char* const openingDialogue[OPENING_DIALOGUE_COUNT] = {
     "I NEED YOU TO GETOUT THERE AND    SELL SOME HOMES!",
     "YOULL GO TO THE  MOON FIRST. FIND THE HOUSES PEOPLEPREFER, AND FAST!DO WELL AND YOULLBECOME VERY      POPULAR. AND ILL MAKE MONEY!",
     "GET THINGS WRONG OR BUMP INTO     THOSE PESKY      HAYMOS, AND      PEOPLE WONT LIKE YOU AS MUCH.",
+    "MAKE SURE YOU    SHOW YOUR CLIENTSIN PROPERLY.     DRIVE RIGHT BELOWA HOUSE TO SELECTIT.",
     "GOOD LUCK!"
 };
 const char* const menu1Dialogue[MENU1_DIALOGUE_COUNT] = {
@@ -31,7 +32,7 @@ const char* const endingDialogue[ENDING_DIALOGUE_COUNT] = {
     "GOODBYE!         COME AGAIN SOON  AND TRY AND DO   EVEN BETTER!"
 };
 
-const int openingDialogueSizes[OPENING_DIALOGUE_COUNT] = {38, 44, 50, 130, 97, 10};
+const int openingDialogueSizes[OPENING_DIALOGUE_COUNT] = {38, 44, 50, 130, 97, 88, 10};
 const int menu1DialogueSizes[MENU1_DIALOGUE_COUNT] = {94, 39, 94, 43, 26, 130};
 const int menu2DialogueSizes[MENU2_DIALOGUE_COUNT] = {107, 96, 68, 57, 114};
 const int endingDialogueSizes[ENDING_DIALOGUE_COUNT] = {22, 47, 80, 24, 31, 63};

@@ -402,7 +402,7 @@ initMenu:
 	ldrb	r3, [r4, #48]	@ zero_extendqisi2
 	cmp	r3, r5
 	bne	.L37
-	mov	r2, #6
+	mov	r2, #7
 	ldr	r1, .L44+28
 	str	r3, [r4, #28]
 	ldr	r3, .L44+32

@@ -121,6 +121,10 @@
 	.ascii	"HAYMOS, AND      PEOPLE WONT LIKE YOU AS MUCH.\000"
 	.align	2
 .LC26:
+	.ascii	"MAKE SURE YOU    SHOW YOUR CLIENTSIN PROPERLY.     "
+	.ascii	"DRIVE RIGHT BELOWA HOUSE TO SELECTIT.\000"
+	.align	2
+.LC27:
 	.ascii	"GOOD LUCK!\000"
 	.section	.rodata
 	.align	2
@@ -171,13 +175,14 @@ menu1DialogueSizes:
 	.word	26
 	.word	130
 	.type	openingDialogueSizes, %object
-	.size	openingDialogueSizes, 24
+	.size	openingDialogueSizes, 28
 openingDialogueSizes:
 	.word	38
 	.word	44
 	.word	50
 	.word	130
 	.word	97
+	.word	88
 	.word	10
 	.type	endingDialogue, %object
 	.size	endingDialogue, 24
@@ -206,7 +211,7 @@ menu1Dialogue:
 	.word	.LC19
 	.word	.LC20
 	.type	openingDialogue, %object
-	.size	openingDialogue, 24
+	.size	openingDialogue, 28
 openingDialogue:
 	.word	.LC21
 	.word	.LC22
@@ -214,4 +219,5 @@ openingDialogue:
 	.word	.LC24
 	.word	.LC25
 	.word	.LC26
+	.word	.LC27
 	.ident	"GCC: (devkitARM) 15.2.0"

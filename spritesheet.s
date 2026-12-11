@@ -9700,7 +9700,6 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	8704
 	.short	0
 	.short	0
 	.short	0
@@ -9733,7 +9732,8 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	34
+	.short	0
+	.short	0
 	.short	0
 	.short	0
 	.short	0
@@ -10198,21 +10198,22 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	8704
+	.short	0
 	.short	8704
 	.short	0
 	.short	512
 	.short	0
-	.short	8704
-	.short	0
-	.short	8704
-	.short	0
-	.short	512
-	.short	0
-	.short	8704
-	.short	0
-	.short	8704
-	.short	0
-	.short	512
 	.short	0
 	.short	0
 	.short	0
@@ -10231,15 +10232,14 @@ spritesheetTiles:
 	.short	0
 	.short	0
 	.short	0
-	.short	34
 	.short	0
-	.short	32
 	.short	0
-	.short	34
 	.short	0
-	.short	34
 	.short	0
-	.short	32
+	.short	0
+	.short	0
+	.short	0
+	.short	0
 	.short	0
 	.short	34
 	.short	0

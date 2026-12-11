@@ -3,7 +3,7 @@
 
 // Opening
 
-#define OPENING_DIALOGUE_COUNT 6
+#define OPENING_DIALOGUE_COUNT 7
 extern const char* const openingDialogue[OPENING_DIALOGUE_COUNT];
 extern const int openingDialogueSizes[OPENING_DIALOGUE_COUNT];
 
