@@ -976,7 +976,7 @@ void doGame(void) {
 
     if (timerDelay == 60 - 1) {
         timer--;
-        if (multiplier > 0) multiplier -= 1;
+        if (multiplier > 0) multiplier -= 2;
     }
 
     if (multiplier > 0 && scoreDelay >= (100 - multiplier)) {
