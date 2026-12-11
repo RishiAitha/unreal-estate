@@ -428,7 +428,7 @@ extern const unsigned short instructionsBGPal[256];
 # 10 "state.c" 2
 # 1 "winBG.h" 1
 # 22 "winBG.h"
-extern const unsigned short winBGTiles[464];
+extern const unsigned short winBGTiles[5904];
 
 
 extern const unsigned short winBGMap[1024];
@@ -775,6 +775,12 @@ void initGame(void) {
     (*(volatile unsigned short*) 0x04000014) = hOff;
     (*(volatile unsigned short*) 0x04000016) = vOff;
 
+    cheatActive = 0;
+
+    (*(volatile unsigned short*) 0x4000008) = 0;
+    (*(volatile unsigned short*) 0x04000010) = 0;
+    (*(volatile unsigned short*) 0x04000012) = 0;
+
     if (!fromPause) {
         hOff = 36;
         vOff = 52;
@@ -800,6 +806,8 @@ void initGame(void) {
         initializeUI();
 
         drawNumberSprites(196, 16, score, 6, 5);
+
+        drawGuessFeedback(0);
     }
 }
 
@@ -1135,16 +1143,23 @@ void doMenu(void) {
 }
 
 void initWin(void) {
+    (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
+
     DMANow(3, winBGPal, ((unsigned short *)0x5000000), 512 / 2);
-    DMANow(3, winBGTiles, ((CB*) 0x6000000) + 2, 928 / 2);
+    DMANow(3, winBGTiles, ((CB*) 0x6000000) + 2, 11808 / 2);
     DMANow(3, winBGMap, ((SB*) 0x6000000), 2048 / 2);
+
+    DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);
+    DMANow(3, spritesheetTiles, ((CB*) 0x6000000) + 4, 32768 / 2);
     hideSprites();
 
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
     (*(volatile unsigned short*) 0x04000010) = 0;
     (*(volatile unsigned short*) 0x04000012) = 0;
 
-    drawNumberSprites(100, 90, highScore, 6, 5);
+    ((u16 *)0x5000200)[2] = ((u16 *)0x5000200)[0];
+
+    drawNumberSprites(92, 88, highScore, 0, 5);
 
     waitForVBlank();
 

@@ -226,6 +226,8 @@ void initGame(void) {
         initializeUI();
 
         drawNumberSprites(196, 16, score, 6, 5);
+
+        drawGuessFeedback(0);
     }
 }
 
@@ -561,16 +563,23 @@ void doMenu(void) {
 }
 
 void initWin(void) {
+    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
+
     DMANow(3, winBGPal, BG_PALETTE, winBGPalLen / 2);
     DMANow(3, winBGTiles, CHARBLOCK + 2, winBGTilesLen / 2);
     DMANow(3, winBGMap, SCREENBLOCK, winBGMapLen / 2);
+
+    DMANow(3, spritesheetPal, SPRITE_PAL, spritesheetPalLen / 2);
+    DMANow(3, spritesheetTiles, CHARBLOCK + 4, spritesheetTilesLen / 2);
     hideSprites();
 
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
     REG_BG0HOFF = 0;
     REG_BG0VOFF = 0;
 
-    drawNumberSprites(100, 90, highScore, 6, 5);
+    SPRITE_PAL[2] = SPRITE_PAL[0];
+
+    drawNumberSprites(92, 88, highScore, 0, 5);
 
     waitForVBlank();
 

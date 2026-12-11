@@ -217,7 +217,7 @@ drawUI:
 	bne	.L13
 	mov	r0, #16384
 	mov	r1, #280
-	mov	r2, #404
+	mov	r2, #468
 	ldr	ip, .L18+28
 	strh	ip, [r3, #90]	@ movhi
 	ldr	ip, .L18+32
@@ -254,24 +254,23 @@ drawGuessFeedback:
 	@ frame_needed = 0, uses_anonymous_args = 0
 	@ link register save eliminated.
 	cmp	r0, #0
-	moveq	r2, #512
-	ldrne	r3, .L23
-	ldrne	r2, .L23+4
+	moveq	r0, #404
 	lslne	r0, r0, #6
+	ldr	r3, .L23
 	addne	r0, r0, #212
-	strhne	r2, [r3, #42]	@ movhi
-	ldreq	r3, .L23
-	ldrne	r2, .L23+8
+	ldr	r1, .L23+4
+	ldr	r2, .L23+8
 	andne	r0, r0, #1020
-	strhne	r0, [r3, #44]	@ movhi
-	strh	r2, [r3, #40]	@ movhi
+	strh	r1, [r3, #40]	@ movhi
+	strh	r2, [r3, #42]	@ movhi
+	strh	r0, [r3, #44]	@ movhi
 	bx	lr
 .L24:
 	.align	2
 .L23:
 	.word	shadowOAM
-	.word	-32556
 	.word	16479
+	.word	-32556
 	.size	drawGuessFeedback, .-drawGuessFeedback
 	.align	2
 	.global	drawButton
