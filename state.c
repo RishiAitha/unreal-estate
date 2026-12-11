@@ -8,6 +8,7 @@
 #include "startBG1.h"
 #include "instructionsBG.h"
 #include "winBG.h"
+#include "pause.h"
 #include "level1BG.h"
 #include "level2BG.h"
 #include "level3BG.h"
@@ -152,43 +153,43 @@ void doInstructions(void) {
 }
 
 void initGame(void) {
+    hideSprites();
+
+    if (current_progress == LEVEL1) {
+        DMANow(3, level1BGPal, BG_PALETTE, level1BGPalLen / 2);
+        DMANow(3, level1BGTiles, CHARBLOCK + 2, level1BGTilesLen / 2);
+        DMANow(3, level1BGMap, SCREENBLOCK, level1BGMapLen / 2);
+
+        DMANow(3, spritesheetPal, SPRITE_PAL, spritesheetPalLen / 2);
+        DMANow(3, spritesheetTiles, CHARBLOCK + 4, spritesheetTilesLen / 2);
+    } else if (current_progress == LEVEL2) {
+        DMANow(3, level2BGPal, BG_PALETTE, level2BGPalLen / 2);
+        DMANow(3, level2BGTiles, CHARBLOCK + 2, level2BGTilesLen / 2);
+        DMANow(3, level2BGMap, SCREENBLOCK, level2BGMapLen / 2);
+
+        DMANow(3, spritesheet1Pal, SPRITE_PAL, spritesheet1PalLen / 2);
+        DMANow(3, spritesheet1Tiles, CHARBLOCK + 4, spritesheet1TilesLen / 2);
+    } else {
+        DMANow(3, level3BGPal, BG_PALETTE, level3BGPalLen / 2);
+        DMANow(3, level3BGTiles, CHARBLOCK + 2, level3BGTilesLen / 2);
+        DMANow(3, level3BGMap, SCREENBLOCK, level3BGMapLen / 2);
+
+        DMANow(3, spritesheet2Pal, SPRITE_PAL, spritesheet2PalLen / 2);
+        DMANow(3, spritesheet2Tiles, CHARBLOCK + 4, spritesheet2TilesLen / 2);
+    }
+
+    originalColors[0] = SPRITE_PAL[17];
+    originalColors[1] = SPRITE_PAL[22];
+    originalColors[2] = SPRITE_PAL[23];
+
+    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
+    REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
+    REG_BG0HOFF = hOff;
+    REG_BG0VOFF = vOff;
+
     if (!fromPause) {
-        hideSprites();
-
-        if (current_progress == LEVEL1) {
-            DMANow(3, level1BGPal, BG_PALETTE, level1BGPalLen / 2);
-            DMANow(3, level1BGTiles, CHARBLOCK + 2, level1BGTilesLen / 2);
-            DMANow(3, level1BGMap, SCREENBLOCK, level1BGMapLen / 2);
-
-            DMANow(3, spritesheetPal, SPRITE_PAL, spritesheetPalLen / 2);
-            DMANow(3, spritesheetTiles, CHARBLOCK + 4, spritesheetTilesLen / 2);
-        } else if (current_progress == LEVEL2) {
-            DMANow(3, level2BGPal, BG_PALETTE, level2BGPalLen / 2);
-            DMANow(3, level2BGTiles, CHARBLOCK + 2, level2BGTilesLen / 2);
-            DMANow(3, level2BGMap, SCREENBLOCK, level2BGMapLen / 2);
-
-            DMANow(3, spritesheet1Pal, SPRITE_PAL, spritesheet1PalLen / 2);
-            DMANow(3, spritesheet1Tiles, CHARBLOCK + 4, spritesheet1TilesLen / 2);
-        } else {
-            DMANow(3, level3BGPal, BG_PALETTE, level3BGPalLen / 2);
-            DMANow(3, level3BGTiles, CHARBLOCK + 2, level3BGTilesLen / 2);
-            DMANow(3, level3BGMap, SCREENBLOCK, level3BGMapLen / 2);
-
-            DMANow(3, spritesheet2Pal, SPRITE_PAL, spritesheet2PalLen / 2);
-            DMANow(3, spritesheet2Tiles, CHARBLOCK + 4, spritesheet2TilesLen / 2);
-        }
-
-        originalColors[0] = SPRITE_PAL[17];
-        originalColors[1] = SPRITE_PAL[22];
-        originalColors[2] = SPRITE_PAL[23];
-
         hOff = STARTINGHOFF;
         vOff = STARTINGVOFF;
-
-        REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
-        REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
-        REG_BG0HOFF = hOff;
-        REG_BG0VOFF = vOff;
 
         timer = LEVEL_TIMER;
         multiplier = 0;
@@ -336,24 +337,30 @@ void doGame(void) {
 }
 
 void initPause(void) {
-    shadowOAM[PAUSE_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_WIDE | ATTR0_Y((SCREENHEIGHT / 2) - 16);
-    shadowOAM[PAUSE_OAMINDEX].attr1 = ATTR1_LARGE | ATTR1_X((SCREENWIDTH / 2) - 32);
-    shadowOAM[PAUSE_OAMINDEX].attr2 = ATTR2_TILEID(24, 0);
+    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
+    
+    hideSprites();
+
+    DMANow(3, pausePal, BG_PALETTE, pausePalLen / 2);
+    DMANow(3, pauseTiles, CHARBLOCK + 2, pauseTilesLen / 2);
+    DMANow(3, pauseMap, SCREENBLOCK, pauseMapLen / 2);
+    
+    REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
+
+    REG_BG0HOFF = 0;
+    REG_BG0VOFF = 0;
+
+    waitForVBlank();
+
+    DMANow(3, shadowOAM, OAM, 128 * 4);
 }
 
 void doPause(void) {
     if (BUTTON_PRESSED(BUTTON_SELECT)) {
         current_state.initialized = 0;
         fromPause = 1;
-
-        shadowOAM[PAUSE_OAMINDEX].attr0 = ATTR0_HIDE;
-
         current_state = game_states[2];
     }
-
-    waitForVBlank();
-
-    DMANow(3, shadowOAM, OAM, 128 * 4);
 }
 
 void initMenu(void) {

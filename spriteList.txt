@@ -1,6 +1,5 @@
-Pause Menu - 0
-Player - 1
-Enemies - 2 to 4
+Player - 0
+Enemies - 1 to 4
 Character - 5
 Timer - 6 to 8
 Guess Feedback (Effect) - 9

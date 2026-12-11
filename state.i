@@ -425,6 +425,16 @@ extern const unsigned short winBGMap[1024];
 
 extern const unsigned short winBGPal[256];
 # 11 "state.c" 2
+# 1 "pause.h" 1
+# 22 "pause.h"
+extern const unsigned short pauseTiles[4896];
+
+
+extern const unsigned short pauseMap[1024];
+
+
+extern const unsigned short pausePal[256];
+# 12 "state.c" 2
 # 1 "level1BG.h" 1
 # 22 "level1BG.h"
 extern const unsigned short level1BGTiles[400];
@@ -434,7 +444,7 @@ extern const unsigned short level1BGMap[4096];
 
 
 extern const unsigned short level1BGPal[256];
-# 12 "state.c" 2
+# 13 "state.c" 2
 # 1 "level2BG.h" 1
 # 22 "level2BG.h"
 extern const unsigned short level2BGTiles[400];
@@ -444,7 +454,7 @@ extern const unsigned short level2BGMap[4096];
 
 
 extern const unsigned short level2BGPal[256];
-# 13 "state.c" 2
+# 14 "state.c" 2
 # 1 "level3BG.h" 1
 # 22 "level3BG.h"
 extern const unsigned short level3BGTiles[656];
@@ -454,14 +464,14 @@ extern const unsigned short level3BGMap[4096];
 
 
 extern const unsigned short level3BGPal[256];
-# 14 "state.c" 2
+# 15 "state.c" 2
 # 1 "gameCollisionMap.h" 1
 # 21 "gameCollisionMap.h"
 extern const unsigned short gameCollisionMapBitmap[131072];
 
 
 extern const unsigned short gameCollisionMapPal[256];
-# 15 "state.c" 2
+# 16 "state.c" 2
 
 # 1 "opening.h" 1
 # 22 "opening.h"
@@ -472,7 +482,7 @@ extern const unsigned short openingMap[1024];
 
 
 extern const unsigned short openingPal[256];
-# 17 "state.c" 2
+# 18 "state.c" 2
 # 1 "menu1.h" 1
 # 22 "menu1.h"
 extern const unsigned short menu1Tiles[688];
@@ -482,7 +492,7 @@ extern const unsigned short menu1Map[1024];
 
 
 extern const unsigned short menu1Pal[256];
-# 18 "state.c" 2
+# 19 "state.c" 2
 # 1 "menu2.h" 1
 # 22 "menu2.h"
 extern const unsigned short menu2Tiles[688];
@@ -492,7 +502,7 @@ extern const unsigned short menu2Map[1024];
 
 
 extern const unsigned short menu2Pal[256];
-# 19 "state.c" 2
+# 20 "state.c" 2
 # 1 "ending.h" 1
 # 22 "ending.h"
 extern const unsigned short endingTiles[688];
@@ -502,7 +512,7 @@ extern const unsigned short endingMap[1024];
 
 
 extern const unsigned short endingPal[256];
-# 20 "state.c" 2
+# 21 "state.c" 2
 
 # 1 "spritesheet.h" 1
 # 21 "spritesheet.h"
@@ -510,35 +520,35 @@ extern const unsigned short spritesheetTiles[16384];
 
 
 extern const unsigned short spritesheetPal[256];
-# 22 "state.c" 2
+# 23 "state.c" 2
 # 1 "spritesheet1.h" 1
 # 21 "spritesheet1.h"
 extern const unsigned short spritesheet1Tiles[16384];
 
 
 extern const unsigned short spritesheet1Pal[256];
-# 23 "state.c" 2
+# 24 "state.c" 2
 # 1 "spritesheet2.h" 1
 # 21 "spritesheet2.h"
 extern const unsigned short spritesheet2Tiles[16384];
 
 
 extern const unsigned short spritesheet2Pal[256];
-# 24 "state.c" 2
+# 25 "state.c" 2
 # 1 "menuSpritesheet.h" 1
 # 21 "menuSpritesheet.h"
 extern const unsigned short menuSpritesheetTiles[16384];
 
 
 extern const unsigned short menuSpritesheetPal[256];
-# 25 "state.c" 2
+# 26 "state.c" 2
 
 # 1 "player.h" 1
 # 15 "player.h"
 void initializePlayer(void);
 void updatePlayer(int);
 void drawPlayer(void);
-# 27 "state.c" 2
+# 28 "state.c" 2
 # 1 "houses.h" 1
 # 11 "houses.h"
 extern int correctHouse;
@@ -549,7 +559,7 @@ void drawHouses(int palRow);
 
 void chooseCorrectHouse(void);
 void drawCorrectHouse(int palRow);
-# 28 "state.c" 2
+# 29 "state.c" 2
 # 1 "ui.h" 1
 
 
@@ -563,7 +573,7 @@ void updateUI(void);
 void drawUI(void);
 void drawGuessFeedback(int type);
 void drawButton(int x, int y);
-# 29 "state.c" 2
+# 30 "state.c" 2
 
 # 1 "dialogue.h" 1
 
@@ -596,7 +606,7 @@ extern const int menu2OptionSizes[2];
 
 extern const char* const endingDialogue[3];
 extern const int endingDialogueSizes[3];
-# 31 "state.c" 2
+# 32 "state.c" 2
 
 
 
@@ -654,7 +664,6 @@ void driveStates(void) {
 }
 
 void initStart(void) {
-    mgba_printf("%d, %d, %d, %d", 'A', 'Z', '0', '9');
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << 12);
 
     DMANow(3, startBGPal, ((unsigned short *)0x5000000), 512 / 2);
@@ -722,43 +731,43 @@ void doInstructions(void) {
 }
 
 void initGame(void) {
+    hideSprites();
+
+    if (current_progress == LEVEL1) {
+        DMANow(3, level1BGPal, ((unsigned short *)0x5000000), 512 / 2);
+        DMANow(3, level1BGTiles, ((CB*) 0x6000000) + 2, 800 / 2);
+        DMANow(3, level1BGMap, ((SB*) 0x6000000), 8192 / 2);
+
+        DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);
+        DMANow(3, spritesheetTiles, ((CB*) 0x6000000) + 4, 32768 / 2);
+    } else if (current_progress == LEVEL2) {
+        DMANow(3, level2BGPal, ((unsigned short *)0x5000000), 512 / 2);
+        DMANow(3, level2BGTiles, ((CB*) 0x6000000) + 2, 800 / 2);
+        DMANow(3, level2BGMap, ((SB*) 0x6000000), 8192 / 2);
+
+        DMANow(3, spritesheet1Pal, ((u16 *)0x5000200), 512 / 2);
+        DMANow(3, spritesheet1Tiles, ((CB*) 0x6000000) + 4, 32768 / 2);
+    } else {
+        DMANow(3, level3BGPal, ((unsigned short *)0x5000000), 512 / 2);
+        DMANow(3, level3BGTiles, ((CB*) 0x6000000) + 2, 1312 / 2);
+        DMANow(3, level3BGMap, ((SB*) 0x6000000), 8192 / 2);
+
+        DMANow(3, spritesheet2Pal, ((u16 *)0x5000200), 512 / 2);
+        DMANow(3, spritesheet2Tiles, ((CB*) 0x6000000) + 4, 32768 / 2);
+    }
+
+    originalColors[0] = ((u16 *)0x5000200)[17];
+    originalColors[1] = ((u16 *)0x5000200)[22];
+    originalColors[2] = ((u16 *)0x5000200)[23];
+
+    (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
+    (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (3 << 14);
+    (*(volatile unsigned short*) 0x04000010) = hOff;
+    (*(volatile unsigned short*) 0x04000012) = vOff;
+
     if (!fromPause) {
-        hideSprites();
-
-        if (current_progress == LEVEL1) {
-            DMANow(3, level1BGPal, ((unsigned short *)0x5000000), 512 / 2);
-            DMANow(3, level1BGTiles, ((CB*) 0x6000000) + 2, 800 / 2);
-            DMANow(3, level1BGMap, ((SB*) 0x6000000), 8192 / 2);
-
-            DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);
-            DMANow(3, spritesheetTiles, ((CB*) 0x6000000) + 4, 32768 / 2);
-        } else if (current_progress == LEVEL2) {
-            DMANow(3, level2BGPal, ((unsigned short *)0x5000000), 512 / 2);
-            DMANow(3, level2BGTiles, ((CB*) 0x6000000) + 2, 800 / 2);
-            DMANow(3, level2BGMap, ((SB*) 0x6000000), 8192 / 2);
-
-            DMANow(3, spritesheet1Pal, ((u16 *)0x5000200), 512 / 2);
-            DMANow(3, spritesheet1Tiles, ((CB*) 0x6000000) + 4, 32768 / 2);
-        } else {
-            DMANow(3, level3BGPal, ((unsigned short *)0x5000000), 512 / 2);
-            DMANow(3, level3BGTiles, ((CB*) 0x6000000) + 2, 1312 / 2);
-            DMANow(3, level3BGMap, ((SB*) 0x6000000), 8192 / 2);
-
-            DMANow(3, spritesheet2Pal, ((u16 *)0x5000200), 512 / 2);
-            DMANow(3, spritesheet2Tiles, ((CB*) 0x6000000) + 4, 32768 / 2);
-        }
-
-        originalColors[0] = ((u16 *)0x5000200)[17];
-        originalColors[1] = ((u16 *)0x5000200)[22];
-        originalColors[2] = ((u16 *)0x5000200)[23];
-
         hOff = 36;
         vOff = 52;
-
-        (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
-        (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (3 << 14);
-        (*(volatile unsigned short*) 0x04000010) = hOff;
-        (*(volatile unsigned short*) 0x04000012) = vOff;
 
         timer = 60;
         multiplier = 0;
@@ -906,24 +915,30 @@ void doGame(void) {
 }
 
 void initPause(void) {
-    shadowOAM[0].attr0 = (0<<13) | (1<<14) | (((160 / 2) - 16) & 0xFF);
-    shadowOAM[0].attr1 = (3<<14) | (((240 / 2) - 32) & 0x1FF);
-    shadowOAM[0].attr2 = ((((0) * (32) + (24))) & 0x3FF);
+    (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
+
+    hideSprites();
+
+    DMANow(3, pausePal, ((unsigned short *)0x5000000), 512 / 2);
+    DMANow(3, pauseTiles, ((CB*) 0x6000000) + 2, 9792 / 2);
+    DMANow(3, pauseMap, ((SB*) 0x6000000), 2048 / 2);
+
+    (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
+
+    (*(volatile unsigned short*) 0x04000010) = 0;
+    (*(volatile unsigned short*) 0x04000012) = 0;
+
+    waitForVBlank();
+
+    DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
 void doPause(void) {
     if ((!(~(oldButtons) & ((1<<2))) && (~(buttons) & ((1<<2))))) {
         current_state.initialized = 0;
         fromPause = 1;
-
-        shadowOAM[0].attr0 = (2<<8);
-
         current_state = game_states[2];
     }
-
-    waitForVBlank();
-
-    DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
 void initMenu(void) {

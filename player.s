@@ -394,20 +394,20 @@ drawPlayer:
 	sub	r3, r3, lr
 	and	r0, r0, #255
 	ldrb	r2, [r1, #28]	@ zero_extendqisi2
-	strh	r0, [ip, #8]	@ movhi
+	strh	r0, [ip]	@ movhi
 	lsl	r3, r3, #23
 	add	r0, r1, #32
 	ldm	r0, {r0, r1}
 	lsr	r3, r3, #23
 	orr	r3, r3, #16384
 	sub	r2, r2, #1
-	strh	r3, [ip, #10]	@ movhi
+	strh	r3, [ip, #2]	@ movhi
 	add	r2, r2, r0, lsl #2
 	ldr	r3, .L60+16
 	add	r2, r2, r1, lsl #5
 	and	r3, r3, r2, lsl #1
 	orr	r3, r3, #4096
-	strh	r3, [ip, #12]	@ movhi
+	strh	r3, [ip, #4]	@ movhi
 	ldr	lr, [sp], #4
 	bx	lr
 .L61:
