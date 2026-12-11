@@ -51,6 +51,5 @@ extern int bgShiftDelay;
 extern int bg1hOff;
 
 extern int dialogueNum;
-extern int dialogueCounts[4];
 
 #endif

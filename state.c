@@ -21,10 +21,13 @@
 #include "spritesheet.h"
 #include "spritesheet1.h"
 #include "spritesheet2.h"
+#include "menuSpritesheet.h"
 
 #include "player.h"
 #include "houses.h"
 #include "ui.h"
+
+#include "dialogue.h"
 
 #define PAUSE_OAMINDEX 0
 
@@ -62,6 +65,14 @@ int scoreDelay = 0;
 int immunityDelay = 0;
 int bgShiftDelay = 0;
 int bg1hOff = 0;
+
+// Menu Management
+int dialogueCount = 0;
+int dialogueMax = 0;
+int buttonActive = 0;
+int buttonPos = 0;
+const char* const* currentDialogueList;
+const int* currentDialogueSizes;
 
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
@@ -348,34 +359,85 @@ void initMenu(void) {
     REG_DISPCTL = MODE(0) | BG_ENABLE(0) | SPRITE_ENABLE;
     hideSprites();
 
+    dialogueCount = 0;
+    dialogueMax = 0;
+    buttonActive = 0;
+    buttonPos = 0;
+
     if (current_progress == OPENING) {
         DMANow(3, openingPal, BG_PALETTE, openingPalLen / 2);
         DMANow(3, openingTiles, CHARBLOCK + 2, openingTilesLen / 2);
         DMANow(3, openingMap, SCREENBLOCK, openingMapLen / 2);
+        dialogueMax = OPENING_DIALOGUE_COUNT;
+        buttonActive = 0;
+        currentDialogueList = openingDialogue;
+        currentDialogueSizes = openingDialogueSizes;
     } else if (current_progress == MENU1) {
         DMANow(3, menu1Pal, BG_PALETTE, menu1PalLen / 2);
         DMANow(3, menu1Tiles, CHARBLOCK + 2, menu1TilesLen / 2);
         DMANow(3, menu1Map, SCREENBLOCK, menu1MapLen / 2);
+        dialogueMax = MENU1_DIALOGUE_COUNT;
+        buttonActive = 1;
+        currentDialogueList = menu1Dialogue;
+        currentDialogueSizes = menu1DialogueSizes;
     } else if (current_progress == MENU2) {
         DMANow(3, menu2Pal, BG_PALETTE, menu2PalLen / 2);
         DMANow(3, menu2Tiles, CHARBLOCK + 2, menu2TilesLen / 2);
         DMANow(3, menu2Map, SCREENBLOCK, menu2MapLen / 2);
+        dialogueMax = MENU2_DIALOGUE_COUNT;
+        buttonActive = 1;
+        currentDialogueList = menu2Dialogue;
+        currentDialogueSizes = menu2DialogueSizes;
     } else {
         DMANow(3, endingPal, BG_PALETTE, endingPalLen / 2);
         DMANow(3, endingTiles, CHARBLOCK + 2, endingTilesLen / 2);
         DMANow(3, endingMap, SCREENBLOCK, endingMapLen / 2);
+        dialogueMax = ENDING_DIALOGUE_COUNT;
+        buttonActive = 0;
+        currentDialogueList = endingDialogue;
+        currentDialogueSizes = endingDialogueSizes;
     }
+
+    DMANow(3, menuSpritesheetPal, SPRITE_PAL, menuSpritesheetPalLen / 2);
+    DMANow(3, menuSpritesheetTiles, CHARBLOCK + 4, menuSpritesheetTilesLen / 2);
+
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
+
+    drawDialogue(1, 1, currentDialogueList[0], 20, currentDialogueSizes[0], openingMap);
+    dialogueCount++;
 
     waitForVBlank();
 
     DMANow(3, shadowOAM, OAM, 128 * 4);
-
-    drawDialogue(3, 3, "A7.", 10, 3, openingMap);
 }
 
 void doMenu(void) {
+    if (BUTTON_PRESSED(BUTTON_RIGHT)) {
+        if (dialogueCount >= dialogueMax && buttonActive != 0) {
+            if (buttonPos == 0) buttonPos++;
+        }
+    }
+
+    if (BUTTON_PRESSED(BUTTON_LEFT)) {
+        if (dialogueCount >= dialogueMax && buttonActive != 0) {
+            if (buttonPos == 1) buttonPos--;
+        }
+    }
+
     if (BUTTON_PRESSED(BUTTON_START)) {
+
+        if (dialogueCount < dialogueMax) {
+            drawDialogue(1, 1, "                                                                                                                                                                ", 20, 160, openingMap);
+            drawDialogue(1, 1, currentDialogueList[dialogueCount], 20, currentDialogueSizes[dialogueCount], openingMap);
+            dialogueCount++;
+            
+            return;
+        }
+
+        if (buttonActive != 0) {
+            // apply powerup
+        }
+
         if (current_progress == OPENING) {
             current_progress = LEVEL1;
         } else if (current_progress == MENU1) {
@@ -392,6 +454,14 @@ void doMenu(void) {
         fromPause = 0;
         current_state = game_states[2];
     }
+
+    if (dialogueCount >= dialogueMax && buttonActive != 0) {
+        drawButton(64 + (buttonPos * 96), 112);
+    }
+
+    waitForVBlank();
+
+    DMANow(3, shadowOAM, OAM, 128 * 4);
 }
 
 void initWin(void) {

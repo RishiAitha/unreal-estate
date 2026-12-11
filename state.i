@@ -56,7 +56,6 @@ extern int bgShiftDelay;
 extern int bg1hOff;
 
 extern int dialogueNum;
-extern int dialogueCounts[4];
 # 2 "state.c" 2
 # 1 "mode0.h" 1
 
@@ -170,7 +169,7 @@ extern Sprite menuButton;
 
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
-void drawDialogue(int x, int y, char* c, int width, int size, unsigned short* map);
+void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map);
 
 int getCharacterPos(char c);
 # 5 "state.c" 2
@@ -525,13 +524,20 @@ extern const unsigned short spritesheet2Tiles[16384];
 
 extern const unsigned short spritesheet2Pal[256];
 # 24 "state.c" 2
+# 1 "menuSpritesheet.h" 1
+# 21 "menuSpritesheet.h"
+extern const unsigned short menuSpritesheetTiles[16384];
+
+
+extern const unsigned short menuSpritesheetPal[256];
+# 25 "state.c" 2
 
 # 1 "player.h" 1
 # 15 "player.h"
 void initializePlayer(void);
 void updatePlayer(int);
 void drawPlayer(void);
-# 26 "state.c" 2
+# 27 "state.c" 2
 # 1 "houses.h" 1
 # 11 "houses.h"
 extern int correctHouse;
@@ -542,7 +548,7 @@ void drawHouses(int palRow);
 
 void chooseCorrectHouse(void);
 void drawCorrectHouse(int palRow);
-# 27 "state.c" 2
+# 28 "state.c" 2
 # 1 "ui.h" 1
 
 
@@ -555,7 +561,37 @@ void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
 void drawGuessFeedback(int type);
-# 28 "state.c" 2
+void drawButton(int x, int y);
+# 29 "state.c" 2
+
+# 1 "dialogue.h" 1
+
+
+
+
+
+
+extern const char* const openingDialogue[3];
+extern const int openingDialogueSizes[3];
+
+
+
+
+extern const char* const menu1Dialogue[3];
+extern const int menu1DialogueSizes[3];
+
+
+
+
+extern const char* const menu2Dialogue[3];
+extern const int menu2DialogueSizes[3];
+
+
+
+
+extern const char* const endingDialogue[3];
+extern const int endingDialogueSizes[3];
+# 31 "state.c" 2
 
 
 
@@ -593,6 +629,14 @@ int scoreDelay = 0;
 int immunityDelay = 0;
 int bgShiftDelay = 0;
 int bg1hOff = 0;
+
+
+int dialogueCount = 0;
+int dialogueMax = 0;
+int buttonActive = 0;
+int buttonPos = 0;
+const char* const* currentDialogueList;
+const int* currentDialogueSizes;
 
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
@@ -879,34 +923,85 @@ void initMenu(void) {
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << 12);
     hideSprites();
 
+    dialogueCount = 0;
+    dialogueMax = 0;
+    buttonActive = 0;
+    buttonPos = 0;
+
     if (current_progress == OPENING) {
         DMANow(3, openingPal, ((unsigned short *)0x5000000), 512 / 2);
         DMANow(3, openingTiles, ((CB*) 0x6000000) + 2, 1536 / 2);
         DMANow(3, openingMap, ((SB*) 0x6000000), 2048 / 2);
+        dialogueMax = 3;
+        buttonActive = 1;
+        currentDialogueList = openingDialogue;
+        currentDialogueSizes = openingDialogueSizes;
     } else if (current_progress == MENU1) {
         DMANow(3, menu1Pal, ((unsigned short *)0x5000000), 512 / 2);
         DMANow(3, menu1Tiles, ((CB*) 0x6000000) + 2, 1344 / 2);
         DMANow(3, menu1Map, ((SB*) 0x6000000), 2048 / 2);
+        dialogueMax = 3;
+        buttonActive = 1;
+        currentDialogueList = menu1Dialogue;
+        currentDialogueSizes = menu1DialogueSizes;
     } else if (current_progress == MENU2) {
         DMANow(3, menu2Pal, ((unsigned short *)0x5000000), 512 / 2);
         DMANow(3, menu2Tiles, ((CB*) 0x6000000) + 2, 1440 / 2);
         DMANow(3, menu2Map, ((SB*) 0x6000000), 2048 / 2);
+        dialogueMax = 3;
+        buttonActive = 1;
+        currentDialogueList = menu2Dialogue;
+        currentDialogueSizes = menu2DialogueSizes;
     } else {
         DMANow(3, endingPal, ((unsigned short *)0x5000000), 512 / 2);
         DMANow(3, endingTiles, ((CB*) 0x6000000) + 2, 1472 / 2);
         DMANow(3, endingMap, ((SB*) 0x6000000), 2048 / 2);
+        dialogueMax = 3;
+        buttonActive = 0;
+        currentDialogueList = endingDialogue;
+        currentDialogueSizes = endingDialogueSizes;
     }
+
+    DMANow(3, menuSpritesheetPal, ((u16 *)0x5000200), 512 / 2);
+    DMANow(3, menuSpritesheetTiles, ((CB*) 0x6000000) + 4, 32768 / 2);
+
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
+
+    drawDialogue(1, 1, currentDialogueList[0], 20, currentDialogueSizes[0], openingMap);
+    dialogueCount++;
 
     waitForVBlank();
 
     DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
-
-    drawDialogue(3, 3, "A7.", 10, 3, openingMap);
 }
 
 void doMenu(void) {
+    if ((!(~(oldButtons) & ((1<<4))) && (~(buttons) & ((1<<4))))) {
+        if (dialogueCount >= dialogueMax && buttonActive != 0) {
+            if (buttonPos == 0) buttonPos++;
+        }
+    }
+
+    if ((!(~(oldButtons) & ((1<<5))) && (~(buttons) & ((1<<5))))) {
+        if (dialogueCount >= dialogueMax && buttonActive != 0) {
+            if (buttonPos == 1) buttonPos--;
+        }
+    }
+
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
+
+        if (dialogueCount < dialogueMax) {
+            drawDialogue(1, 1, "                                                                                                                                                                ", 20, 160, openingMap);
+            drawDialogue(1, 1, currentDialogueList[dialogueCount], 20, currentDialogueSizes[dialogueCount], openingMap);
+            dialogueCount++;
+
+            return;
+        }
+
+        if (buttonActive != 0) {
+
+        }
+
         if (current_progress == OPENING) {
             current_progress = LEVEL1;
         } else if (current_progress == MENU1) {
@@ -923,6 +1018,14 @@ void doMenu(void) {
         fromPause = 0;
         current_state = game_states[2];
     }
+
+    if (dialogueCount >= dialogueMax && buttonActive != 0) {
+        drawButton(64 + (buttonPos * 96), 112);
+    }
+
+    waitForVBlank();
+
+    DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
 void initWin(void) {

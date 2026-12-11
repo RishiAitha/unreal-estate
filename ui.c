@@ -70,3 +70,9 @@ void drawGuessFeedback(int type) {
         shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr2 = ATTR2_TILEID(20, 8 + ((type - 1) * 2));
     }
 }
+
+void drawButton(int x, int y) {
+    shadowOAM[1].attr0 = ATTR0_4BPP | ATTR0_WIDE | ATTR0_Y(y);
+    shadowOAM[1].attr1 = ATTR1_LARGE | ATTR1_X(x);
+    shadowOAM[1].attr2 = ATTR2_TILEID(0, 0);
+}

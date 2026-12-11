@@ -271,6 +271,33 @@ drawGuessFeedback:
 	.word	-32556
 	.word	16479
 	.size	drawGuessFeedback, .-drawGuessFeedback
+	.align	2
+	.global	drawButton
+	.syntax unified
+	.arm
+	.type	drawButton, %function
+drawButton:
+	@ Function supports interworking.
+	@ args = 0, pretend = 0, frame = 0
+	@ frame_needed = 0, uses_anonymous_args = 0
+	@ link register save eliminated.
+	lsl	r0, r0, #23
+	lsr	r0, r0, #23
+	mvn	r0, r0, lsl #18
+	mov	r2, #0
+	mvn	r0, r0, lsr #18
+	ldr	r3, .L26
+	and	r1, r1, #255
+	orr	r1, r1, #16384
+	strh	r1, [r3, #8]	@ movhi
+	strh	r2, [r3, #12]	@ movhi
+	strh	r0, [r3, #10]	@ movhi
+	bx	lr
+.L27:
+	.align	2
+.L26:
+	.word	shadowOAM
+	.size	drawButton, .-drawButton
 	.global	multDisplay
 	.global	timerDisplay
 	.global	sidebarPanels

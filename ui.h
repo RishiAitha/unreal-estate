@@ -9,5 +9,6 @@ void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
 void drawGuessFeedback(int type);
+void drawButton(int x, int y);
 
 #endif

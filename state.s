@@ -746,11 +746,6 @@ initWin:
 	.word	waitForVBlank
 	.word	shadowOAM
 	.size	initWin, .-initWin
-	.section	.rodata.str1.4
-	.align	2
-.LC1:
-	.ascii	"A7.\000"
-	.text
 	.align	2
 	.global	initMenu
 	.syntax unified
@@ -762,205 +757,209 @@ initMenu:
 	@ frame_needed = 0, uses_anonymous_args = 0
 	mov	r2, #67108864
 	mov	r1, #4352
-	push	{r4, lr}
-	ldr	r3, .L108
-	sub	sp, sp, #8
+	push	{r4, r5, r6, r7, lr}
+	mov	r5, #0
+	ldr	r4, .L108
+	ldr	r3, .L108+4
+	sub	sp, sp, #12
 	strh	r1, [r2]	@ movhi
 	mov	lr, pc
 	bx	r3
-	ldr	r3, .L108+4
-	ldrb	r3, [r3, #48]	@ zero_extendqisi2
-	cmp	r3, #0
+	ldrb	r3, [r4, #48]	@ zero_extendqisi2
+	cmp	r3, r5
+	str	r5, [r4, #72]
+	str	r5, [r4, #76]
+	str	r5, [r4, #80]
+	str	r5, [r4, #84]
 	beq	.L105
 	cmp	r3, #2
 	beq	.L106
 	cmp	r3, #4
 	mov	r2, #83886080
 	mov	r3, #256
-	mov	r0, #3
 	beq	.L107
-	ldr	r1, .L108+8
-	ldr	r4, .L108+12
+	ldr	r6, .L108+8
+	mov	r0, #3
+	ldr	r1, .L108+12
 	mov	lr, pc
-	bx	r4
+	bx	r6
 	mov	r3, #736
 	mov	r0, #3
 	ldr	r2, .L108+16
 	ldr	r1, .L108+20
 	mov	lr, pc
-	bx	r4
-	mov	r3, #1024
+	bx	r6
 	mov	r2, #100663296
-	mov	r0, #3
 	ldr	r1, .L108+24
+	mov	r3, #1024
+	mov	r0, #3
 	mov	lr, pc
-	bx	r4
+	bx	r6
+	ldr	r1, .L108+28
+	ldr	r2, .L108+32
 .L101:
-	mov	r2, #67108864
-	mov	r1, #8
-	ldr	r3, .L108+28
-	strh	r1, [r2, #8]	@ movhi
-	mov	lr, pc
-	bx	r3
-	mov	r3, #512
-	mov	r2, #117440512
-	mov	r0, #3
-	ldr	r1, .L108+32
-	mov	lr, pc
-	bx	r4
-	ldr	r1, .L108+36
-	str	r1, [sp, #4]
-	mov	r1, #3
-	mov	r3, #10
-	mov	r0, r1
-	ldr	r2, .L108+40
-	ldr	r4, .L108+44
-	str	r1, [sp]
-	mov	lr, pc
-	bx	r4
-	add	sp, sp, #8
-	@ sp needed
-	pop	{r4, lr}
-	bx	lr
-.L105:
-	ldr	r4, .L108+12
+	str	r5, [r4, #80]
+	mov	r5, #3
+	str	r1, [r4, #88]
+	mov	r0, r5
+	str	r2, [r4, #92]
 	mov	r3, #256
-	mov	r2, #83886080
-	mov	r0, #3
+	ldr	r2, .L108+36
+	ldr	r1, .L108+40
+	str	r5, [r4, #76]
+	mov	lr, pc
+	bx	r6
+	mov	r0, r5
+	mov	r3, #16384
+	ldr	r2, .L108+44
 	ldr	r1, .L108+48
 	mov	lr, pc
-	bx	r4
-	mov	r3, #768
-	mov	r0, #3
-	ldr	r2, .L108+16
-	ldr	r1, .L108+52
+	bx	r6
+	mov	ip, #8
+	mov	r2, #67108864
+	mov	r1, #1
+	strh	ip, [r2, #8]	@ movhi
+	ldr	r0, .L108+52
+	ldr	r2, [r4, #88]
+	ldr	r2, [r2]
+	str	r0, [sp, #4]
+	ldr	r0, [r4, #92]
+	ldr	r0, [r0]
+	mov	r3, #20
+	str	r0, [sp]
+	ldr	r7, .L108+56
+	mov	r0, r1
 	mov	lr, pc
-	bx	r4
-	mov	r3, #1024
-	mov	r2, #100663296
-	mov	r0, #3
-	ldr	r1, .L108+36
+	bx	r7
+	ldr	r3, [r4, #72]
+	ldr	r2, .L108+60
+	add	r3, r3, #1
+	str	r3, [r4, #72]
 	mov	lr, pc
-	bx	r4
-	b	.L101
-.L107:
-	ldr	r4, .L108+12
-	ldr	r1, .L108+56
-	mov	lr, pc
-	bx	r4
-	mov	r3, #720
-	mov	r0, #3
-	ldr	r2, .L108+16
-	ldr	r1, .L108+60
-	mov	lr, pc
-	bx	r4
-	mov	r3, #1024
-	mov	r2, #100663296
-	mov	r0, #3
+	bx	r2
+	mov	r3, #512
+	mov	r2, #117440512
+	mov	r0, r5
 	ldr	r1, .L108+64
 	mov	lr, pc
-	bx	r4
-	b	.L101
-.L106:
-	ldr	r4, .L108+12
+	bx	r6
+	add	sp, sp, #12
+	@ sp needed
+	pop	{r4, r5, r6, r7, lr}
+	bx	lr
+.L105:
+	ldr	r6, .L108+8
 	mov	r3, #256
 	mov	r2, #83886080
 	mov	r0, #3
 	ldr	r1, .L108+68
 	mov	lr, pc
-	bx	r4
-	mov	r3, #672
+	bx	r6
+	mov	r3, #768
 	mov	r0, #3
 	ldr	r2, .L108+16
 	ldr	r1, .L108+72
 	mov	lr, pc
-	bx	r4
-	mov	r3, #1024
+	bx	r6
 	mov	r2, #100663296
+	ldr	r1, .L108+52
+	mov	r3, #1024
 	mov	r0, #3
-	ldr	r1, .L108+76
 	mov	lr, pc
-	bx	r4
+	bx	r6
+	mov	r5, #1
+	ldr	r1, .L108+76
+	ldr	r2, .L108+80
+	b	.L101
+.L107:
+	ldr	r6, .L108+8
+	mov	r0, #3
+	ldr	r1, .L108+84
+	mov	lr, pc
+	bx	r6
+	mov	r3, #720
+	mov	r0, #3
+	ldr	r2, .L108+16
+	ldr	r1, .L108+88
+	mov	lr, pc
+	bx	r6
+	mov	r2, #100663296
+	ldr	r1, .L108+92
+	mov	r3, #1024
+	mov	r0, #3
+	mov	lr, pc
+	bx	r6
+	mov	r5, #1
+	ldr	r1, .L108+96
+	ldr	r2, .L108+100
+	b	.L101
+.L106:
+	ldr	r6, .L108+8
+	mov	r3, #256
+	mov	r2, #83886080
+	mov	r0, #3
+	ldr	r1, .L108+104
+	mov	lr, pc
+	bx	r6
+	mov	r3, #672
+	mov	r0, #3
+	ldr	r2, .L108+16
+	ldr	r1, .L108+108
+	mov	lr, pc
+	bx	r6
+	mov	r2, #100663296
+	ldr	r1, .L108+112
+	mov	r3, #1024
+	mov	r0, #3
+	mov	lr, pc
+	bx	r6
+	mov	r5, #1
+	ldr	r1, .L108+116
+	ldr	r2, .L108+120
 	b	.L101
 .L109:
 	.align	2
 .L108:
-	.word	hideSprites
 	.word	.LANCHOR0
-	.word	endingPal
+	.word	hideSprites
 	.word	DMANow
+	.word	endingPal
 	.word	100696064
 	.word	endingTiles
 	.word	endingMap
+	.word	endingDialogue
+	.word	endingDialogueSizes
+	.word	83886592
+	.word	menuSpritesheetPal
+	.word	100728832
+	.word	menuSpritesheetTiles
+	.word	openingMap
+	.word	drawDialogue
 	.word	waitForVBlank
 	.word	shadowOAM
-	.word	openingMap
-	.word	.LC1
-	.word	drawDialogue
 	.word	openingPal
 	.word	openingTiles
+	.word	openingDialogue
+	.word	openingDialogueSizes
 	.word	menu2Pal
 	.word	menu2Tiles
 	.word	menu2Map
+	.word	menu2Dialogue
+	.word	menu2DialogueSizes
 	.word	menu1Pal
 	.word	menu1Tiles
 	.word	menu1Map
+	.word	menu1Dialogue
+	.word	menu1DialogueSizes
 	.size	initMenu, .-initMenu
+	.section	.rodata.str1.4
 	.align	2
-	.global	doInstructions
-	.syntax unified
-	.arm
-	.type	doInstructions, %function
-doInstructions:
-	@ Function supports interworking.
-	@ args = 0, pretend = 0, frame = 0
-	@ frame_needed = 0, uses_anonymous_args = 0
-	ldr	r3, .L126
-	ldrh	ip, [r3]
-	tst	ip, #8
-	beq	.L120
-	ldr	r3, .L126+4
-	ldrh	r3, [r3]
-	ands	r3, r3, #8
-	bne	.L120
-	str	lr, [sp, #-4]!
-	ldr	lr, .L126+8
-	ldr	r1, .L126+12
-	add	r2, lr, #48
-	str	r3, [r1]
-	ldm	r2, {r0, r1, r2, r3}
-	tst	ip, #4
-	stm	lr, {r0, r1, r2, r3}
-	beq	.L110
-	ldr	r3, .L126+4
-	ldrh	r3, [r3]
-	tst	r3, #4
-	ldreq	ip, .L126+8
-	addeq	r3, ip, #16
-	ldmeq	r3, {r0, r1, r2, r3}
-	stmeq	ip, {r0, r1, r2, r3}
-.L110:
-	ldr	lr, [sp], #4
-	bx	lr
-.L120:
-	tst	ip, #4
-	bxeq	lr
-	ldr	r3, .L126+4
-	ldrh	r3, [r3]
-	tst	r3, #4
-	ldreq	ip, .L126+8
-	addeq	r3, ip, #16
-	ldmeq	r3, {r0, r1, r2, r3}
-	stmeq	ip, {r0, r1, r2, r3}
-	bx	lr
-.L127:
-	.align	2
-.L126:
-	.word	oldButtons
-	.word	buttons
-	.word	.LANCHOR1
-	.word	.LANCHOR0
-	.size	doInstructions, .-doInstructions
+.LC1:
+	.ascii	"                                                   "
+	.ascii	"                                                   "
+	.ascii	"                                                   "
+	.ascii	"       \000"
+	.text
 	.align	2
 	.global	doMenu
 	.syntax unified
@@ -970,53 +969,248 @@ doMenu:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	@ link register save eliminated.
-	ldr	r3, .L139
+	push	{r4, r5, r6, lr}
+	ldr	r3, .L166
 	ldrh	r3, [r3]
+	ldr	r4, .L166+4
+	tst	r3, #16
+	ldr	r1, [r4, #72]
+	ldr	r0, [r4, #76]
+	sub	sp, sp, #8
+	beq	.L111
+	ldr	r2, .L166+8
+	ldrh	ip, [r2]
+	tst	ip, #16
+	bne	.L111
+	cmp	r1, r0
+	blt	.L163
+	ldr	r2, [r4, #80]
+	cmp	r2, #0
+	beq	.L111
+	ldr	r2, [r4, #84]
+	cmp	r2, #0
+	moveq	r2, #1
+	streq	r2, [r4, #84]
+.L111:
+	tst	r3, #32
+	and	r3, r3, #8
+	beq	.L116
+	ldr	r2, .L166+8
+.L113:
+	ldrh	r2, [r2]
+	ands	ip, r2, #32
+	bne	.L116
+	cmp	r1, r0
+	blt	.L117
+	ldr	lr, [r4, #80]
+	cmp	lr, #0
+	beq	.L118
+	ldr	lr, [r4, #84]
+	cmp	lr, #1
+	beq	.L164
+	cmp	r3, #0
+	beq	.L121
+.L120:
+	tst	r2, #8
+	beq	.L131
+.L127:
+	ldr	lr, [r4, #80]
+.L126:
+	cmp	lr, #0
+	bne	.L121
+.L128:
+	ldr	r3, .L166+12
+	mov	lr, pc
+	bx	r3
+	ldr	r4, .L166+16
+	mov	r3, #512
+	mov	r2, #117440512
+	mov	r0, #3
+	ldr	r1, .L166+20
+	mov	lr, pc
+	bx	r4
+.L110:
+	add	sp, sp, #8
+	@ sp needed
+	pop	{r4, r5, r6, lr}
+	bx	lr
+.L116:
+	cmp	r3, #0
+	beq	.L122
+	ldr	r2, .L166+8
+.L114:
+	ldrh	r3, [r2]
 	tst	r3, #8
-	bxeq	lr
-	ldr	r3, .L139+4
-	ldrh	r3, [r3]
-	ands	r3, r3, #8
-	bxne	lr
-	ldr	r2, .L139+8
-	ldrb	r1, [r2, #48]	@ zero_extendqisi2
-	cmp	r1, #0
-	bne	.L137
-	mov	r3, #1
-.L130:
-	mov	r1, #0
-	ldr	ip, .L139+12
-	strb	r3, [r2, #48]
-	str	r1, [r2]
-	add	r3, ip, #48
-	ldm	r3, {r0, r1, r2, r3}
-	stm	ip, {r0, r1, r2, r3}
-	bx	lr
-.L137:
-	cmp	r1, #2
+	bne	.L122
+.L131:
+	cmp	r1, r0
+	blt	.L129
+.L123:
+	ldrb	r3, [r4, #48]	@ zero_extendqisi2
+	cmp	r3, #0
 	beq	.L132
-	cmp	r1, #4
-	moveq	r3, #5
-	beq	.L130
-.L138:
-	ldr	ip, .L139+12
-	str	r3, [r2]
+	cmp	r3, #2
+	beq	.L133
+	cmp	r3, #4
+	bne	.L165
+	mov	r3, #5
+	b	.L125
+.L118:
+	cmp	r3, #0
+	beq	.L128
+	tst	r2, #8
+	beq	.L123
+.L122:
+	cmp	r1, r0
+	blt	.L128
+	b	.L127
+.L163:
+	tst	r3, #32
+	and	r3, r3, #8
+	bne	.L113
+	cmp	r3, #0
+	bne	.L114
+	b	.L128
+.L117:
+	cmp	r3, #0
+	beq	.L128
+	tst	r2, #8
+	bne	.L128
+.L129:
+	mov	r1, #1
+	mov	r0, #160
+	ldr	r5, .L166+24
+	mov	r3, #20
+	ldr	r2, .L166+28
+	str	r0, [sp]
+	ldr	r6, .L166+32
+	mov	r0, r1
+	str	r5, [sp, #4]
+	mov	lr, pc
+	bx	r6
+	mov	r1, #1
+	ldr	r0, [r4, #72]
+	ldr	r2, [r4, #88]
+	ldr	r2, [r2, r0, lsl #2]
+	str	r5, [sp, #4]
+	ldr	ip, [r4, #92]
+	ldr	r0, [ip, r0, lsl #2]
+	mov	r3, #20
+	str	r0, [sp]
+	mov	r0, r1
+	mov	lr, pc
+	bx	r6
+	ldr	r3, [r4, #72]
+	add	r3, r3, #1
+	str	r3, [r4, #72]
+	b	.L110
+.L164:
+	cmp	r3, #0
+	str	ip, [r4, #84]
+	bne	.L120
+.L121:
+	ldr	r0, [r4, #84]
+	add	r0, r0, r0, lsl #1
+	lsl	r0, r0, #5
+	mov	r1, #112
+	ldr	r3, .L166+36
+	add	r0, r0, #64
+	mov	lr, pc
+	bx	r3
+	b	.L128
+.L132:
+	mov	r3, #1
+.L125:
+	mov	r2, #0
+	ldr	ip, .L166+40
+	strb	r3, [r4, #48]
+	add	r3, ip, #48
+	str	r2, [r4]
+	ldm	r3, {r0, r1, r2, r3}
+	ldr	lr, [r4, #80]
+	stm	ip, {r0, r1, r2, r3}
+	b	.L126
+.L165:
+	mov	r2, #0
+	ldr	ip, .L166+40
 	add	r3, ip, #96
+	str	r2, [r4]
 	ldm	r3, {r0, r1, r2, r3}
 	stm	ip, {r0, r1, r2, r3}
-	bx	lr
-.L132:
+	b	.L110
+.L133:
 	mov	r3, #3
-	b	.L130
-.L140:
+	b	.L125
+.L167:
 	.align	2
-.L139:
+.L166:
 	.word	oldButtons
-	.word	buttons
 	.word	.LANCHOR0
+	.word	buttons
+	.word	waitForVBlank
+	.word	DMANow
+	.word	shadowOAM
+	.word	openingMap
+	.word	.LC1
+	.word	drawDialogue
+	.word	drawButton
 	.word	.LANCHOR1
 	.size	doMenu, .-doMenu
+	.align	2
+	.global	doInstructions
+	.syntax unified
+	.arm
+	.type	doInstructions, %function
+doInstructions:
+	@ Function supports interworking.
+	@ args = 0, pretend = 0, frame = 0
+	@ frame_needed = 0, uses_anonymous_args = 0
+	ldr	r3, .L184
+	ldrh	ip, [r3]
+	tst	ip, #8
+	beq	.L178
+	ldr	r3, .L184+4
+	ldrh	r3, [r3]
+	ands	r3, r3, #8
+	bne	.L178
+	str	lr, [sp, #-4]!
+	ldr	lr, .L184+8
+	ldr	r1, .L184+12
+	add	r2, lr, #48
+	str	r3, [r1]
+	ldm	r2, {r0, r1, r2, r3}
+	tst	ip, #4
+	stm	lr, {r0, r1, r2, r3}
+	beq	.L168
+	ldr	r3, .L184+4
+	ldrh	r3, [r3]
+	tst	r3, #4
+	ldreq	ip, .L184+8
+	addeq	r3, ip, #16
+	ldmeq	r3, {r0, r1, r2, r3}
+	stmeq	ip, {r0, r1, r2, r3}
+.L168:
+	ldr	lr, [sp], #4
+	bx	lr
+.L178:
+	tst	ip, #4
+	bxeq	lr
+	ldr	r3, .L184+4
+	ldrh	r3, [r3]
+	tst	r3, #4
+	ldreq	ip, .L184+8
+	addeq	r3, ip, #16
+	ldmeq	r3, {r0, r1, r2, r3}
+	stmeq	ip, {r0, r1, r2, r3}
+	bx	lr
+.L185:
+	.align	2
+.L184:
+	.word	oldButtons
+	.word	buttons
+	.word	.LANCHOR1
+	.word	.LANCHOR0
+	.size	doInstructions, .-doInstructions
 	.align	2
 	.global	doWin
 	.syntax unified
@@ -1026,27 +1220,27 @@ doWin:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	ldr	r3, .L150
+	ldr	r3, .L195
 	ldrh	r3, [r3]
 	tst	r3, #8
 	bxeq	lr
-	ldr	r3, .L150+4
+	ldr	r3, .L195+4
 	ldrh	r3, [r3]
 	ands	ip, r3, #8
 	bxne	lr
 	str	lr, [sp, #-4]!
-	ldr	lr, .L150+8
+	ldr	lr, .L195+8
 	add	r3, lr, #16
 	ldm	r3, {r0, r1, r2, r3}
 	stm	lr, {r0, r1, r2, r3}
-	ldr	r3, .L150+12
+	ldr	r3, .L195+12
 	strb	ip, [r3, #48]
 	str	ip, [r3, #44]
 	ldr	lr, [sp], #4
 	bx	lr
-.L151:
+.L196:
 	.align	2
-.L150:
+.L195:
 	.word	oldButtons
 	.word	buttons
 	.word	.LANCHOR1
@@ -1062,90 +1256,90 @@ initGame:
 	@ args = 0, pretend = 0, frame = 8
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, r5, lr}
-	ldr	r4, .L161
+	ldr	r4, .L206
 	ldr	r3, [r4]
 	cmp	r3, #0
 	sub	sp, sp, #20
-	beq	.L158
+	beq	.L203
 	add	sp, sp, #20
 	@ sp needed
 	pop	{r4, r5, lr}
 	bx	lr
-.L158:
-	ldr	r3, .L161+4
+.L203:
+	ldr	r3, .L206+4
 	mov	lr, pc
 	bx	r3
 	ldrb	r0, [r4, #48]	@ zero_extendqisi2
 	cmp	r0, #1
 	mov	r3, #256
 	mov	r2, #83886080
-	beq	.L159
+	beq	.L204
 	cmp	r0, #3
-	beq	.L160
-	ldr	ip, .L161+8
+	beq	.L205
+	ldr	ip, .L206+8
 	mov	r0, #3
-	ldr	r1, .L161+12
+	ldr	r1, .L206+12
 	mov	r5, ip
 	mov	lr, pc
 	bx	ip
 	mov	r3, #656
 	mov	r0, #3
-	ldr	r2, .L161+16
-	ldr	r1, .L161+20
+	ldr	r2, .L206+16
+	ldr	r1, .L206+20
 	mov	lr, pc
 	bx	r5
 	mov	r3, #4096
 	mov	r2, #100663296
 	mov	r0, #3
-	ldr	r1, .L161+24
+	ldr	r1, .L206+24
 	mov	lr, pc
 	bx	r5
 	mov	r3, #256
 	mov	r0, #3
-	ldr	r2, .L161+28
-	ldr	r1, .L161+32
+	ldr	r2, .L206+28
+	ldr	r1, .L206+32
 	mov	lr, pc
 	bx	r5
 	mov	r3, #16384
 	mov	r0, #3
-	ldr	r2, .L161+36
-	ldr	r1, .L161+40
+	ldr	r2, .L206+36
+	ldr	r1, .L206+40
 	mov	lr, pc
 	bx	r5
-.L155:
+.L200:
 	mov	r5, #60
 	mov	ip, #36
 	mov	r1, #0
 	mov	r3, #67108864
 	mov	r0, #52
 	mov	lr, #4352
-	ldr	r2, .L161+28
+	ldr	r2, .L206+28
 	str	r5, [r4, #56]
 	ldrh	r5, [r2, #34]
 	str	r5, [r4, #32]
 	ldrh	r5, [r2, #44]
 	str	r5, [r4, #36]
-	ldr	r5, .L161+44
+	ldr	r5, .L206+44
 	ldrh	r2, [r2, #46]
 	str	r1, [r4, #20]
 	str	ip, [r5]
 	str	r1, [r4, #64]
 	str	r1, [r4, #28]
-	ldr	r5, .L161+48
-	ldr	r1, .L161+52
+	ldr	r5, .L206+48
+	ldr	r1, .L206+52
 	str	r0, [r5]
 	strh	lr, [r3]	@ movhi
 	strh	r1, [r3, #8]	@ movhi
 	str	r2, [r4, #40]
 	strh	ip, [r3, #16]	@ movhi
-	ldr	r2, .L161+56
+	ldr	r2, .L206+56
 	strh	r0, [r3, #18]	@ movhi
 	mov	lr, pc
 	bx	r2
-	ldr	r3, .L161+60
+	ldr	r3, .L206+60
 	mov	lr, pc
 	bx	r3
-	ldr	r3, .L161+64
+	ldr	r3, .L206+64
 	mov	lr, pc
 	bx	r3
 	mov	ip, #5
@@ -1154,79 +1348,79 @@ initGame:
 	str	ip, [sp]
 	mov	r1, #16
 	mov	r0, #196
-	ldr	ip, .L161+68
+	ldr	ip, .L206+68
 	mov	lr, pc
 	bx	ip
 	add	sp, sp, #20
 	@ sp needed
 	pop	{r4, r5, lr}
 	bx	lr
-.L160:
-	ldr	r5, .L161+8
-	ldr	r1, .L161+72
+.L205:
+	ldr	r5, .L206+8
+	ldr	r1, .L206+72
 	str	r0, [sp, #12]
 	mov	lr, pc
 	bx	r5
 	ldr	r0, [sp, #12]
 	mov	r3, #400
-	ldr	r2, .L161+16
-	ldr	r1, .L161+76
+	ldr	r2, .L206+16
+	ldr	r1, .L206+76
 	mov	lr, pc
 	bx	r5
 	ldr	r0, [sp, #12]
 	mov	r3, #4096
 	mov	r2, #100663296
-	ldr	r1, .L161+80
+	ldr	r1, .L206+80
 	mov	lr, pc
 	bx	r5
 	ldr	r0, [sp, #12]
 	mov	r3, #256
-	ldr	r2, .L161+28
-	ldr	r1, .L161+84
+	ldr	r2, .L206+28
+	ldr	r1, .L206+84
 	mov	lr, pc
 	bx	r5
 	mov	r3, #16384
-	ldr	r2, .L161+36
-	ldr	r1, .L161+88
+	ldr	r2, .L206+36
+	ldr	r1, .L206+88
 	ldr	r0, [sp, #12]
 	mov	lr, pc
 	bx	r5
-	b	.L155
-.L159:
-	ldr	ip, .L161+8
+	b	.L200
+.L204:
+	ldr	ip, .L206+8
 	mov	r0, #3
-	ldr	r1, .L161+92
+	ldr	r1, .L206+92
 	mov	r5, ip
 	mov	lr, pc
 	bx	ip
 	mov	r3, #400
 	mov	r0, #3
-	ldr	r2, .L161+16
-	ldr	r1, .L161+96
+	ldr	r2, .L206+16
+	ldr	r1, .L206+96
 	mov	lr, pc
 	bx	r5
 	mov	r3, #4096
 	mov	r2, #100663296
 	mov	r0, #3
-	ldr	r1, .L161+100
+	ldr	r1, .L206+100
 	mov	lr, pc
 	bx	r5
 	mov	r3, #256
 	mov	r0, #3
-	ldr	r2, .L161+28
-	ldr	r1, .L161+104
+	ldr	r2, .L206+28
+	ldr	r1, .L206+104
 	mov	lr, pc
 	bx	r5
 	mov	r3, #16384
 	mov	r0, #3
-	ldr	r2, .L161+36
-	ldr	r1, .L161+108
+	ldr	r2, .L206+36
+	ldr	r1, .L206+108
 	mov	lr, pc
 	bx	r5
-	b	.L155
-.L162:
+	b	.L200
+.L207:
 	.align	2
-.L161:
+.L206:
 	.word	.LANCHOR0
 	.word	hideSprites
 	.word	DMANow
@@ -1265,31 +1459,37 @@ driveStates:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	ldr	r3, .L173
+	ldr	r3, .L218
 	ldrb	r2, [r3, #4]	@ zero_extendqisi2
 	cmp	r2, #0
-	beq	.L172
-.L169:
+	beq	.L217
+.L214:
 	ldr	r3, [r3, #12]
 	bx	r3	@ indirect register sibling call
-.L172:
+.L217:
 	ldr	r2, [r3, #8]
 	cmp	r2, #0
-	beq	.L169
+	beq	.L214
 	push	{r4, lr}
 	mov	lr, pc
 	bx	r2
 	mov	r2, #1
-	ldr	r3, .L173
+	ldr	r3, .L218
 	strb	r2, [r3, #4]
 	ldr	r3, [r3, #12]
 	pop	{r4, lr}
 	bx	r3	@ indirect register sibling call
-.L174:
+.L219:
 	.align	2
-.L173:
+.L218:
 	.word	.LANCHOR1
 	.size	driveStates, .-driveStates
+	.global	currentDialogueSizes
+	.global	currentDialogueList
+	.global	buttonPos
+	.global	buttonActive
+	.global	dialogueMax
+	.global	dialogueCount
 	.global	bg1hOff
 	.global	bgShiftDelay
 	.global	immunityDelay
@@ -1419,5 +1619,29 @@ displayMult:
 	.type	highScore, %object
 	.size	highScore, 4
 highScore:
+	.space	4
+	.type	dialogueCount, %object
+	.size	dialogueCount, 4
+dialogueCount:
+	.space	4
+	.type	dialogueMax, %object
+	.size	dialogueMax, 4
+dialogueMax:
+	.space	4
+	.type	buttonActive, %object
+	.size	buttonActive, 4
+buttonActive:
+	.space	4
+	.type	buttonPos, %object
+	.size	buttonPos, 4
+buttonPos:
+	.space	4
+	.type	currentDialogueList, %object
+	.size	currentDialogueList, 4
+currentDialogueList:
+	.space	4
+	.type	currentDialogueSizes, %object
+	.size	currentDialogueSizes, 4
+currentDialogueSizes:
 	.space	4
 	.ident	"GCC: (devkitARM) 15.2.0"

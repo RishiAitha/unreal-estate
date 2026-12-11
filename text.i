@@ -7,7 +7,7 @@
 
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
-void drawDialogue(int x, int y, char* c, int width, int size, unsigned short* map);
+void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map);
 
 int getCharacterPos(char c);
 # 2 "text.c" 2
@@ -364,7 +364,7 @@ void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
     }
 }
 
-void drawDialogue(int x, int y, char* c, int width, int size, unsigned short* map) {
+void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map) {
     for (int i = 0; i < size; i++) {
         char curr = c[i];
         int pos = getCharacterPos(curr);
@@ -372,6 +372,9 @@ void drawDialogue(int x, int y, char* c, int width, int size, unsigned short* ma
         int newY = y + (i / width);
         int charX = pos % 13;
         int charY = 20 + (pos / 13);
+        if (curr == ' ') {
+            charY = 19;
+        }
         ((SB*) 0x6000000)->tilemap[((newY) * (32) + (newX))] = map[((charY) * (32) + (charX))];
     }
 }
@@ -387,6 +390,8 @@ int getCharacterPos(char c) {
         return 37;
     } else if (c == '.') {
         return 38;
+    } else if (c == ' ') {
+        return 39;
     }
     return c;
 }

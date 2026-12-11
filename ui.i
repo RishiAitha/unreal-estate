@@ -14,6 +14,7 @@ void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
 void drawGuessFeedback(int type);
+void drawButton(int x, int y);
 # 2 "ui.c" 2
 # 1 "sprites.h" 1
 
@@ -180,7 +181,6 @@ extern int bgShiftDelay;
 extern int bg1hOff;
 
 extern int dialogueNum;
-extern int dialogueCounts[4];
 # 5 "ui.c" 2
 
 Sprite sidebarPanels[3];
@@ -249,4 +249,10 @@ void drawGuessFeedback(int type) {
         shadowOAM[9].attr1 = (2<<14) | ((212) & 0x1FF);
         shadowOAM[9].attr2 = ((((8 + ((type - 1) * 2)) * (32) + (20))) & 0x3FF);
     }
+}
+
+void drawButton(int x, int y) {
+    shadowOAM[1].attr0 = (0<<13) | (1<<14) | ((y) & 0xFF);
+    shadowOAM[1].attr1 = (3<<14) | ((x) & 0x1FF);
+    shadowOAM[1].attr2 = ((((0) * (32) + (0))) & 0x3FF);
 }
