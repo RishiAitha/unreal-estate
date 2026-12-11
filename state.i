@@ -41,9 +41,11 @@ extern State current_state;
 
 
 
+
 extern int timer;
 extern int score;
 extern int multiplier;
+extern int displayMult;
 extern int highScore;
 
 extern int playerDelay;
@@ -152,10 +154,12 @@ typedef struct {
   Sprite components[4];
   int choices[4];
 } House;
-# 97 "sprites.h"
+# 99 "sprites.h"
 extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];
+extern Sprite timerDisplay[3];
+extern Sprite multDisplay[3];
 # 4 "state.c" 2
 # 1 "text.h" 1
 
@@ -495,9 +499,13 @@ void drawCorrectHouse(int palRow);
 
 
 
+
+
+
 void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
+void drawGuessFeedback(int type);
 # 23 "state.c" 2
 
 
@@ -523,6 +531,7 @@ int fromPause = 0;
 int score = 0;
 int highScore = 0;
 int multiplier = 0;
+int displayMult = 0;
 int timer;
 int immunityActive = 0;
 int immunityColor;
@@ -642,7 +651,6 @@ void initGame(void) {
         originalColors[1] = ((u16 *)0x5000200)[22];
         originalColors[2] = ((u16 *)0x5000200)[23];
 
-
         hOff = 36;
         vOff = 52;
 
@@ -651,8 +659,9 @@ void initGame(void) {
         (*(volatile unsigned short*) 0x04000010) = hOff;
         (*(volatile unsigned short*) 0x04000012) = vOff;
 
-        timer = 15;
+        timer = 60;
         multiplier = 0;
+        displayMult = 0;
 
         immunityActive = 0;
 
@@ -662,8 +671,7 @@ void initGame(void) {
 
         initializeUI();
 
-        drawNumberSprites(192, 0, 6, 10, 3);
-        drawNumberSprites(192, 8, score, 10, 5);
+        drawNumberSprites(196, 16, score, 10, 5);
     }
 }
 
@@ -677,9 +685,9 @@ void doGame(void) {
     updateUI();
 
     if ((!(~(oldButtons) & ((1<<0))) && (~(buttons) & ((1<<0)))) && immunityDelay <= 0) {
-        if ((colorAt(player.x + (player.width / 2), player.y + 1, (u8*) gameCollisionMapBitmap, 512) == 2)
-            || (colorAt(player.x + (player.width) - 1, player.y + 1, (u8*) gameCollisionMapBitmap, 512) == 2)
-            || (colorAt(player.x, player.y + 1, (u8*) gameCollisionMapBitmap, 512) == 2)) {
+        if ((colorAt(player.x + (player.width / 2), player.y + 2, (u8*) gameCollisionMapBitmap, 512) == 2)
+            || (colorAt(player.x + (player.width) - 1, player.y + 2, (u8*) gameCollisionMapBitmap, 512) == 2)
+            || (colorAt(player.x, player.y + 2, (u8*) gameCollisionMapBitmap, 512) == 2)) {
 
             int chosenHouse = (player.x / 48) + (((player.y + 8) / 48) * 5) - 5;
 
@@ -693,9 +701,10 @@ void doGame(void) {
             }
 
             immunityActive = 1;
-            immunityDelay = 5 * 60;
+            immunityDelay = 1 * 60;
         }
     }
+
 
 
     if (immunityDelay > 0) {
@@ -704,11 +713,13 @@ void doGame(void) {
             ((u16 *)0x5000200)[17] = 0x03E0;
             ((u16 *)0x5000200)[22] = 0x03E0;
             ((u16 *)0x5000200)[23] = 0x03E0;
+            drawGuessFeedback(1);
         } else {
 
             ((u16 *)0x5000200)[17] = 0x001F;
             ((u16 *)0x5000200)[22] = 0x001F;
             ((u16 *)0x5000200)[23] = 0x001F;
+            drawGuessFeedback(2);
         }
 
     } else {
@@ -717,13 +728,13 @@ void doGame(void) {
             ((u16 *)0x5000200)[17] = originalColors[0];
             ((u16 *)0x5000200)[22] = originalColors[1];
             ((u16 *)0x5000200)[23] = originalColors[2];
+            drawGuessFeedback(0);
         }
     }
 
     drawPlayer();
     drawUI();
-    drawNumberSprites(192, 0, timer, 6, 3);
-    drawNumberSprites(192, 8, score, 10, 5);
+    drawNumberSprites(196, 16, score, 10, 5);
     if (current_progress == LEVEL1) {
         drawHouses(2);
         drawCorrectHouse(2);
@@ -738,7 +749,6 @@ void doGame(void) {
     if (timerDelay == 60 - 1) {
         timer--;
         if (multiplier > 0) multiplier -= 1;
-        mgba_printf("score: %d, mult: %d", score, multiplier);
     }
 
     if (multiplier > 0 && scoreDelay >= (100 - multiplier)) {
@@ -752,6 +762,14 @@ void doGame(void) {
 
     if (multiplier <= 0) {
         multiplier = 0;
+    }
+
+    if (displayMult < multiplier) {
+        displayMult++;
+    } else if (displayMult > multiplier) {
+        displayMult--;
+    } else {
+        displayMult = multiplier;
     }
 
     if (timer < 0) {

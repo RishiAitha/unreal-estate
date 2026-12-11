@@ -21,14 +21,10 @@ initializeUI:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	@ link register save eliminated.
 	mov	r0, #64
 	mov	r1, #64
 	ldr	r3, .L4
-	str	fp, [sp, #-4]!
-	mov	ip, #0
-	mov	fp, #192
-	mov	r2, #24
+	push	{r4, r5, lr}
 	str	r0, [r3, #16]
 	str	r1, [r3, #20]
 	str	r0, [r3, #64]
@@ -36,20 +32,67 @@ initializeUI:
 	str	r0, [r3, #112]
 	str	r1, [r3, #116]
 	mov	r0, #192
+	mov	r1, #24
+	mov	r2, #26
+	str	r0, [r3, #144]
+	str	r1, [r3, #148]
+	str	r0, [r3, #192]
+	str	r1, [r3, #196]
+	str	r0, [r3, #240]
+	str	r1, [r3, #244]
+	mov	r0, #194
+	mov	r1, #48
+	mov	ip, #24
+	strb	r2, [r3, #140]
+	mov	r2, #8
+	str	r0, [r3, #288]
+	str	r1, [r3, #292]
+	str	r0, [r3, #336]
+	str	r1, [r3, #340]
+	str	r0, [r3, #384]
+	str	r1, [r3, #388]
+	mov	r4, #192
+	mov	r0, #32
 	mov	r1, #64
-	stm	r3, {fp-ip}
-	strb	r2, [r3, #44]
-	mov	ip, #26
-	mov	r2, #25
-	str	r0, [r3, #48]
-	str	r1, [r3, #52]
-	mov	r0, #192
-	mov	r1, #128
-	strb	ip, [r3, #140]
-	strb	r2, [r3, #92]
-	str	r0, [r3, #96]
-	str	r1, [r3, #100]
-	ldr	fp, [sp], #4
+	mov	r5, #0
+	strb	ip, [r3, #44]
+	strb	r2, [r3, #284]
+	mov	ip, #25
+	mov	r2, #17
+	stm	r3, {r4-r5}
+	str	r0, [r3, #304]
+	str	r1, [r3, #308]
+	str	r0, [r3, #352]
+	str	r1, [r3, #356]
+	str	r0, [r3, #400]
+	str	r1, [r3, #404]
+	mov	r4, #192
+	mov	r5, #64
+	mov	r1, #6
+	mov	lr, #18
+	strb	ip, [r3, #92]
+	strb	r2, [r3, #380]
+	mov	ip, #16
+	mov	r2, #7
+	mov	r0, #64
+	str	r4, [r3, #48]
+	str	r5, [r3, #52]
+	strb	r1, [r3, #188]
+	mov	r4, #192
+	mov	r1, #32
+	mov	r5, #128
+	strb	lr, [r3, #428]
+	strb	ip, [r3, #332]
+	strb	r2, [r3, #236]
+	str	r4, [r3, #96]
+	str	r5, [r3, #100]
+	str	r0, [r3, #160]
+	str	r1, [r3, #164]
+	str	r0, [r3, #208]
+	str	r1, [r3, #212]
+	str	r0, [r3, #256]
+	str	r1, [r3, #260]
+	pop	{r4, r5, lr}
 	bx	lr
 .L5:
 	.align	2
@@ -65,8 +108,38 @@ updateUI:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	@ link register save eliminated.
+	ldr	r2, .L8
+	ldr	r3, .L8+4
+	ldr	r2, [r2]
+	ldr	r0, .L8+8
+	ldr	r3, [r3]
+	add	r2, r2, r2, lsl #1
+	lsl	r2, r2, #4
+	ldr	ip, .L8+12
+	smull	r1, r0, r2, r0
+	lsl	r3, r3, #6
+	smull	r1, ip, r3, ip
+	asr	r1, r2, #31
+	asr	r3, r3, #31
+	add	r2, r0, r2
+	str	lr, [sp, #-4]!
+	rsb	r2, r1, r2, asr #5
+	ldr	lr, .L8+16
+	sub	r3, r3, ip, asr #5
+	add	r2, r2, #192
+	add	r3, r3, #48
+	str	r2, [lr, #192]
+	str	r3, [lr, #340]
+	ldr	lr, [sp], #4
 	bx	lr
+.L9:
+	.align	2
+.L8:
+	.word	timer
+	.word	displayMult
+	.word	-2004318071
+	.word	1374389535
+	.word	.LANCHOR0
 	.size	updateUI, .-updateUI
 	.align	2
 	.global	drawUI
@@ -77,36 +150,121 @@ drawUI:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	push	{r4, r5, r6, r7, lr}
+	push	{r4, r5, r6, r7, r8, lr}
 	mov	r7, #792
-	ldr	r2, .L11
-	ldr	ip, .L11+4
-	ldr	r6, .L11+8
-	ldr	r5, .L11+12
-	add	r4, r2, #144
-.L8:
-	ldrb	r1, [r2, #44]	@ zero_extendqisi2
-	ldrb	lr, [r2, #4]	@ zero_extendqisi2
-	ldr	r3, [r2], #48
-	and	r3, r3, r6
-	add	r0, ip, r1, lsl #3
-	orr	r3, r3, r5
-	lsl	r1, r1, #3
-	cmp	r4, r2
-	strh	lr, [ip, r1]	@ movhi
-	strh	r3, [r0, #2]	@ movhi
-	strh	r7, [r0, #4]	@ movhi
-	bne	.L8
-	pop	{r4, r5, r6, r7, lr}
-	bx	lr
-.L12:
-	.align	2
+	ldr	r1, .L18
+	ldr	r3, .L18+4
+	ldr	r6, .L18+8
+	ldr	r5, .L18+12
+	add	r4, r1, #144
 .L11:
+	ldrb	r0, [r1, #44]	@ zero_extendqisi2
+	ldrb	lr, [r1, #4]	@ zero_extendqisi2
+	ldr	r2, [r1], #48
+	and	r2, r2, r6
+	add	ip, r3, r0, lsl #3
+	orr	r2, r2, r5
+	lsl	r0, r0, #3
+	cmp	r4, r1
+	strh	lr, [r3, r0]	@ movhi
+	strh	r2, [ip, #2]	@ movhi
+	strh	r7, [ip, #4]	@ movhi
+	bne	.L11
+	mov	r2, #408
+	ldr	ip, .L18+16
+	ldr	r7, .L18+8
+	ldr	r6, .L18+12
+.L12:
+	ldrb	r0, [ip, #44]	@ zero_extendqisi2
+	ldrb	lr, [ip, #4]	@ zero_extendqisi2
+	add	r4, r3, r0, lsl #3
+	ldr	r1, [ip], #48
+	add	r5, r2, #128
+	strh	r2, [r4, #4]	@ movhi
+	lsl	r2, r5, #16
+	and	r1, r1, r7
+	lsr	r2, r2, #16
+	lsl	r0, r0, #3
+	orr	lr, lr, #16384
+	orr	r1, r1, r6
+	cmp	r2, #792
+	strh	lr, [r3, r0]	@ movhi
+	strh	r1, [r4, #2]	@ movhi
+	bne	.L12
+	mov	r2, #712
+	ldr	ip, .L18+20
+	ldr	r7, .L18+24
+	ldr	r6, .L18+8
+	ldr	r5, .L18+12
+.L13:
+	ldrb	r0, [ip, #44]	@ zero_extendqisi2
+	ldrb	lr, [ip, #4]	@ zero_extendqisi2
+	add	r4, r3, r0, lsl #3
+	ldr	r1, [ip], #48
+	add	r8, r2, #4
+	strh	r2, [r4, #4]	@ movhi
+	lsl	r2, r8, #16
+	and	r1, r1, r6
+	lsr	r2, r2, #16
+	lsl	r0, r0, #3
+	orr	lr, lr, r7
+	orr	r1, r1, r5
+	cmp	r2, #724
+	strh	lr, [r3, r0]	@ movhi
+	strh	r1, [r4, #2]	@ movhi
+	bne	.L13
+	mov	r1, #16384
+	mov	r2, #280
+	ldr	r0, .L18+28
+	strh	r1, [r3, #120]	@ movhi
+	strh	r0, [r3, #122]	@ movhi
+	strh	r2, [r3, #124]	@ movhi
+	pop	{r4, r5, r6, r7, r8, lr}
+	bx	lr
+.L19:
+	.align	2
+.L18:
 	.word	.LANCHOR0
 	.word	shadowOAM
 	.word	511
 	.word	-16384
+	.word	.LANCHOR0+144
+	.word	.LANCHOR0+288
+	.word	-32768
+	.word	-16192
 	.size	drawUI, .-drawUI
+	.align	2
+	.global	drawGuessFeedback
+	.syntax unified
+	.arm
+	.type	drawGuessFeedback, %function
+drawGuessFeedback:
+	@ Function supports interworking.
+	@ args = 0, pretend = 0, frame = 0
+	@ frame_needed = 0, uses_anonymous_args = 0
+	@ link register save eliminated.
+	cmp	r0, #0
+	movne	r2, #96
+	moveq	r2, #512
+	ldrne	r1, .L23
+	ldrne	r3, .L23+4
+	ldrne	ip, .L23+8
+	ldreq	r3, .L23+4
+	addne	r0, r0, #137
+	andne	r1, r1, r0, lsl #1
+	strhne	ip, [r3, #74]	@ movhi
+	strhne	r1, [r3, #76]	@ movhi
+	strh	r2, [r3, #72]	@ movhi
+	bx	lr
+.L24:
+	.align	2
+.L23:
+	.word	1022
+	.word	shadowOAM
+	.word	16600
+	.size	drawGuessFeedback, .-drawGuessFeedback
+	.global	multDisplay
+	.global	timerDisplay
 	.global	sidebarPanels
 	.bss
 	.align	3
@@ -114,5 +272,13 @@ drawUI:
 	.type	sidebarPanels, %object
 	.size	sidebarPanels, 144
 sidebarPanels:
+	.space	144
+	.type	timerDisplay, %object
+	.size	timerDisplay, 144
+timerDisplay:
+	.space	144
+	.type	multDisplay, %object
+	.size	multDisplay, 144
+multDisplay:
 	.space	144
 	.ident	"GCC: (devkitARM) 15.2.0"

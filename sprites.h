@@ -89,6 +89,8 @@ typedef struct {
 
 #define HOUSES_COUNT 25
 #define SIDEBAR_PANELS_COUNT 3
+#define TIMER_DISPLAY_COUNT 3
+#define MULT_DISPLAY_COUNT 3
 
 #define GREEN 0x03E0
 #define RED 0x001F
@@ -97,5 +99,7 @@ typedef struct {
 extern Sprite player;
 extern House houses[HOUSES_COUNT];
 extern Sprite sidebarPanels[SIDEBAR_PANELS_COUNT];
+extern Sprite timerDisplay[TIMER_DISPLAY_COUNT];
+extern Sprite multDisplay[MULT_DISPLAY_COUNT];
 
 #endif

@@ -1,8 +1,11 @@
 #include "ui.h"
 #include "sprites.h"
 #include "mode0.h"
+#include "state.h"
 
 Sprite sidebarPanels[SIDEBAR_PANELS_COUNT];
+Sprite timerDisplay[TIMER_DISPLAY_COUNT];
+Sprite multDisplay[MULT_DISPLAY_COUNT];
 
 void initializeUI(void) {
     for (int i = 0; i < SIDEBAR_PANELS_COUNT; i++) {
@@ -12,10 +15,25 @@ void initializeUI(void) {
         sidebarPanels[i].height = 64;
         sidebarPanels[i].oamIndex = 24 + i;
     }
+    for (int i = 0; i < TIMER_DISPLAY_COUNT; i++) {
+        timerDisplay[i].x = 192;
+        timerDisplay[i].y = 24;
+        timerDisplay[i].width = 64;
+        timerDisplay[i].height = 32;
+        timerDisplay[i].oamIndex = 6 + i;
+    }
+    for (int i = 0; i < MULT_DISPLAY_COUNT; i++) {
+        multDisplay[i].x = 194;
+        multDisplay[i].y = 48;
+        multDisplay[i].width = 32;
+        multDisplay[i].height = 64;
+        multDisplay[i].oamIndex = 16 + i;
+    }
 }
 
 void updateUI(void) {
-
+    timerDisplay[1].x = (192 + ((48 * timer) / LEVEL_TIMER));
+    multDisplay[1].y = (48 - ((64 * displayMult) / MAX_MULT));
 }
 
 void drawUI(void) {
@@ -23,5 +41,28 @@ void drawUI(void) {
         shadowOAM[sidebarPanels[i].oamIndex].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(sidebarPanels[i].y);
         shadowOAM[sidebarPanels[i].oamIndex].attr1 = ATTR1_LARGE | ATTR1_X(sidebarPanels[i].x);
         shadowOAM[sidebarPanels[i].oamIndex].attr2 = ATTR2_TILEID(24, 24);
+    }
+    for (int i = 0; i < TIMER_DISPLAY_COUNT; i++) {
+        shadowOAM[timerDisplay[i].oamIndex].attr0 = ATTR0_4BPP | ATTR0_WIDE | ATTR0_Y(timerDisplay[i].y);
+        shadowOAM[timerDisplay[i].oamIndex].attr1 = ATTR1_LARGE | ATTR1_X(timerDisplay[i].x);
+        shadowOAM[timerDisplay[i].oamIndex].attr2 = ATTR2_TILEID(24, 12 + (4 * i));
+    }
+    for (int i = 0; i < MULT_DISPLAY_COUNT; i++) {
+        shadowOAM[multDisplay[i].oamIndex].attr0 = ATTR0_4BPP | ATTR0_TALL | ATTR0_Y(multDisplay[i].y);
+        shadowOAM[multDisplay[i].oamIndex].attr1 = ATTR1_LARGE | ATTR1_X(multDisplay[i].x);
+        shadowOAM[multDisplay[i].oamIndex].attr2 = ATTR2_TILEID(8 + (4 * i), 22);
+    }
+    shadowOAM[SCORE_LABEL_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_WIDE | ATTR0_Y(0);
+    shadowOAM[SCORE_LABEL_OAMINDEX].attr1 = ATTR1_LARGE | ATTR1_X(192);
+    shadowOAM[SCORE_LABEL_OAMINDEX].attr2 = ATTR2_TILEID(24, 8);
+}
+
+void drawGuessFeedback(int type) {
+    if (type == 0) {
+        shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr0 = ATTR0_HIDE;
+    } else {
+        shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(96);
+        shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr1 = ATTR1_SMALL | ATTR1_X(216);
+        shadowOAM[GUESS_FEEDBACK_OAMINDEX].attr2 = ATTR2_TILEID(20 + ((type - 1) * 2), 8);
     }
 }

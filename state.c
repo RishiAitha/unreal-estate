@@ -44,6 +44,7 @@ int fromPause = 0;
 int score = 0;
 int highScore = 0;
 int multiplier = 0;
+int displayMult = 0;
 int timer;
 int immunityActive = 0;
 int immunityColor;
@@ -163,7 +164,6 @@ void initGame(void) {
         originalColors[1] = SPRITE_PAL[22];
         originalColors[2] = SPRITE_PAL[23];
 
-
         hOff = STARTINGHOFF;
         vOff = STARTINGVOFF;
 
@@ -174,6 +174,7 @@ void initGame(void) {
 
         timer = LEVEL_TIMER;
         multiplier = 0;
+        displayMult = 0;
 
         immunityActive = 0;
 
@@ -183,8 +184,7 @@ void initGame(void) {
 
         initializeUI();
 
-        drawNumberSprites(192, 0, 6, 10, 3);
-        drawNumberSprites(192, 8, score, 10, 5);
+        drawNumberSprites(196, 16, score, 10, 5);
     }
 }
 
@@ -198,9 +198,9 @@ void doGame(void) {
     updateUI();
 
     if (BUTTON_PRESSED(BUTTON_A) && immunityDelay <= 0) {
-        if ((colorAt(player.x + (player.width / 2), player.y + 1, (u8*) gameCollisionMapBitmap, COLLISION_MAP_WIDTH) == 2)
-            || (colorAt(player.x + (player.width) - 1, player.y + 1, (u8*) gameCollisionMapBitmap, COLLISION_MAP_WIDTH) == 2)
-            || (colorAt(player.x, player.y + 1, (u8*) gameCollisionMapBitmap, COLLISION_MAP_WIDTH) == 2)) {
+        if ((colorAt(player.x + (player.width / 2), player.y + 2, (u8*) gameCollisionMapBitmap, COLLISION_MAP_WIDTH) == 2)
+            || (colorAt(player.x + (player.width) - 1, player.y + 2, (u8*) gameCollisionMapBitmap, COLLISION_MAP_WIDTH) == 2)
+            || (colorAt(player.x, player.y + 2, (u8*) gameCollisionMapBitmap, COLLISION_MAP_WIDTH) == 2)) {
             
             int chosenHouse = (player.x / 48) + (((player.y + 8) / 48) * 5) - 5;
             
@@ -214,7 +214,7 @@ void doGame(void) {
             }
 
             immunityActive = 1;
-            immunityDelay = 3 * SECOND_FRAMES;
+            immunityDelay = 1 * SECOND_FRAMES;
         }
     }
 
@@ -226,11 +226,13 @@ void doGame(void) {
             SPRITE_PAL[17] = GREEN;
             SPRITE_PAL[22] = GREEN;
             SPRITE_PAL[23] = GREEN;
+            drawGuessFeedback(1);
         } else {
             // red
             SPRITE_PAL[17] = RED;
             SPRITE_PAL[22] = RED;
             SPRITE_PAL[23] = RED;
+            drawGuessFeedback(2);
         }
         // TOOD: i-frames indicator
     } else {
@@ -239,13 +241,13 @@ void doGame(void) {
             SPRITE_PAL[17] = originalColors[0];
             SPRITE_PAL[22] = originalColors[1];
             SPRITE_PAL[23] = originalColors[2];
+            drawGuessFeedback(0);
         }
     }
 
     drawPlayer();
     drawUI();
-    drawNumberSprites(192, 0, timer, 6, 3);
-    drawNumberSprites(192, 8, score, 10, 5);
+    drawNumberSprites(196, 16, score, 10, 5);
     if (current_progress == LEVEL1) {
         drawHouses(2);
         drawCorrectHouse(2);
@@ -257,23 +259,30 @@ void doGame(void) {
         drawCorrectHouse(4);
     }
 
-    if (timerDelay == SECOND_FRAMES - 1) {
+    if (timerDelay == SECOND_FRAMES - 1) { // EVERY SECOND
         timer--;
         if (multiplier > 0) multiplier -= 1;
-        mgba_printf("score: %d, mult: %d", score, multiplier);
     }
 
-    if (multiplier > 0 && scoreDelay >= (100 - multiplier)) { // TODO: improve scoring curve
+    if (multiplier > 0 && scoreDelay >= (MAX_MULT - multiplier)) { // TODO: improve scoring curve
         score++;
         scoreDelay = 0;
     }
 
-    if (multiplier >= 100) {
-        multiplier = 100;
+    if (multiplier >= MAX_MULT) {
+        multiplier = MAX_MULT;
     }
 
     if (multiplier <= 0) {
         multiplier = 0;
+    }
+
+    if (displayMult < multiplier) {
+        displayMult++;
+    } else if (displayMult > multiplier) {
+        displayMult--;
+    } else {
+        displayMult = multiplier;
     }
 
     if (timer < 0) {
@@ -297,7 +306,7 @@ void doGame(void) {
 
     playerDelay = (playerDelay + 1) % 2;
     timerDelay = (timerDelay + 1) % 60;
-    scoreDelay = (scoreDelay + 1) % 100;
+    scoreDelay = (scoreDelay + 1) % MAX_MULT;
     if (immunityDelay > 0) immunityDelay--;
 
     waitForVBlank();

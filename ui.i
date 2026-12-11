@@ -6,9 +6,13 @@
 
 
 
+
+
+
 void initializeUI(void);
 void updateUI(void);
 void drawUI(void);
+void drawGuessFeedback(int type);
 # 2 "ui.c" 2
 # 1 "sprites.h" 1
 
@@ -96,10 +100,12 @@ typedef struct {
   Sprite components[4];
   int choices[4];
 } House;
-# 97 "sprites.h"
+# 99 "sprites.h"
 extern Sprite player;
 extern House houses[25];
 extern Sprite sidebarPanels[3];
+extern Sprite timerDisplay[3];
+extern Sprite multDisplay[3];
 # 3 "ui.c" 2
 # 1 "mode0.h" 1
 # 32 "mode0.h"
@@ -118,8 +124,63 @@ u8 colorAt(int, int, void*, int);
 extern int hOff;
 extern int vOff;
 # 4 "ui.c" 2
+# 1 "state.h" 1
+
+
+
+
+
+
+
+typedef void (*void_fn_t)(void);
+
+enum states {START, INSTRUCTIONS, GAME, PAUSE, MENU, WIN};
+typedef enum {OPENING, LEVEL1, MENU1, LEVEL2, MENU2, LEVEL3, ENDING} Progress;
+
+typedef struct {
+    int state;
+    unsigned char initialized;
+    void_fn_t initState;
+    void_fn_t doState;
+} State;
+
+void initStart(void);
+void doStart(void);
+void initInstructions(void);
+void doInstructions(void);
+void initGame(void);
+void doGame(void);
+void initPause(void);
+void doPause(void);
+void initMenu(void);
+void doMenu(void);
+void initWin(void);
+void doWin(void);
+void driveStates(void);
+
+extern State game_states[6];
+extern State current_state;
+
+
+
+
+extern int timer;
+extern int score;
+extern int multiplier;
+extern int displayMult;
+extern int highScore;
+
+extern int playerDelay;
+extern int timerDelay;
+extern int scoreDelay;
+extern int immunityDelay;
+extern int bgShiftDelay;
+extern int bg1hOff;
+# 5 "ui.c" 2
 
 Sprite sidebarPanels[3];
+Sprite timerDisplay[3];
+Sprite multDisplay[3];
 
 void initializeUI(void) {
     for (int i = 0; i < 3; i++) {
@@ -129,10 +190,25 @@ void initializeUI(void) {
         sidebarPanels[i].height = 64;
         sidebarPanels[i].oamIndex = 24 + i;
     }
+    for (int i = 0; i < 3; i++) {
+        timerDisplay[i].x = 192;
+        timerDisplay[i].y = 24;
+        timerDisplay[i].width = 64;
+        timerDisplay[i].height = 32;
+        timerDisplay[i].oamIndex = 6 + i;
+    }
+    for (int i = 0; i < 3; i++) {
+        multDisplay[i].x = 194;
+        multDisplay[i].y = 48;
+        multDisplay[i].width = 32;
+        multDisplay[i].height = 64;
+        multDisplay[i].oamIndex = 16 + i;
+    }
 }
 
 void updateUI(void) {
-
+    timerDisplay[1].x = (192 + ((48 * timer) / 60));
+    multDisplay[1].y = (48 - ((64 * displayMult) / 100));
 }
 
 void drawUI(void) {
@@ -140,5 +216,28 @@ void drawUI(void) {
         shadowOAM[sidebarPanels[i].oamIndex].attr0 = (0<<13) | (0<<14) | ((sidebarPanels[i].y) & 0xFF);
         shadowOAM[sidebarPanels[i].oamIndex].attr1 = (3<<14) | ((sidebarPanels[i].x) & 0x1FF);
         shadowOAM[sidebarPanels[i].oamIndex].attr2 = ((((24) * (32) + (24))) & 0x3FF);
+    }
+    for (int i = 0; i < 3; i++) {
+        shadowOAM[timerDisplay[i].oamIndex].attr0 = (0<<13) | (1<<14) | ((timerDisplay[i].y) & 0xFF);
+        shadowOAM[timerDisplay[i].oamIndex].attr1 = (3<<14) | ((timerDisplay[i].x) & 0x1FF);
+        shadowOAM[timerDisplay[i].oamIndex].attr2 = ((((12 + (4 * i)) * (32) + (24))) & 0x3FF);
+    }
+    for (int i = 0; i < 3; i++) {
+        shadowOAM[multDisplay[i].oamIndex].attr0 = (0<<13) | (2<<14) | ((multDisplay[i].y) & 0xFF);
+        shadowOAM[multDisplay[i].oamIndex].attr1 = (3<<14) | ((multDisplay[i].x) & 0x1FF);
+        shadowOAM[multDisplay[i].oamIndex].attr2 = ((((22) * (32) + (8 + (4 * i)))) & 0x3FF);
+    }
+    shadowOAM[15].attr0 = (0<<13) | (1<<14) | ((0) & 0xFF);
+    shadowOAM[15].attr1 = (3<<14) | ((192) & 0x1FF);
+    shadowOAM[15].attr2 = ((((8) * (32) + (24))) & 0x3FF);
+}
+
+void drawGuessFeedback(int type) {
+    if (type == 0) {
+        shadowOAM[9].attr0 = (2<<8);
+    } else {
+        shadowOAM[9].attr0 = (0<<13) | (0<<14) | ((96) & 0xFF);
+        shadowOAM[9].attr1 = (1<<14) | ((216) & 0x1FF);
+        shadowOAM[9].attr2 = ((((8) * (32) + (20 + ((type - 1) * 2)))) & 0x3FF);
     }
 }
