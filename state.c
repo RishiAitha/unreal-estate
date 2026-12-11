@@ -384,7 +384,7 @@ void doGame(void) {
     
     if (timerDelay == SECOND_FRAMES - 1) { // EVERY SECOND
         timer--;
-        if (multiplier > 0) multiplier -= 1;
+        if (multiplier > 0) multiplier -= 2;
     }
 
     if (multiplier > 0 && scoreDelay >= (MAX_MULT - multiplier)) {
