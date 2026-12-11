@@ -126,7 +126,7 @@ updateUI:
 	smull	r4, r0, ip, r3
 	asr	r3, r3, #31
 	ldr	lr, .L8+16
-	rsb	r2, r1, r2, asr #3
+	rsb	r2, r1, r2, asr #5
 	sub	r3, r3, r0, asr #5
 	add	r2, r2, #192
 	add	r3, r3, #48

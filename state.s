@@ -656,7 +656,7 @@ initGame:
 	mov	r2, #52
 	mov	r1, #36
 	str	r2, [ip]
-	mov	r2, #15
+	mov	r2, #60
 	str	r3, [r4, #84]
 	str	r3, [r4, #88]
 	str	r3, [r4, #92]

@@ -803,7 +803,7 @@ void initGame(void) {
         hOff = 36;
         vOff = 52;
 
-        timer = 15;
+        timer = 60;
         multiplier = 0;
         displayMult = 0;
 

@@ -224,7 +224,7 @@ void initializeUI(void) {
 }
 
 void updateUI(void) {
-    timerDisplay[1].x = (192 + ((44 * timer) / 15));
+    timerDisplay[1].x = (192 + ((44 * timer) / 60));
     multDisplay[1].y = (48 - ((56 * displayMult) / 100));
 }
 
