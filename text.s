@@ -309,7 +309,7 @@ clearDialogue:
 .L36:
 	.align	2
 .L35:
-	.word	openingMap
+	.word	menuMap
 	.word	.LC1
 	.size	clearDialogue, .-clearDialogue
 	.align	2

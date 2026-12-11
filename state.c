@@ -14,10 +14,7 @@
 #include "level3BG.h"
 #include "gameCollisionMap.h"
 
-#include "opening.h"
-#include "menu1.h"
-#include "menu2.h"
-#include "ending.h"
+#include "menu.h"
 
 #include "spritesheet.h"
 #include "spritesheet1.h"
@@ -284,7 +281,7 @@ void doGame(void) {
     }
 
     if (multiplier > 0 && scoreDelay >= (MAX_MULT - multiplier)) { // TODO: improve scoring curve
-        score++;
+        score += 5;
         scoreDelay = 0;
     }
 
@@ -372,10 +369,11 @@ void initMenu(void) {
     buttonActive = 0;
     buttonPos = 0;
 
+    DMANow(3, menuPal, BG_PALETTE, menuPalLen / 2);
+    DMANow(3, menuTiles, CHARBLOCK + 2, menuTilesLen / 2);
+    DMANow(3, menuMap, SCREENBLOCK, menuMapLen / 2);
+
     if (current_progress == OPENING) {
-        DMANow(3, openingPal, BG_PALETTE, openingPalLen / 2);
-        DMANow(3, openingTiles, CHARBLOCK + 2, openingTilesLen / 2);
-        DMANow(3, openingMap, SCREENBLOCK, openingMapLen / 2);
         dialogueMax = OPENING_DIALOGUE_COUNT;
         buttonActive = 1;
         currentDialogueList = openingDialogue;
@@ -383,9 +381,6 @@ void initMenu(void) {
         currentButtonOptions = menu1Options; // TODO: update this to hide
         currentOptionSizes = menu1OptionSizes;
     } else if (current_progress == MENU1) {
-        DMANow(3, menu1Pal, BG_PALETTE, menu1PalLen / 2);
-        DMANow(3, menu1Tiles, CHARBLOCK + 2, menu1TilesLen / 2);
-        DMANow(3, menu1Map, SCREENBLOCK, menu1MapLen / 2);
         dialogueMax = MENU1_DIALOGUE_COUNT;
         buttonActive = 1;
         currentDialogueList = menu1Dialogue;
@@ -393,9 +388,6 @@ void initMenu(void) {
         currentButtonOptions = menu1Options;
         currentOptionSizes = menu1OptionSizes;
     } else if (current_progress == MENU2) {
-        DMANow(3, menu2Pal, BG_PALETTE, menu2PalLen / 2);
-        DMANow(3, menu2Tiles, CHARBLOCK + 2, menu2TilesLen / 2);
-        DMANow(3, menu2Map, SCREENBLOCK, menu2MapLen / 2);
         dialogueMax = MENU2_DIALOGUE_COUNT;
         buttonActive = 1;
         currentDialogueList = menu2Dialogue;
@@ -403,9 +395,6 @@ void initMenu(void) {
         currentButtonOptions = menu2Options;
         currentOptionSizes = menu2OptionSizes;
     } else {
-        DMANow(3, endingPal, BG_PALETTE, endingPalLen / 2);
-        DMANow(3, endingTiles, CHARBLOCK + 2, endingTilesLen / 2);
-        DMANow(3, endingMap, SCREENBLOCK, endingMapLen / 2);
         dialogueMax = ENDING_DIALOGUE_COUNT;
         buttonActive = 0;
         currentDialogueList = endingDialogue;
@@ -417,7 +406,7 @@ void initMenu(void) {
 
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
 
-    drawDialogue(2, 2, currentDialogueList[0], 17, currentDialogueSizes[0], openingMap);
+    drawDialogue(2, 2, currentDialogueList[0], 17, currentDialogueSizes[0], menuMap);
     dialogueCount++;
 
     waitForVBlank();
@@ -442,12 +431,12 @@ void doMenu(void) {
 
         if (dialogueCount < dialogueMax) {
             clearDialogue();
-            drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], openingMap);
+            drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], menuMap);
             dialogueCount++;
 
             if (dialogueCount >= dialogueMax && buttonActive != 0) {
-                drawDialogue(5, 16, currentButtonOptions[0], 12, currentOptionSizes[0], openingMap);
-                drawDialogue(19, 16, currentButtonOptions[1], 12, currentOptionSizes[1], openingMap);
+                drawDialogue(5, 16, currentButtonOptions[0], 12, currentOptionSizes[0], menuMap);
+                drawDialogue(19, 16, currentButtonOptions[1], 12, currentOptionSizes[1], menuMap);
             }
             
             return; 

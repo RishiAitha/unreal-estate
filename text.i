@@ -333,15 +333,15 @@ u8 colorAt(int, int, void*, int);
 extern int hOff;
 extern int vOff;
 # 5 "text.c" 2
-# 1 "opening.h" 1
-# 22 "opening.h"
-extern const unsigned short openingTiles[688];
+# 1 "menu.h" 1
+# 22 "menu.h"
+extern const unsigned short menuTiles[720];
 
 
-extern const unsigned short openingMap[1024];
+extern const unsigned short menuMap[1024];
 
 
-extern const unsigned short openingPal[256];
+extern const unsigned short menuPal[256];
 # 6 "text.c" 2
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
@@ -381,7 +381,7 @@ void drawDialogue(int x, int y, char* c, int width, int size, const unsigned sho
 }
 
 void clearDialogue() {
-    drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, openingMap);
+    drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, menuMap);
 }
 
 int getCharacterPos(char c) {

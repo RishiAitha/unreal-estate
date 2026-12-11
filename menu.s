@@ -10,18 +10,18 @@
 	.eabi_attribute 30, 2
 	.eabi_attribute 34, 0
 	.eabi_attribute 18, 4
-	.file	"menu2.c"
+	.file	"menu.c"
 	.text
-	.global	menu2Pal
-	.global	menu2Map
-	.global	menu2Tiles
+	.global	menuPal
+	.global	menuMap
+	.global	menuTiles
 	.section	.rodata
 	.align	2
-	.type	menu2Pal, %object
-	.size	menu2Pal, 512
-menu2Pal:
+	.type	menuPal, %object
+	.size	menuPal, 512
+menuPal:
 	.short	0
-	.short	32767
+	.short	19440
 	.short	0
 	.short	0
 	.short	0
@@ -276,9 +276,9 @@ menu2Pal:
 	.short	0
 	.short	0
 	.short	0
-	.type	menu2Map, %object
-	.size	menu2Map, 2048
-menu2Map:
+	.type	menuMap, %object
+	.size	menuMap, 2048
+menuMap:
 	.short	1
 	.short	2
 	.short	2
@@ -312,26 +312,58 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	4
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
 	.short	5
+	.short	6
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	7
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	1028
+	.short	0
+	.short	0
+	.short	4
+	.short	6
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -363,7 +395,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -395,7 +427,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -427,7 +459,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -459,7 +491,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -491,7 +523,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -523,7 +555,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -555,7 +587,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -587,7 +619,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -619,7 +651,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -651,7 +683,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -683,39 +715,7 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	5
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	1028
-	.short	0
-	.short	0
-	.short	4
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	5
+	.short	7
 	.short	0
 	.short	0
 	.short	0
@@ -919,8 +919,6 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.short	6
-	.short	7
 	.short	8
 	.short	9
 	.short	10
@@ -932,27 +930,27 @@ menu2Map:
 	.short	16
 	.short	17
 	.short	18
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
 	.short	19
 	.short	20
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
 	.short	21
 	.short	22
 	.short	23
@@ -960,31 +958,31 @@ menu2Map:
 	.short	25
 	.short	26
 	.short	27
-	.short	2066
 	.short	28
 	.short	29
+	.short	2068
 	.short	30
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
 	.short	31
 	.short	32
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
 	.short	33
 	.short	34
 	.short	35
@@ -992,10 +990,12 @@ menu2Map:
 	.short	37
 	.short	38
 	.short	39
-	.short	3109
 	.short	40
 	.short	41
+	.short	3111
 	.short	42
+	.short	43
+	.short	44
 	.short	0
 	.short	0
 	.short	0
@@ -1303,9 +1303,9 @@ menu2Map:
 	.short	0
 	.short	0
 	.short	0
-	.type	menu2Tiles, %object
-	.size	menu2Tiles, 1376
-menu2Tiles:
+	.type	menuTiles, %object
+	.size	menuTiles, 1440
+menuTiles:
 	.short	0
 	.short	0
 	.short	0
@@ -1386,6 +1386,38 @@ menu2Tiles:
 	.short	4352
 	.short	0
 	.short	4352
+	.short	4096
+	.short	4097
+	.short	4352
+	.short	4352
+	.short	272
+	.short	272
+	.short	17
+	.short	17
+	.short	4097
+	.short	1
+	.short	4352
+	.short	0
+	.short	272
+	.short	0
+	.short	17
+	.short	0
+	.short	1
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
 	.short	17
 	.short	4352
 	.short	17

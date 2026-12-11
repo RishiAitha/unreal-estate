@@ -2,7 +2,7 @@
 #include "sprites.h"
 #include "print.h"
 #include "mode0.h"
-#include "opening.h"
+#include "menu.h"
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
     int digits[space];
@@ -41,7 +41,7 @@ void drawDialogue(int x, int y, char* c, int width, int size, const unsigned sho
 }
 
 void clearDialogue() {
-    drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, openingMap);
+    drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, menuMap);
 }
 
 int getCharacterPos(char c) {

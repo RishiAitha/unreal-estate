@@ -20,7 +20,7 @@
 	.size	menuSpritesheetPal, 512
 menuSpritesheetPal:
 	.short	0
-	.short	32767
+	.short	19440
 	.short	0
 	.short	0
 	.short	0
