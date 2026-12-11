@@ -419,7 +419,7 @@ extern const unsigned short startBG1Pal[256];
 # 9 "state.c" 2
 # 1 "instructionsBG.h" 1
 # 22 "instructionsBG.h"
-extern const unsigned short instructionsBGTiles[2128];
+extern const unsigned short instructionsBGTiles[5776];
 
 
 extern const unsigned short instructionsBGMap[1024];
@@ -692,6 +692,8 @@ void initStart(void) {
 
     hideSprites();
 
+    waitForVBlank();
+
     DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
@@ -724,11 +726,23 @@ void initInstructions(void) {
     hideSprites();
 
     DMANow(3, instructionsBGPal, ((unsigned short *)0x5000000), 512 / 2);
-    DMANow(3, instructionsBGTiles, ((CB*) 0x6000000) + 2, 4256 / 2);
+    DMANow(3, instructionsBGTiles, ((CB*) 0x6000000) + 2, 11552 / 2);
     DMANow(3, instructionsBGMap, ((SB*) 0x6000000), 2048 / 2);
+
+    DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);
+    DMANow(3, spritesheetTiles, ((CB*) 0x6000000) + 4, 32768 / 2);
+
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
     (*(volatile unsigned short*) 0x04000010) = 0;
     (*(volatile unsigned short*) 0x04000012) = 0;
+
+    shadowOAM[1].attr0 = (0<<13) | (0<<14) | ((107) & 0xFF);
+    shadowOAM[1].attr1 = (1<<14) | ((214) & 0x1FF);
+    shadowOAM[1].attr2 = ((((0) * (32) + (16))) & 0x3FF) | (((5) & 0xF) <<12);
+
+    waitForVBlank();
+
+    DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
 void doInstructions(void) {

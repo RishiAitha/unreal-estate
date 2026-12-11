@@ -111,6 +111,8 @@ void initStart(void) {
     
     hideSprites();
 
+    waitForVBlank();
+
     DMANow(3, shadowOAM, OAM, 128 * 4);
 }
 
@@ -145,9 +147,21 @@ void initInstructions(void) {
     DMANow(3, instructionsBGPal, BG_PALETTE, instructionsBGPalLen / 2);
     DMANow(3, instructionsBGTiles, CHARBLOCK + 2, instructionsBGTilesLen / 2);
     DMANow(3, instructionsBGMap, SCREENBLOCK, instructionsBGMapLen / 2);
+
+    DMANow(3, spritesheetPal, SPRITE_PAL, spritesheetPalLen / 2);
+    DMANow(3, spritesheetTiles, CHARBLOCK + 4, spritesheetTilesLen / 2);
+
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
     REG_BG0HOFF = 0;
     REG_BG0VOFF = 0;
+
+    shadowOAM[1].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(107);
+    shadowOAM[1].attr1 = ATTR1_SMALL | ATTR1_X(214);
+    shadowOAM[1].attr2 = ATTR2_TILEID(16, 0) | ATTR2_PALROW(5);
+
+    waitForVBlank();
+
+    DMANow(3, shadowOAM, OAM, 128 * 4);
 }
 
 void doInstructions(void) {

@@ -8,8 +8,8 @@
             "scale": 1.5,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 178.66666666666666,
-                "y": 197.99999999999997
+                "x": 178.66666666666663,
+                "y": 197.66666666666663
             }
         },
         "cheatTiles.tsx": {
@@ -21,7 +21,7 @@
             "selectedLayer": 0,
             "viewCenter": {
                 "x": 256,
-                "y": 255.66666666666669
+                "y": 255.83333333333331
             }
         },
         "level1BGTiles.tsx": {
@@ -33,7 +33,7 @@
             "selectedLayer": 0,
             "viewCenter": {
                 "x": 256,
-                "y": 255.99999999999997
+                "y": 256.16666666666663
             }
         },
         "level2BGTiles.tsx": {
@@ -45,7 +45,7 @@
             "selectedLayer": 0,
             "viewCenter": {
                 "x": 256,
-                "y": 255.99999999999997
+                "y": 256.16666666666663
             }
         },
         "level3BGTiles.tsx": {
