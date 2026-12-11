@@ -1052,6 +1052,7 @@ extern int bgShiftDelay;
 extern int bg1hOff;
 extern int immunityActive;
 extern int immunityColor;
+extern int textDelay;
 
 extern int dialogueNum;
 

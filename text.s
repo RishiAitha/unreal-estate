@@ -108,167 +108,308 @@ drawNumberSprites:
 	.type	drawDialogue, %function
 drawDialogue:
 	@ Function supports interworking.
-	@ args = 8, pretend = 0, frame = 8
+	@ args = 12, pretend = 0, frame = 8
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
 	sub	sp, sp, #12
-	ldr	r5, [sp, #48]
-	cmp	r5, #0
-	ble	.L16
-	sub	r8, r2, #1
-	mov	r7, r1
 	mov	r6, r0
-	mov	fp, r8
+	ldr	r0, [sp, #56]
+	cmn	r0, #1
+	mov	r7, r1
+	beq	.L42
+	mov	r1, r3
+	ldr	r3, .L43
+	ldrb	r4, [r2, r0]	@ zero_extendqisi2
+	mov	lr, pc
+	bx	r3
+	ldr	lr, .L43+4
+	sub	ip, r4, #32
+	add	r0, r0, r7
+	add	r3, r1, r6
+	cmp	ip, #58
+	bhi	.L30
+	ldrb	ip, [lr, ip]
+	add	pc, pc, ip, lsl #2
+.Lrtx32:
+	nop
+	.section	.rodata
+.L32:
+	.byte	(.L39-.Lrtx32-4)/4
+	.byte	(.L36-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L35-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L34-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L33-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L30-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.byte	(.L31-.Lrtx32-4)/4
+	.text
+	.p2align 2
+.L42:
+	ldr	r1, [sp, #48]
+	cmp	r1, #0
+	ble	.L16
+	sub	r5, r1, #1
+	ldr	r9, .L43
+	ldr	r8, .L43+8
 	str	r3, [sp, #4]
-	ldr	r10, .L31
-	ldr	r9, .L31+4
-	add	r5, r5, r8
+	add	r5, r2, r5
 	rsb	r4, r2, #1
-.L26:
+	sub	fp, r2, #1
+.L28:
 	add	r0, r4, fp
 	ldr	r1, [sp, #4]
 	mov	lr, pc
-	bx	r10
-	ldrb	r8, [fp, #1]!	@ zero_extendqisi2
-	sub	r2, r8, #32
+	bx	r9
+	ldrb	r10, [fp, #1]!	@ zero_extendqisi2
+	sub	ip, r10, #32
 	add	r0, r0, r7
 	add	r1, r1, r6
-	cmp	r2, #58
-	bhi	.L18
-	ldrb	r2, [r9, r2]
-	add	pc, pc, r2, lsl #2
-.Lrtx20:
+	cmp	ip, #58
+	bhi	.L20
+	ldrb	ip, [r8, ip]
+	add	pc, pc, ip, lsl #2
+.Lrtx22:
 	nop
 	.section	.rodata
-.L20:
-	.byte	(.L25-.Lrtx20-4)/4
-	.byte	(.L28-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L23-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L22-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L21-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L18-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
-	.byte	(.L19-.Lrtx20-4)/4
+.L22:
+	.byte	(.L27-.Lrtx22-4)/4
+	.byte	(.L38-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L25-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L24-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L23-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L20-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
+	.byte	(.L21-.Lrtx22-4)/4
 	.text
 	.p2align 2
-.L19:
-	ldr	r3, .L31+8
-	umull	r2, r3, r8, r3
-	ldr	r2, .L31+8
-	sub	ip, r8, #65
-	umull	lr, r2, ip, r2
-	lsr	r2, r2, #2
-	add	lr, r2, r2, lsl #1
-	lsr	r8, r3, #2
-	add	r2, r2, lr, lsl #2
-	add	r8, r8, #15
-	sub	ip, ip, r2
-	add	ip, ip, r8, lsl #5
-	lsl	r8, ip, #1
-.L24:
-	ldr	r3, [sp, #52]
+.L21:
+	ldr	r3, .L43+12
+	umull	lr, r3, r10, r3
+	lsr	r3, r3, #2
+	add	r2, r3, #15
+	ldr	r3, .L43+12
+	sub	ip, r10, #65
+	umull	lr, r3, ip, r3
+	lsr	r3, r3, #2
+	add	lr, r3, r3, lsl #1
+	add	r3, r3, lr, lsl #2
+	sub	ip, ip, r3
+	add	ip, ip, r2, lsl #5
+	lsl	r3, ip, #1
+.L26:
+	ldr	r2, [sp, #52]
 	add	r1, r1, r0, lsl #5
-	ldrh	r2, [r3, r8]
+	ldrh	r3, [r2, r3]
 	lsl	r1, r1, #1
 	add	r1, r1, #100663296
 	cmp	fp, r5
-	strh	r2, [r1]	@ movhi
-	bne	.L26
+	strh	r3, [r1]	@ movhi
+	bne	.L28
 .L16:
 	add	sp, sp, #12
 	@ sp needed
 	pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
 	bx	lr
-.L21:
-	ldr	r2, .L31+8
-	sub	r8, r8, #22
-	umull	ip, r2, r8, r2
-	lsr	r2, r2, #2
-	add	ip, r2, r2, lsl #1
-	add	r2, r2, ip, lsl #2
-	sub	r8, r8, r2
-	add	r8, r8, #704
-	lsl	r8, r8, #1
-	b	.L24
-.L18:
-	ldr	r2, .L31+8
-	umull	ip, r2, r8, r2
-	lsr	r2, r2, #2
-	add	ip, r2, r2, lsl #1
-	add	ip, r2, ip, lsl #2
-	sub	r8, r8, ip
-	add	r2, r2, #20
-	add	r8, r8, r2, lsl #5
-	lsl	r8, r8, #1
-	b	.L24
-.L22:
-	ldr	r8, .L31+12
-	b	.L24
 .L23:
-	ldr	r8, .L31+16
-	b	.L24
-.L28:
-	ldr	r8, .L31+20
-	b	.L24
+	ldr	ip, .L43+12
+	sub	r3, r10, #22
+	umull	lr, ip, r3, ip
+	lsr	ip, ip, #2
+	add	lr, ip, ip, lsl #1
+	add	ip, ip, lr, lsl #2
+	sub	r3, r3, ip
+	add	r3, r3, #704
+	lsl	r3, r3, #1
+	b	.L26
+.L20:
+	ldr	ip, .L43+12
+	umull	lr, ip, r10, ip
+	lsr	ip, ip, #2
+	add	lr, ip, ip, lsl #1
+	add	lr, ip, lr, lsl #2
+	sub	r3, r10, lr
+	add	ip, ip, #20
+	add	r3, r3, ip, lsl #5
+	lsl	r3, r3, #1
+	b	.L26
+.L24:
+	ldr	r3, .L43+16
+	b	.L26
 .L25:
-	mov	r8, #1216
-	b	.L24
-.L32:
-	.align	2
+	ldr	r3, .L43+20
+	b	.L26
 .L31:
+	ldr	r1, .L43+12
+	sub	ip, r4, #65
+	umull	lr, r2, r1, r4
+	umull	lr, r1, ip, r1
+	lsr	r1, r1, #2
+	add	lr, r1, r1, lsl #1
+	lsr	r2, r2, #2
+	add	r1, r1, lr, lsl #2
+	add	r2, r2, #15
+	sub	ip, ip, r1
+	add	ip, ip, r2, lsl #5
+	lsl	r2, ip, #1
+.L37:
+	ldr	r1, [sp, #52]
+	add	r3, r3, r0, lsl #5
+	ldrh	r2, [r1, r2]
+	lsl	r3, r3, #1
+	add	r3, r3, #100663296
+	strh	r2, [r3]	@ movhi
+	add	sp, sp, #12
+	@ sp needed
+	pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+	bx	lr
+.L33:
+	ldr	r1, .L43+12
+	sub	r2, r4, #22
+	umull	ip, r1, r2, r1
+	lsr	r1, r1, #2
+	add	ip, r1, r1, lsl #1
+	add	r1, r1, ip, lsl #2
+	sub	r2, r2, r1
+	add	r2, r2, #704
+	lsl	r2, r2, #1
+	b	.L37
+.L30:
+	ldr	r1, .L43+12
+	umull	r2, r1, r4, r1
+	lsr	r1, r1, #2
+	add	r2, r1, r1, lsl #1
+	add	r2, r1, r2, lsl #2
+	sub	r2, r4, r2
+	add	r1, r1, #20
+	add	r2, r2, r1, lsl #5
+	lsl	r2, r2, #1
+	b	.L37
+.L38:
+	ldr	r3, .L43+24
+	b	.L26
+.L36:
+	ldr	r2, .L43+24
+	b	.L37
+.L35:
+	ldr	r2, .L43+20
+	b	.L37
+.L27:
+	mov	r3, #1216
+	b	.L26
+.L39:
+	mov	r2, #1216
+	b	.L37
+.L34:
+	ldr	r2, .L43+16
+	b	.L37
+.L44:
+	.align	2
+.L43:
 	.word	__aeabi_idivmod
-	.word	.L20
+	.word	.L32
+	.word	.L22
 	.word	1321528399
 	.word	1432
 	.word	1430
@@ -276,7 +417,7 @@ drawDialogue:
 	.size	drawDialogue, .-drawDialogue
 	.section	.rodata.str1.4,"aMS",%progbits,1
 	.align	2
-.LC1:
+.LC2:
 	.ascii	"                                                   "
 	.ascii	"                                                   "
 	.ascii	"                                                   "
@@ -291,26 +432,160 @@ clearDialogue:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	mov	r1, #2
-	mov	r0, #187
-	str	lr, [sp, #-4]!
-	ldr	r2, .L35
-	sub	sp, sp, #12
-	str	r2, [sp, #4]
-	str	r0, [sp]
-	mov	r3, #17
-	mov	r0, r1
-	ldr	r2, .L35+4
-	bl	drawDialogue
-	add	sp, sp, #12
-	@ sp needed
-	ldr	lr, [sp], #4
+	ldr	ip, .L58
+	push	{r4, r5, r6, r7, r8, r9, r10, lr}
+	ldr	r6, .L58+4
+	ldr	r5, .L58+8
+	ldr	r4, .L58+12
+	ldr	r7, .L58+16
+	sub	r0, ip, #1
+	add	lr, ip, #186
+	rsb	ip, ip, #1
+.L54:
+	add	r3, ip, r0
+	umull	r1, r2, r4, r3
+	ldrb	r1, [r0, #1]!	@ zero_extendqisi2
+	bic	r9, r2, #15
+	add	r9, r9, r2, lsr #4
+	sub	r3, r3, r9
+	lsr	r2, r2, #4
+	sub	r8, r1, #32
+	add	r3, r3, #2
+	add	r2, r2, #2
+	cmp	r8, #58
+	bhi	.L46
+	ldrb	r8, [r6, r8]
+	add	pc, pc, r8, lsl #2
+.Lrtx48:
+	nop
+	.section	.rodata
+.L48:
+	.byte	(.L53-.Lrtx48-4)/4
+	.byte	(.L55-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L51-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L50-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L49-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L46-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.byte	(.L47-.Lrtx48-4)/4
+	.text
+	.p2align 2
+.L47:
+	sub	r9, r1, #65
+	umull	r8, r1, r7, r1
+	umull	r10, r8, r7, r9
+	lsr	r8, r8, #2
+	add	r10, r8, r8, lsl #1
+	lsr	r1, r1, #2
+	add	r8, r8, r10, lsl #2
+	add	r1, r1, #15
+	sub	r9, r9, r8
+	add	r9, r9, r1, lsl #5
+	lsl	r1, r9, #1
+.L52:
+	add	r3, r3, r2, lsl #5
+	lsl	r3, r3, #1
+	ldrh	r2, [r5, r1]
+	add	r3, r3, #100663296
+	cmp	r0, lr
+	strh	r2, [r3]	@ movhi
+	bne	.L54
+	pop	{r4, r5, r6, r7, r8, r9, r10, lr}
 	bx	lr
-.L36:
+.L49:
+	sub	r1, r1, #22
+	umull	r9, r8, r7, r1
+	lsr	r8, r8, #2
+	add	r9, r8, r8, lsl #1
+	add	r8, r8, r9, lsl #2
+	sub	r1, r1, r8
+	add	r1, r1, #704
+	lsl	r1, r1, #1
+	b	.L52
+.L46:
+	umull	r9, r8, r7, r1
+	lsr	r8, r8, #2
+	add	r9, r8, r8, lsl #1
+	add	r9, r8, r9, lsl #2
+	sub	r1, r1, r9
+	add	r8, r8, #20
+	add	r1, r1, r8, lsl #5
+	lsl	r1, r1, #1
+	b	.L52
+.L51:
+	ldr	r1, .L58+20
+	b	.L52
+.L50:
+	ldr	r1, .L58+24
+	b	.L52
+.L55:
+	ldr	r1, .L58+28
+	b	.L52
+.L53:
+	mov	r1, #1216
+	b	.L52
+.L59:
 	.align	2
-.L35:
+.L58:
+	.word	.LC2
+	.word	.L48
 	.word	menuMap
-	.word	.LC1
+	.word	-252645135
+	.word	1321528399
+	.word	1430
+	.word	1432
+	.word	1428
 	.size	clearDialogue, .-clearDialogue
 	.align	2
 	.global	getCharacterPos
@@ -322,100 +597,100 @@ getCharacterPos:
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	@ link register save eliminated.
-	ldr	r2, .L47
+	ldr	r2, .L70
 	sub	r3, r0, #32
 	cmp	r3, #58
-	bhi	.L37
+	bhi	.L60
 	ldrb	r3, [r2, r3]
 	add	pc, pc, r3, lsl #2
-.Lrtx40:
+.Lrtx63:
 	nop
 	.section	.rodata
-.L40:
-	.byte	(.L45-.Lrtx40-4)/4
-	.byte	(.L44-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L46-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L42-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L41-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L37-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
-	.byte	(.L39-.Lrtx40-4)/4
+.L63:
+	.byte	(.L68-.Lrtx63-4)/4
+	.byte	(.L67-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L69-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L65-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L64-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L60-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
+	.byte	(.L62-.Lrtx63-4)/4
 	.text
 	.p2align 2
-.L46:
+.L69:
 	mov	r0, #37
-.L37:
+.L60:
 	bx	lr
-.L39:
+.L62:
 	sub	r0, r0, #65
 	bx	lr
-.L41:
+.L64:
 	sub	r0, r0, #22
 	bx	lr
-.L42:
+.L65:
 	mov	r0, #38
 	bx	lr
-.L45:
+.L68:
 	mov	r0, #39
 	bx	lr
-.L44:
+.L67:
 	mov	r0, #36
 	bx	lr
-.L48:
+.L71:
 	.align	2
-.L47:
-	.word	.L40
+.L70:
+	.word	.L63
 	.size	getCharacterPos, .-getCharacterPos
 	.global	__aeabi_idivmod
 	.ident	"GCC: (devkitARM) 15.2.0"

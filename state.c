@@ -66,12 +66,15 @@ int scoreDelay = 0;
 int immunityDelay = 0;
 int bgShiftDelay = 0;
 int bg1hOff = 0;
+int textDelay = 0;
 
 // Menu Management
 int dialogueCount = 0;
 int dialogueMax = 0;
 int buttonActive = 0;
 int buttonPos = 0;
+int charIndex = 0;
+int showingDialogue = 0;
 const char* const* currentDialogueList;
 const int* currentDialogueSizes;
 const char* const* currentButtonOptions;
@@ -452,6 +455,9 @@ void initMenu(void) {
     dialogueMax = 0;
     buttonActive = 0;
     buttonPos = 0;
+    textDelay = 0;
+    charIndex = 0;
+    showingDialogue = 1;
 
     DMANow(3, menuPal, BG_PALETTE, menuPalLen / 2);
     DMANow(3, menuTiles, CHARBLOCK + 2, menuTilesLen / 2);
@@ -489,9 +495,6 @@ void initMenu(void) {
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
     REG_BG0HOFF = 0;
     REG_BG0VOFF = 0;
-    
-    drawDialogue(2, 2, currentDialogueList[0], 17, currentDialogueSizes[0], menuMap);
-    dialogueCount++;
 
     waitForVBlank();
 
@@ -499,6 +502,26 @@ void initMenu(void) {
 }
 
 void doMenu(void) {
+    if (textDelay >= 2) {
+        textDelay = 0;
+
+        if (charIndex < currentDialogueSizes[dialogueCount] && showingDialogue && dialogueCount <= dialogueMax) {
+            drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], menuMap, charIndex);
+            charIndex++;
+        }
+
+        if (charIndex >= currentDialogueSizes[dialogueCount]) {
+            charIndex = 0;
+            showingDialogue = 0;
+            dialogueCount++;
+
+            if (dialogueCount >= dialogueMax && buttonActive != 0) {
+                drawDialogue(5, 16, currentButtonOptions[0], 12, currentOptionSizes[0], menuMap, -1);
+                drawDialogue(19, 16, currentButtonOptions[1], 12, currentOptionSizes[1], menuMap, -1);
+            }
+        }
+    }
+
     if (BUTTON_PRESSED(BUTTON_RIGHT)) {
         if (dialogueCount >= dialogueMax && buttonActive != 0) {
             if (buttonPos == 0) buttonPos++;
@@ -514,14 +537,9 @@ void doMenu(void) {
     if (BUTTON_PRESSED(BUTTON_START)) {
 
         if (dialogueCount < dialogueMax) {
+            if (showingDialogue) return;
             clearDialogue();
-            drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], menuMap);
-            dialogueCount++;
-
-            if (dialogueCount >= dialogueMax && buttonActive != 0) {
-                drawDialogue(5, 16, currentButtonOptions[0], 12, currentOptionSizes[0], menuMap);
-                drawDialogue(19, 16, currentButtonOptions[1], 12, currentOptionSizes[1], menuMap);
-            }
+            showingDialogue = 1;
             
             return; 
         }
@@ -556,6 +574,8 @@ void doMenu(void) {
     if (dialogueCount >= dialogueMax && buttonActive != 0) {
         drawButton(32 + (buttonPos * 112), 116);
     }
+
+    textDelay++;
 
     waitForVBlank();
 

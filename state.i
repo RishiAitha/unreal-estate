@@ -56,6 +56,7 @@ extern int bgShiftDelay;
 extern int bg1hOff;
 extern int immunityActive;
 extern int immunityColor;
+extern int textDelay;
 
 extern int dialogueNum;
 
@@ -180,7 +181,7 @@ extern Sprite enemies[4];
 
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
-void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map);
+void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map, int index);
 void clearDialogue();
 
 int getCharacterPos(char c);
@@ -646,12 +647,15 @@ int scoreDelay = 0;
 int immunityDelay = 0;
 int bgShiftDelay = 0;
 int bg1hOff = 0;
+int textDelay = 0;
 
 
 int dialogueCount = 0;
 int dialogueMax = 0;
 int buttonActive = 0;
 int buttonPos = 0;
+int charIndex = 0;
+int showingDialogue = 0;
 const char* const* currentDialogueList;
 const int* currentDialogueSizes;
 const char* const* currentButtonOptions;
@@ -1032,6 +1036,9 @@ void initMenu(void) {
     dialogueMax = 0;
     buttonActive = 0;
     buttonPos = 0;
+    textDelay = 0;
+    charIndex = 0;
+    showingDialogue = 1;
 
     DMANow(3, menuPal, ((unsigned short *)0x5000000), 512 / 2);
     DMANow(3, menuTiles, ((CB*) 0x6000000) + 2, 1440 / 2);
@@ -1070,15 +1077,32 @@ void initMenu(void) {
     (*(volatile unsigned short*) 0x04000010) = 0;
     (*(volatile unsigned short*) 0x04000012) = 0;
 
-    drawDialogue(2, 2, currentDialogueList[0], 17, currentDialogueSizes[0], menuMap);
-    dialogueCount++;
-
     waitForVBlank();
 
     DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
 void doMenu(void) {
+    if (textDelay >= 2) {
+        textDelay = 0;
+
+        if (charIndex < currentDialogueSizes[dialogueCount] && showingDialogue && dialogueCount <= dialogueMax) {
+            drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], menuMap, charIndex);
+            charIndex++;
+        }
+
+        if (charIndex >= currentDialogueSizes[dialogueCount]) {
+            charIndex = 0;
+            showingDialogue = 0;
+            dialogueCount++;
+
+            if (dialogueCount >= dialogueMax && buttonActive != 0) {
+                drawDialogue(5, 16, currentButtonOptions[0], 12, currentOptionSizes[0], menuMap, -1);
+                drawDialogue(19, 16, currentButtonOptions[1], 12, currentOptionSizes[1], menuMap, -1);
+            }
+        }
+    }
+
     if ((!(~(oldButtons) & ((1<<4))) && (~(buttons) & ((1<<4))))) {
         if (dialogueCount >= dialogueMax && buttonActive != 0) {
             if (buttonPos == 0) buttonPos++;
@@ -1094,14 +1118,9 @@ void doMenu(void) {
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
 
         if (dialogueCount < dialogueMax) {
+            if (showingDialogue) return;
             clearDialogue();
-            drawDialogue(2, 2, currentDialogueList[dialogueCount], 17, currentDialogueSizes[dialogueCount], menuMap);
-            dialogueCount++;
-
-            if (dialogueCount >= dialogueMax && buttonActive != 0) {
-                drawDialogue(5, 16, currentButtonOptions[0], 12, currentOptionSizes[0], menuMap);
-                drawDialogue(19, 16, currentButtonOptions[1], 12, currentOptionSizes[1], menuMap);
-            }
+            showingDialogue = 1;
 
             return;
         }
@@ -1136,6 +1155,8 @@ void doMenu(void) {
     if (dialogueCount >= dialogueMax && buttonActive != 0) {
         drawButton(32 + (buttonPos * 112), 116);
     }
+
+    textDelay++;
 
     waitForVBlank();
 

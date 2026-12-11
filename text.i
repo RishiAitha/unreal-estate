@@ -7,7 +7,7 @@
 
 
 void drawNumberSprites(int x, int y, int num, int oamIndex, int space);
-void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map);
+void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map, int index);
 void clearDialogue();
 
 int getCharacterPos(char c);
@@ -366,12 +366,25 @@ void drawNumberSprites(int x, int y, int num, int oamIndex, int space) {
     }
 }
 
-void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map) {
-    for (int i = 0; i < size; i++) {
-        char curr = c[i];
+void drawDialogue(int x, int y, char* c, int width, int size, const unsigned short* map, int index) {
+    if (index == -1) {
+        for (int i = 0; i < size; i++) {
+            char curr = c[i];
+            int pos = getCharacterPos(curr);
+            int newX = x + (i % width);
+            int newY = y + (i / width);
+            int charX = pos % 13;
+            int charY = 20 + (pos / 13);
+            if (curr == ' ') {
+                charY = 19;
+            }
+            ((SB*) 0x6000000)->tilemap[((newY) * (32) + (newX))] = map[((charY) * (32) + (charX))];
+        }
+    } else {
+        char curr = c[index];
         int pos = getCharacterPos(curr);
-        int newX = x + (i % width);
-        int newY = y + (i / width);
+        int newX = x + (index % width);
+        int newY = y + (index / width);
         int charX = pos % 13;
         int charY = 20 + (pos / 13);
         if (curr == ' ') {
@@ -382,7 +395,7 @@ void drawDialogue(int x, int y, char* c, int width, int size, const unsigned sho
 }
 
 void clearDialogue() {
-    drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, menuMap);
+    drawDialogue(2, 2, "                                                                                                                                                                                           ", 17, 187, menuMap, -1);
 }
 
 int getCharacterPos(char c) {
