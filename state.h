@@ -39,7 +39,7 @@ void playSFX(int type);
 extern State game_states[6];
 extern State current_state;
 
-#define LEVEL_TIMER 60
+#define LEVEL_TIMER 5
 #define MAX_MULT 100
 
 extern int timer;

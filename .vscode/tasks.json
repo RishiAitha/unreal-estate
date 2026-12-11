@@ -42,7 +42,7 @@
         {
             "label": "build",
             "type": "shell",
-            "command": "docker run --rm -it -v \"${PWD}:/gba\" aaaronic/gba-compiler:1.4 clean && docker run --rm -it -v \"${PWD}:/gba\" aaaronic/gba-compiler:1.4",
+            "command": "docker run --rm -it -v \"${PWD}:/gba\" aaaronic/gba-compiler:1.4",
             "problemMatcher": []
         },
         {

@@ -38,6 +38,8 @@
 #include "wrongEffect.h"
 #include "sound.h"
 
+#include "save.h"
+
 #define PAUSE_OAMINDEX 0
 
 // State Management
@@ -107,6 +109,11 @@ int sfxStartTime = 0;
 int sfxTimerInterval = 0;
 int currentSfxLength = 0;
 const signed char* currentSfxData;
+
+// Save Management
+DEFINE_SAVEDATA(Save)
+
+SaveData_Save save;
 
 void playSFX(int type) {
     int oldIme = REG_IME;
@@ -202,6 +209,16 @@ void driveStates(void) {
 }
 
 void initStart(void) {
+    save = load_Save_from_ram();
+
+    if (save.hasData) {
+        highScore = save.data.highScore;
+    } else {
+        Save newSave = {0};
+        save.data = newSave;
+        save_Save_to_ram(&newSave);
+    }
+
     REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | BG_ENABLE(2) | SPRITE_ENABLE;
 
     REG_SOUNDCNT_L = 0;
@@ -542,7 +559,12 @@ void doGame(void) {
             current_progress = MENU2;
         } else {
             current_progress = ENDING;
-            highScore = score;
+            if (score > highScore) {
+                highScore = score;
+                Save newSave = {highScore};
+                save.data = newSave;
+                save_Save_to_ram(&newSave);
+            }
         }
         playMusic();
         return;
@@ -699,7 +721,7 @@ void doMenu(void) {
             }
             current_progress = LEVEL2;
         } else if (current_progress == MENU2) {
-            if (buttonPos = 0) {
+            if (buttonPos == 0) {
                 multBoost = 1;
             } else {
                 shield = 1;
