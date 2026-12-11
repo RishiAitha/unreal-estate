@@ -85,7 +85,6 @@ void driveStates(void) {
 }
 
 void initStart(void) {
-    mgba_printf("%d, %d, %d, %d", 'A', 'Z', '0', '9'); // 65, 90, 48, 57
     REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
 
     DMANow(3, startBGPal, BG_PALETTE, startBGPalLen / 2);
@@ -117,7 +116,7 @@ void doStart(void) {
         current_state = game_states[1];
     }
 
-    if (bgShiftDelay == SECOND_FRAMES * 20) {
+    if (bgShiftDelay == SECOND_FRAMES * 40) {
         bg1hOff += 1;
         bgShiftDelay = 0;
     }
@@ -444,7 +443,7 @@ void doMenu(void) {
                 drawDialogue(19, 16, currentButtonOptions[1], 12, currentOptionSizes[1], openingMap);
             }
             
-            return;
+            return; 
         }
 
         if (buttonActive != 0) {

@@ -22,15 +22,15 @@
 startBGPal:
 	.short	0
 	.short	32767
+	.short	18991
 	.short	16877
-	.short	14763
+	.short	5297
+	.short	4239
+	.short	19295
+	.short	17181
+	.short	573
 	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
-	.short	0
+	.short	32
 	.short	0
 	.short	0
 	.short	0

@@ -39,7 +39,7 @@ doStart:
 	stmeq	lr, {r0, r1, r2, r3}
 .L3:
 	ldmib	ip, {r2, r3}
-	cmp	r2, #1200
+	cmp	r2, #2400
 	moveq	r2, #1
 	addeq	r3, r3, r2
 	streq	r3, [ip, #8]
@@ -147,7 +147,7 @@ initStart:
 	mov	lr, pc
 	bx	r4
 	mov	ip, #8
-	mov	r3, #288
+	mov	r3, #848
 	strh	ip, [r5, #8]	@ movhi
 	mov	r0, #3
 	ldr	r2, .L25+32

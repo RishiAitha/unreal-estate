@@ -397,7 +397,7 @@ extern const unsigned short startBGPal[256];
 # 8 "state.c" 2
 # 1 "startBG1.h" 1
 # 22 "startBG1.h"
-extern const unsigned short startBG1Tiles[288];
+extern const unsigned short startBG1Tiles[848];
 
 
 extern const unsigned short startBG1Map[1024];
@@ -662,7 +662,7 @@ void initStart(void) {
     DMANow(3, startBGMap, ((SB*) 0x6000000), 2048 / 2);
     (*(volatile unsigned short*) 0x4000008) = ((2) << 2) | ((0) << 8) | (0 << 14);
 
-    DMANow(3, startBG1Tiles, ((CB*) 0x6000000) + 3, 576 / 2);
+    DMANow(3, startBG1Tiles, ((CB*) 0x6000000) + 3, 1696 / 2);
     DMANow(3, startBG1Map, ((SB*) 0x6000000) + 1, 2048 / 2);
     (*(volatile unsigned short*) 0x400000A) = ((3) << 2) | ((1) << 8) | (0 << 14);
 
@@ -686,7 +686,7 @@ void doStart(void) {
         current_state = game_states[1];
     }
 
-    if (bgShiftDelay == 60 * 20) {
+    if (bgShiftDelay == 60 * 40) {
         bg1hOff += 1;
         bgShiftDelay = 0;
     }
