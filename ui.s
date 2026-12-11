@@ -152,7 +152,7 @@ drawUI:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	push	{r4, r5, r6, r7, r8, lr}
+	push	{r4, r5, r6, r7, lr}
 	mov	r7, #792
 	ldr	r1, .L18
 	ldr	r3, .L18+4
@@ -161,16 +161,17 @@ drawUI:
 	add	r4, r1, #144
 .L11:
 	ldrb	r0, [r1, #44]	@ zero_extendqisi2
-	ldrb	lr, [r1, #4]	@ zero_extendqisi2
+	ldrb	ip, [r1, #4]	@ zero_extendqisi2
 	ldr	r2, [r1], #48
 	and	r2, r2, r6
-	add	ip, r3, r0, lsl #3
-	orr	r2, r2, r5
+	add	lr, r3, r0, lsl #3
+	orr	ip, ip, #4096
 	lsl	r0, r0, #3
+	orr	r2, r2, r5
 	cmp	r4, r1
-	strh	lr, [r3, r0]	@ movhi
-	strh	r2, [ip, #2]	@ movhi
-	strh	r7, [ip, #4]	@ movhi
+	strh	ip, [r3, r0]	@ movhi
+	strh	r2, [lr, #2]	@ movhi
+	strh	r7, [lr, #4]	@ movhi
 	bne	.L11
 	mov	r2, #408
 	ldr	ip, .L18+16
@@ -187,7 +188,7 @@ drawUI:
 	and	r1, r1, r7
 	lsr	r2, r2, #16
 	lsl	r0, r0, #3
-	orr	lr, lr, #16384
+	orr	lr, lr, #20480
 	orr	r1, r1, r6
 	cmp	r2, #792
 	strh	lr, [r3, r0]	@ movhi
@@ -195,39 +196,38 @@ drawUI:
 	bne	.L12
 	mov	r2, #712
 	ldr	ip, .L18+20
-	ldr	r7, .L18+24
-	ldr	r6, .L18+8
-	ldr	r5, .L18+12
+	ldr	r7, .L18+8
+	ldr	r6, .L18+12
 .L13:
 	ldrb	r0, [ip, #44]	@ zero_extendqisi2
 	ldrb	lr, [ip, #4]	@ zero_extendqisi2
 	add	r4, r3, r0, lsl #3
 	ldr	r1, [ip], #48
-	add	r8, r2, #4
+	add	r5, r2, #4
 	strh	r2, [r4, #4]	@ movhi
-	lsl	r2, r8, #16
-	and	r1, r1, r6
+	lsl	r2, r5, #16
+	and	r1, r1, r7
 	lsr	r2, r2, #16
 	lsl	r0, r0, #3
-	orr	lr, lr, r7
-	orr	r1, r1, r5
+	orr	lr, lr, #36864
+	orr	r1, r1, r6
 	cmp	r2, #724
 	strh	lr, [r3, r0]	@ movhi
 	strh	r1, [r4, #2]	@ movhi
 	bne	.L13
-	mov	r0, #16384
+	mov	r0, #20480
 	mov	r1, #280
 	mov	r2, #468
-	ldr	ip, .L18+28
+	ldr	ip, .L18+24
 	strh	ip, [r3, #90]	@ movhi
-	ldr	ip, .L18+32
+	ldr	ip, .L18+28
 	strh	ip, [r3, #8]	@ movhi
-	ldr	ip, .L18+36
+	ldr	ip, .L18+32
 	strh	r0, [r3, #88]	@ movhi
 	strh	ip, [r3, #10]	@ movhi
 	strh	r1, [r3, #92]	@ movhi
 	strh	r2, [r3, #12]	@ movhi
-	pop	{r4, r5, r6, r7, r8, lr}
+	pop	{r4, r5, r6, r7, lr}
 	bx	lr
 .L19:
 	.align	2
@@ -238,9 +238,8 @@ drawUI:
 	.word	-16384
 	.word	.LANCHOR0+144
 	.word	.LANCHOR0+288
-	.word	-32768
 	.word	-16192
-	.word	-32720
+	.word	-28624
 	.word	-16173
 	.size	drawUI, .-drawUI
 	.align	2
@@ -269,7 +268,7 @@ drawGuessFeedback:
 	.align	2
 .L23:
 	.word	shadowOAM
-	.word	16479
+	.word	20575
 	.word	-32557
 	.size	drawGuessFeedback, .-drawGuessFeedback
 	.align	2
@@ -289,7 +288,7 @@ drawButton:
 	mvn	r0, r0, lsr #18
 	ldr	r3, .L26
 	and	r1, r1, #255
-	orr	r1, r1, #16384
+	orr	r1, r1, #20480
 	strh	r1, [r3, #8]	@ movhi
 	strh	r2, [r3, #12]	@ movhi
 	strh	r0, [r3, #10]	@ movhi

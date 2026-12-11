@@ -362,6 +362,7 @@ extern State current_state;
 
 
 
+
 extern int timer;
 extern int score;
 extern int multiplier;
@@ -379,6 +380,11 @@ extern int bg2hOff;
 extern int immunityActive;
 extern int immunityColor;
 extern int textDelay;
+extern int transitionDelay;
+extern int inTransition;
+extern int transitionOption;
+extern int entryDelay;
+extern int inEntry;
 
 extern int dialogueNum;
 

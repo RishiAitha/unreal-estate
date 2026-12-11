@@ -381,31 +381,32 @@ drawPlayer:
 	@ Function supports interworking.
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
-	ldr	r1, .L60
-	ldr	r0, .L60+4
-	ldr	ip, .L60+8
+	ldr	r0, .L60
+	ldr	r1, .L60+4
 	str	lr, [sp, #-4]!
+	ldr	r3, [r0]
+	ldr	lr, [r1]
+	ldr	ip, .L60+8
+	ldr	r1, [r0, #4]
 	ldr	ip, [ip]
-	ldr	lr, [r0]
-	ldr	r0, [r1, #4]
-	ldr	r3, [r1]
-	sub	r0, r0, ip
-	ldr	ip, .L60+12
 	sub	r3, r3, lr
-	and	r0, r0, #255
-	ldrb	r2, [r1, #28]	@ zero_extendqisi2
-	strh	r0, [ip]	@ movhi
 	lsl	r3, r3, #23
-	add	r0, r1, #32
-	ldm	r0, {r0, r1}
+	sub	r1, r1, ip
 	lsr	r3, r3, #23
+	ldr	ip, .L60+12
+	ldrb	r2, [r0, #28]	@ zero_extendqisi2
 	orr	r3, r3, #16384
-	sub	r2, r2, #1
 	strh	r3, [ip, #2]	@ movhi
-	add	r2, r2, r0, lsl #2
-	ldr	r3, .L60+16
-	add	r2, r2, r1, lsl #5
-	and	r3, r3, r2, lsl #1
+	and	r1, r1, #255
+	ldr	r3, [r0, #32]
+	orr	r1, r1, #4096
+	ldr	r0, [r0, #36]
+	sub	r2, r2, #1
+	strh	r1, [ip]	@ movhi
+	add	r3, r2, r3, lsl #2
+	ldr	r1, .L60+16
+	add	r3, r3, r0, lsl #5
+	and	r3, r1, r3, lsl #1
 	orr	r3, r3, #4096
 	strh	r3, [ip, #4]	@ movhi
 	ldr	lr, [sp], #4

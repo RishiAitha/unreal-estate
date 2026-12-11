@@ -466,20 +466,21 @@ drawEnemies:
 	cmp	r8, #0
 	bne	.L73
 	ldr	r1, [r2, #4]
-	sub	r9, r1, r5
+	sub	r8, r1, r5
 	sub	r1, r1, r7
 	cmp	r1, #159
-	movle	r8, #0
-	movgt	r8, #1
+	movle	r9, #0
+	movgt	r9, #1
 	ldr	r10, [r2, #20]
 	add	r1, r1, r10
 	cmp	r1, #0
-	orrle	r8, r8, #1
+	orrle	r9, r9, #1
 	sub	r3, r3, r4
 	lsl	r3, r3, #23
+	and	r8, r8, #255
 	lsr	r3, r3, #23
-	cmp	r8, #0
-	and	r9, r9, #255
+	cmp	r9, #0
+	orr	r8, r8, #4096
 	orr	r3, r3, #16384
 	bne	.L73
 	strh	r3, [ip, #186]	@ movhi
@@ -487,7 +488,7 @@ drawEnemies:
 	add	r3, r3, #7
 	lsl	r3, r3, #1
 	orr	r3, r3, #20480
-	strh	r9, [ip, #184]	@ movhi
+	strh	r8, [ip, #184]	@ movhi
 	strh	r3, [ip, #188]	@ movhi
 .L75:
 	add	ip, ip, #8

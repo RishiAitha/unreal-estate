@@ -58,6 +58,9 @@
 #### Extra Credit Considerations
 - I'll just write anything relatively complicated here, as the suggestions are relatively open:
     - I use several 512x512 backgrounds for the levels
+    - I save the high score to the gamepak and load it again so it can be compared between sessions
+    - I use mosaic screen transitions between every scene to make things visually nicer
+        - This was the last thing i've added, so the code is quite repetitive and sloppy, but it works
     - I use EVERY single available sprite to generate a full city of houses and other elements
         - This randomization is relatively complicated and took quite a decent bit of effort (again, not sure what exactly is needed)
     - Sprites for reference:
@@ -72,7 +75,6 @@
         - Sidebar Panels - 20 to 22
         - Enemies - 23 to 26
         - Houses - 27 to 128
-    - I save the high score to the gamepak and load it again so it can be compared between sessions
 
 #### Bugs
 - There aren't any as far as I'm aware!

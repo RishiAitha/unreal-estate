@@ -81,6 +81,12 @@ int bg1hOff = 0;
 int bg2hOff = 0;
 int textDelay = 0;
 
+int transitionDelay = 0;
+int inTransition = 0;
+int transitionOption = 0;
+int entryDelay;
+int inEntry;
+
 // Menu Management
 int dialogueCount = 0;
 int dialogueMax = 0;
@@ -242,6 +248,16 @@ void initStart(void) {
 
     DMANow(3, spritesheetPal, SPRITE_PAL, spritesheetPalLen / 2);
     DMANow(3, spritesheetTiles, CHARBLOCK + 4, spritesheetTilesLen / 2);
+
+    transitionDelay = 0;
+    inTransition = 0;
+    transitionOption = 0;
+    entryDelay = TRANSITION_FRAMES;
+    inEntry = 1;
+    REG_BG0CNT |= (1 << 6);
+    REG_BG1CNT |= (1 << 6);
+    REG_BG2CNT |= (1 << 6);
+    REG_MOSAIC = 15 | (15 << 4) | (15 << 8) | (15 << 12);
     
     hideSprites();
 
@@ -251,15 +267,57 @@ void initStart(void) {
 }
 
 void doStart(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == TRANSITION_FRAMES) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                fromPause = 0;
+                current_state = game_states[4];
+            } else {
+                current_state.initialized = 0;
+                current_state = game_states[1];
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if (BUTTON_PRESSED(BUTTON_START)) {
-        current_state.initialized = 0;
-        fromPause = 0;
-        current_state = game_states[4];
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            REG_BG0CNT |= (1 << 6);
+            REG_BG1CNT |= (1 << 6);
+            REG_BG2CNT |= (1 << 6);
+        }
     }
 
     if (BUTTON_PRESSED(BUTTON_SELECT)) {
-        current_state.initialized = 0;
-        current_state = game_states[1];
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 2;
+            REG_BG0CNT |= (1 << 6);
+            REG_BG1CNT |= (1 << 6);
+            REG_BG2CNT |= (1 << 6);
+        }
     }
 
     if (bgShiftDelay == SECOND_FRAMES * 40) {
@@ -299,9 +357,17 @@ void initInstructions(void) {
     REG_BG0HOFF = 0;
     REG_BG0VOFF = 0;
 
-    shadowOAM[1].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(107);
+    shadowOAM[1].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(107) | ATTR0_MOSAIC;
     shadowOAM[1].attr1 = ATTR1_SMALL | ATTR1_X(214);
     shadowOAM[1].attr2 = ATTR2_TILEID(16, 0) | ATTR2_PALROW(5);
+
+    transitionDelay = 0;
+    inTransition = 0;
+    transitionOption = 0;
+    entryDelay = TRANSITION_FRAMES;
+    inEntry = 1;
+    REG_BG0CNT |= (1 << 6);
+    REG_MOSAIC = 15 | (15 << 4) | (15 << 8) | (15 << 12);
 
     waitForVBlank();
 
@@ -309,15 +375,53 @@ void initInstructions(void) {
 }
 
 void doInstructions(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+    
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == TRANSITION_FRAMES) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                fromPause = 0;
+                current_state = game_states[4];
+            } else {
+                current_state.initialized = 0;
+                current_state = game_states[0];
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if (BUTTON_PRESSED(BUTTON_START)) {
-        current_state.initialized = 0;
-        fromPause = 0;
-        current_state = game_states[4];
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            REG_BG0CNT |= (1 << 6);
+        }
     }
 
     if (BUTTON_PRESSED(BUTTON_SELECT)) {
-        current_state.initialized = 0;
-        current_state = game_states[0];
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 2;
+            REG_BG0CNT |= (1 << 6);
+        }
     }
 }
 
@@ -353,8 +457,6 @@ void initGame(void) {
 
     REG_DISPCTL = MODE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
     REG_BG1CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
-    REG_BG1HOFF = hOff;
-    REG_BG1VOFF = vOff;
 
     cheatActive = 0;
 
@@ -375,6 +477,15 @@ void initGame(void) {
         timerDelay = 0;
         immunityDelay = 0;
 
+        transitionDelay = 0;
+        inTransition = 0;
+        transitionOption = 0;
+        entryDelay = TRANSITION_FRAMES;
+        inEntry = 1;
+        REG_BG0CNT |= (1 << 6);
+        REG_BG1CNT |= (1 << 6);
+        REG_MOSAIC = 15 | (15 << 4) | (15 << 8) | (15 << 12);
+
         initializePlayer();
 
         if (current_progress == LEVEL1) {
@@ -393,9 +504,82 @@ void initGame(void) {
 
         drawGuessFeedback(0);
     }
+
+    // draw everything once for screen transition
+    drawPlayer();
+    if (current_progress == LEVEL1) {
+        drawEnemies(2);
+        drawHouses(2);
+        drawCorrectHouse(2);
+    } else if (current_progress == LEVEL2) {
+        drawEnemies(3);
+        drawHouses(3);
+        drawCorrectHouse(3);
+    } else {
+        drawEnemies(4);
+        drawHouses(4);
+        drawCorrectHouse(4);
+    }
+    drawUI();
+    drawNumberSprites(196, 16, score, 6, 5);
+
+    waitForVBlank();
+
+    REG_BG1HOFF = hOff;
+    REG_BG1VOFF = vOff;
+
+    DMANow(3, shadowOAM, OAM, 128 * 4);
 }
 
 void doGame(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == TRANSITION_FRAMES) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                current_state = game_states[4];
+                hOff = 0;
+                vOff = 0;
+                REG_BG1HOFF = hOff;
+                REG_BG1VOFF = vOff;
+                hideSprites();
+                if (current_progress == LEVEL1) {
+                    current_progress = MENU1;
+                } else if (current_progress == LEVEL2) {
+                    current_progress = MENU2;
+                } else {
+                    current_progress = ENDING;
+                    if (score > highScore) {
+                        highScore = score;
+                        Save newSave = {highScore};
+                        save.data = newSave;
+                        save_Save_to_ram(&newSave);
+                    }
+                }
+                playMusic();
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if (BUTTON_PRESSED(BUTTON_SELECT)) {
         current_state.initialized = 0;
         current_state = game_states[3];
@@ -548,28 +732,12 @@ void doGame(void) {
     }
 
     if (timer < 0) {
-        current_state.initialized = 0;
-        current_state = game_states[4];
-        hOff = 0;
-        vOff = 0;
-        REG_BG1HOFF = hOff;
-        REG_BG1VOFF = vOff;
-        hideSprites();
-        if (current_progress == LEVEL1) {
-            current_progress = MENU1;
-        } else if (current_progress == LEVEL2) {
-            current_progress = MENU2;
-        } else {
-            current_progress = ENDING;
-            if (score > highScore) {
-                highScore = score;
-                Save newSave = {highScore};
-                save.data = newSave;
-                save_Save_to_ram(&newSave);
-            }
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            REG_BG0CNT |= (1 << 6);
+            REG_BG1CNT |= (1 << 6);
         }
-        playMusic();
-        return;
     }
 
     playerDelay = (playerDelay + 1) % 2;
@@ -665,12 +833,54 @@ void initMenu(void) {
     REG_BG0HOFF = 0;
     REG_BG0VOFF = 0;
 
+    transitionDelay = 0;
+    inTransition = 0;
+    transitionOption = 0;
+    entryDelay = TRANSITION_FRAMES;
+    inEntry = 1;
+    REG_BG0CNT |= (1 << 6);
+    REG_MOSAIC = 15 | (15 << 4) | (15 << 8) | (15 << 12);
+
     waitForVBlank();
 
     DMANow(3, shadowOAM, OAM, 128 * 4);
 }
 
 void doMenu(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == TRANSITION_FRAMES) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                fromPause = 0;
+                current_state = game_states[2];
+            } else {
+                current_state.initialized = 0;
+                fromPause = 0;
+                current_state = game_states[5];
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if (textDelay >= 2) {
         textDelay = 0;
 
@@ -705,6 +915,8 @@ void doMenu(void) {
 
     if (BUTTON_PRESSED(BUTTON_START)) {
 
+        if (inTransition) return;
+
         if (dialogueCount < dialogueMax) {
             if (showingDialogue) return;
             clearDialogue();
@@ -730,14 +942,19 @@ void doMenu(void) {
             }
             current_progress = LEVEL3;
         } else {
-            current_state.initialized = 0;
-            fromPause = 0;
-            current_state = game_states[5];
+            if (!inTransition) {
+                inTransition = 1;
+                transitionOption = 2;
+                REG_BG0CNT |= (1 << 6);
+            }
             return;
         }
-        current_state.initialized = 0;
-        fromPause = 0;
-        current_state = game_states[2];
+
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            REG_BG0CNT |= (1 << 6);
+        }
     }
 
     if (dialogueCount >= dialogueMax && buttonActive != 0) {
@@ -767,6 +984,14 @@ void initWin(void) {
     REG_BG0HOFF = 0;
     REG_BG0VOFF = 0;
 
+    transitionDelay = 0;
+    inTransition = 0;
+    transitionOption = 0;
+    entryDelay = TRANSITION_FRAMES;
+    inEntry = 1;
+    REG_BG0CNT |= (1 << 6);
+    REG_MOSAIC = 15 | (15 << 4) | (15 << 8) | (15 << 12);
+
     SPRITE_PAL[2] = SPRITE_PAL[0];
 
     drawNumberSprites(92, 88, highScore, 0, 5);
@@ -777,14 +1002,46 @@ void initWin(void) {
 }
 
 void doWin(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / TRANSITION_FRAMES;
+        REG_MOSAIC = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == TRANSITION_FRAMES) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                current_state = game_states[0];
+                current_progress = OPENING;
+                score = 0;
+                scoreBoost = 0;
+                jeapordy = 0;
+                multBoost = 0;
+                shield = 0;
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if (BUTTON_PRESSED(BUTTON_START)) {
-        current_state.initialized = 0;
-        current_state = game_states[0];
-        current_progress = OPENING;
-        score = 0;
-        scoreBoost = 0;
-        jeapordy = 0;
-        multBoost = 0;
-        shield = 0;
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            REG_BG0CNT |= (1 << 6);
+        }
     }
 }

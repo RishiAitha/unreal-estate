@@ -41,6 +41,7 @@ extern State current_state;
 
 #define LEVEL_TIMER 60
 #define MAX_MULT 100
+#define TRANSITION_FRAMES 30
 
 extern int timer;
 extern int score;
@@ -59,6 +60,11 @@ extern int bg2hOff;
 extern int immunityActive;
 extern int immunityColor;
 extern int textDelay;
+extern int transitionDelay;
+extern int inTransition;
+extern int transitionOption;
+extern int entryDelay;
+extern int inEntry;
 
 extern int dialogueNum;
 

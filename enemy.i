@@ -1043,6 +1043,7 @@ extern State current_state;
 
 
 
+
 extern int timer;
 extern int score;
 extern int multiplier;
@@ -1060,6 +1061,11 @@ extern int bg2hOff;
 extern int immunityActive;
 extern int immunityColor;
 extern int textDelay;
+extern int transitionDelay;
+extern int inTransition;
+extern int transitionOption;
+extern int entryDelay;
+extern int inEntry;
 
 extern int dialogueNum;
 
@@ -1205,7 +1211,7 @@ void drawEnemies(int count) {
             continue;
         }
 
-        shadowOAM[23 + i].attr0 = (0<<13) | (0<<14) | ((enemies[i].y - vOff) & 0xFF);
+        shadowOAM[23 + i].attr0 = (0<<13) | (0<<14) | ((enemies[i].y - vOff) & 0xFF) | (1<<12);
         shadowOAM[23 + i].attr1 = (1<<14) | ((enemies[i].x - hOff) & 0x1FF);
         shadowOAM[23 + i].attr2 = ((((0) * (32) + (16 + (2 * (enemies[i].direction - 1))))) & 0x3FF) | (((5) & 0xF) <<12);
     }

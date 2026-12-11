@@ -62,10 +62,11 @@ drawNumberSprites:
 	lsr	r0, r0, #16
 	ldr	r2, .L14+8
 	add	r5, r0, r5, lsl #3
+	and	lr, r9, #255
 	lsl	r5, r5, #16
 	ldr	r7, .L14+12
 	ldr	r6, .L14+16
-	and	lr, r9, #255
+	orr	lr, lr, #4096
 	add	r3, r2, r10, lsl #3
 	sub	r4, r4, #4
 	lsr	r5, r5, #16
@@ -77,7 +78,7 @@ drawNumberSprites:
 	add	r2, r2, #211
 	lsr	r0, r0, #16
 	and	r2, r2, r6
-	cmp	r0, r5
+	cmp	r5, r0
 	strh	lr, [r3]	@ movhi
 	strh	r1, [r3, #2]	@ movhi
 	strh	r2, [r3, #4]	@ movhi

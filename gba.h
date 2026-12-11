@@ -154,4 +154,6 @@ void DMANow(int channel, volatile void *src, volatile void *dest, unsigned int c
 #define KEYCNT_OR  (0 << 15) // Trigger interrupt if ANY of specified buttons are pressed
 #define KEYCNT_AND (1 << 15) // Trigger interrupt only if ALL of specified buttons are pressed
 
+#define REG_MOSAIC (*(volatile unsigned short *)0x0400004C)
+
 #endif

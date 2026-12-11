@@ -47,6 +47,7 @@ extern State current_state;
 
 
 
+
 extern int timer;
 extern int score;
 extern int multiplier;
@@ -64,6 +65,11 @@ extern int bg2hOff;
 extern int immunityActive;
 extern int immunityColor;
 extern int textDelay;
+extern int transitionDelay;
+extern int inTransition;
+extern int transitionOption;
+extern int entryDelay;
+extern int inEntry;
 
 extern int dialogueNum;
 
@@ -1411,6 +1417,12 @@ int bg1hOff = 0;
 int bg2hOff = 0;
 int textDelay = 0;
 
+int transitionDelay = 0;
+int inTransition = 0;
+int transitionOption = 0;
+int entryDelay;
+int inEntry;
+
 
 int dialogueCount = 0;
 int dialogueMax = 0;
@@ -1573,6 +1585,16 @@ void initStart(void) {
     DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);
     DMANow(3, spritesheetTiles, ((CB*) 0x6000000) + 4, 32768 / 2);
 
+    transitionDelay = 0;
+    inTransition = 0;
+    transitionOption = 0;
+    entryDelay = 30;
+    inEntry = 1;
+    (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+    (*(volatile unsigned short*) 0x400000A) |= (1 << 6);
+    (*(volatile unsigned short*) 0x400000C) |= (1 << 6);
+    (*(volatile unsigned short *)0x0400004C) = 15 | (15 << 4) | (15 << 8) | (15 << 12);
+
     hideSprites();
 
     waitForVBlank();
@@ -1581,15 +1603,57 @@ void initStart(void) {
 }
 
 void doStart(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == 30) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                fromPause = 0;
+                current_state = game_states[4];
+            } else {
+                current_state.initialized = 0;
+                current_state = game_states[1];
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
-        current_state.initialized = 0;
-        fromPause = 0;
-        current_state = game_states[4];
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+            (*(volatile unsigned short*) 0x400000A) |= (1 << 6);
+            (*(volatile unsigned short*) 0x400000C) |= (1 << 6);
+        }
     }
 
     if ((!(~(oldButtons) & ((1<<2))) && (~(buttons) & ((1<<2))))) {
-        current_state.initialized = 0;
-        current_state = game_states[1];
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 2;
+            (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+            (*(volatile unsigned short*) 0x400000A) |= (1 << 6);
+            (*(volatile unsigned short*) 0x400000C) |= (1 << 6);
+        }
     }
 
     if (bgShiftDelay == 60 * 40) {
@@ -1629,9 +1693,17 @@ void initInstructions(void) {
     (*(volatile unsigned short*) 0x04000010) = 0;
     (*(volatile unsigned short*) 0x04000012) = 0;
 
-    shadowOAM[1].attr0 = (0<<13) | (0<<14) | ((107) & 0xFF);
+    shadowOAM[1].attr0 = (0<<13) | (0<<14) | ((107) & 0xFF) | (1<<12);
     shadowOAM[1].attr1 = (1<<14) | ((214) & 0x1FF);
     shadowOAM[1].attr2 = ((((0) * (32) + (16))) & 0x3FF) | (((5) & 0xF) <<12);
+
+    transitionDelay = 0;
+    inTransition = 0;
+    transitionOption = 0;
+    entryDelay = 30;
+    inEntry = 1;
+    (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+    (*(volatile unsigned short *)0x0400004C) = 15 | (15 << 4) | (15 << 8) | (15 << 12);
 
     waitForVBlank();
 
@@ -1639,15 +1711,53 @@ void initInstructions(void) {
 }
 
 void doInstructions(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == 30) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                fromPause = 0;
+                current_state = game_states[4];
+            } else {
+                current_state.initialized = 0;
+                current_state = game_states[0];
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
-        current_state.initialized = 0;
-        fromPause = 0;
-        current_state = game_states[4];
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+        }
     }
 
     if ((!(~(oldButtons) & ((1<<2))) && (~(buttons) & ((1<<2))))) {
-        current_state.initialized = 0;
-        current_state = game_states[0];
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 2;
+            (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+        }
     }
 }
 
@@ -1683,8 +1793,6 @@ void initGame(void) {
 
     (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (1 % 4))) | (1 << 12);
     (*(volatile unsigned short*) 0x400000A) = ((2) << 2) | ((0) << 8) | (3 << 14);
-    (*(volatile unsigned short*) 0x04000014) = hOff;
-    (*(volatile unsigned short*) 0x04000016) = vOff;
 
     cheatActive = 0;
 
@@ -1705,6 +1813,15 @@ void initGame(void) {
         timerDelay = 0;
         immunityDelay = 0;
 
+        transitionDelay = 0;
+        inTransition = 0;
+        transitionOption = 0;
+        entryDelay = 30;
+        inEntry = 1;
+        (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+        (*(volatile unsigned short*) 0x400000A) |= (1 << 6);
+        (*(volatile unsigned short *)0x0400004C) = 15 | (15 << 4) | (15 << 8) | (15 << 12);
+
         initializePlayer();
 
         if (current_progress == LEVEL1) {
@@ -1723,9 +1840,82 @@ void initGame(void) {
 
         drawGuessFeedback(0);
     }
+
+
+    drawPlayer();
+    if (current_progress == LEVEL1) {
+        drawEnemies(2);
+        drawHouses(2);
+        drawCorrectHouse(2);
+    } else if (current_progress == LEVEL2) {
+        drawEnemies(3);
+        drawHouses(3);
+        drawCorrectHouse(3);
+    } else {
+        drawEnemies(4);
+        drawHouses(4);
+        drawCorrectHouse(4);
+    }
+    drawUI();
+    drawNumberSprites(196, 16, score, 6, 5);
+
+    waitForVBlank();
+
+    (*(volatile unsigned short*) 0x04000014) = hOff;
+    (*(volatile unsigned short*) 0x04000016) = vOff;
+
+    DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
 void doGame(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == 30) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                current_state = game_states[4];
+                hOff = 0;
+                vOff = 0;
+                (*(volatile unsigned short*) 0x04000014) = hOff;
+                (*(volatile unsigned short*) 0x04000016) = vOff;
+                hideSprites();
+                if (current_progress == LEVEL1) {
+                    current_progress = MENU1;
+                } else if (current_progress == LEVEL2) {
+                    current_progress = MENU2;
+                } else {
+                    current_progress = ENDING;
+                    if (score > highScore) {
+                        highScore = score;
+                        Save newSave = {highScore};
+                        save.data = newSave;
+                        save_Save_to_ram(&newSave);
+                    }
+                }
+                playMusic();
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if ((!(~(oldButtons) & ((1<<2))) && (~(buttons) & ((1<<2))))) {
         current_state.initialized = 0;
         current_state = game_states[3];
@@ -1878,28 +2068,12 @@ void doGame(void) {
     }
 
     if (timer < 0) {
-        current_state.initialized = 0;
-        current_state = game_states[4];
-        hOff = 0;
-        vOff = 0;
-        (*(volatile unsigned short*) 0x04000014) = hOff;
-        (*(volatile unsigned short*) 0x04000016) = vOff;
-        hideSprites();
-        if (current_progress == LEVEL1) {
-            current_progress = MENU1;
-        } else if (current_progress == LEVEL2) {
-            current_progress = MENU2;
-        } else {
-            current_progress = ENDING;
-            if (score > highScore) {
-                highScore = score;
-                Save newSave = {highScore};
-                save.data = newSave;
-                save_Save_to_ram(&newSave);
-            }
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+            (*(volatile unsigned short*) 0x400000A) |= (1 << 6);
         }
-        playMusic();
-        return;
     }
 
     playerDelay = (playerDelay + 1) % 2;
@@ -1995,12 +2169,54 @@ void initMenu(void) {
     (*(volatile unsigned short*) 0x04000010) = 0;
     (*(volatile unsigned short*) 0x04000012) = 0;
 
+    transitionDelay = 0;
+    inTransition = 0;
+    transitionOption = 0;
+    entryDelay = 30;
+    inEntry = 1;
+    (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+    (*(volatile unsigned short *)0x0400004C) = 15 | (15 << 4) | (15 << 8) | (15 << 12);
+
     waitForVBlank();
 
     DMANow(3, shadowOAM, ((OBJ_ATTR*)(0x7000000)), 128 * 4);
 }
 
 void doMenu(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == 30) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                fromPause = 0;
+                current_state = game_states[2];
+            } else {
+                current_state.initialized = 0;
+                fromPause = 0;
+                current_state = game_states[5];
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if (textDelay >= 2) {
         textDelay = 0;
 
@@ -2035,6 +2251,8 @@ void doMenu(void) {
 
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
 
+        if (inTransition) return;
+
         if (dialogueCount < dialogueMax) {
             if (showingDialogue) return;
             clearDialogue();
@@ -2060,14 +2278,19 @@ void doMenu(void) {
             }
             current_progress = LEVEL3;
         } else {
-            current_state.initialized = 0;
-            fromPause = 0;
-            current_state = game_states[5];
+            if (!inTransition) {
+                inTransition = 1;
+                transitionOption = 2;
+                (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+            }
             return;
         }
-        current_state.initialized = 0;
-        fromPause = 0;
-        current_state = game_states[2];
+
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+        }
     }
 
     if (dialogueCount >= dialogueMax && buttonActive != 0) {
@@ -2097,6 +2320,14 @@ void initWin(void) {
     (*(volatile unsigned short*) 0x04000010) = 0;
     (*(volatile unsigned short*) 0x04000012) = 0;
 
+    transitionDelay = 0;
+    inTransition = 0;
+    transitionOption = 0;
+    entryDelay = 30;
+    inEntry = 1;
+    (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+    (*(volatile unsigned short *)0x0400004C) = 15 | (15 << 4) | (15 << 8) | (15 << 12);
+
     ((u16 *)0x5000200)[2] = ((u16 *)0x5000200)[0];
 
     drawNumberSprites(92, 88, highScore, 0, 5);
@@ -2107,14 +2338,46 @@ void initWin(void) {
 }
 
 void doWin(void) {
+    if (inEntry) {
+        entryDelay -= 1;
+        int mosaic = (entryDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (entryDelay <= 0) {
+            inEntry = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
+    if (inTransition) {
+        transitionDelay += 1;
+        int mosaic = (transitionDelay * 15) / 30;
+        (*(volatile unsigned short *)0x0400004C) = mosaic | (mosaic << 4) | (mosaic << 8) | (mosaic << 12);
+        if (transitionDelay == 30) {
+
+            if (transitionOption == 1) {
+                current_state.initialized = 0;
+                current_state = game_states[0];
+                current_progress = OPENING;
+                score = 0;
+                scoreBoost = 0;
+                jeapordy = 0;
+                multBoost = 0;
+                shield = 0;
+            }
+
+            transitionDelay = 0;
+            inTransition = 0;
+        }
+        waitForVBlank();
+        return;
+    }
+
     if ((!(~(oldButtons) & ((1<<3))) && (~(buttons) & ((1<<3))))) {
-        current_state.initialized = 0;
-        current_state = game_states[0];
-        current_progress = OPENING;
-        score = 0;
-        scoreBoost = 0;
-        jeapordy = 0;
-        multBoost = 0;
-        shield = 0;
+        if (!inTransition) {
+            inTransition = 1;
+            transitionOption = 1;
+            (*(volatile unsigned short*) 0x4000008) |= (1 << 6);
+        }
     }
 }

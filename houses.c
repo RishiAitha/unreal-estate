@@ -90,7 +90,7 @@ void drawHouses(int palRow) {
             if (hOff > component.x + component.width || vOff > component.y + component.height) {
                 shadowOAM[component.oamIndex].attr0 = ATTR0_HIDE;
             } else {
-                shadowOAM[component.oamIndex].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(component.y - vOff);
+                shadowOAM[component.oamIndex].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(component.y - vOff) | ATTR0_MOSAIC;
                 shadowOAM[component.oamIndex].attr1 = ATTR1_MEDIUM | ATTR1_X(component.x - hOff);
                 shadowOAM[component.oamIndex].attr2 = ATTR2_TILEID(houses[i].choices[j] * 4, (j * 4) + 6) | ATTR2_PALROW(palRow);
             }
@@ -109,11 +109,11 @@ void chooseCorrectHouse(void) {
 void drawCorrectHouse(int palRow) {
     int startingOAMIndex = 19;
     for (int i = 0; i < HOUSES_COMPONENTS; i++) {
-        shadowOAM[startingOAMIndex - i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112 + ((i % 2) * 24));
+        shadowOAM[startingOAMIndex - i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112 + ((i % 2) * 24)) | ATTR0_MOSAIC;
         shadowOAM[startingOAMIndex - i].attr1 = ATTR1_MEDIUM | ATTR1_X(192 + ((i / 2) * 24));
         shadowOAM[startingOAMIndex - i].attr2 = ATTR2_TILEID(houses[correctHouse].choices[i] * 4, (i * 4) + 6) | ATTR2_PALROW(palRow);
     }
-    shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112);
+    shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(112) | ATTR0_MOSAIC;
     shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr1 = ATTR1_LARGE | ATTR1_X(192);
     shadowOAM[CORRECTHOUSESBORDER_OAMINDEX].attr2 = ATTR2_TILEID(0, 22) | ATTR2_PALROW(palRow);
 }

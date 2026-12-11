@@ -121,7 +121,7 @@ void drawEnemies(int count) {
             continue;
         }
 
-        shadowOAM[ENEMIES_OAMINDEX + i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(enemies[i].y - vOff);
+        shadowOAM[ENEMIES_OAMINDEX + i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(enemies[i].y - vOff) | ATTR0_MOSAIC;
         shadowOAM[ENEMIES_OAMINDEX + i].attr1 = ATTR1_SMALL | ATTR1_X(enemies[i].x - hOff);
         shadowOAM[ENEMIES_OAMINDEX + i].attr2 = ATTR2_TILEID(16 + (2 * (enemies[i].direction - 1)), 0) | ATTR2_PALROW(5);
     }

@@ -107,7 +107,7 @@ void updatePlayer(int doMovement) {
 }
 
 void drawPlayer(void) {
-    shadowOAM[PLAYER_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(player.y - vOff);
+    shadowOAM[PLAYER_OAMINDEX].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(player.y - vOff) | ATTR0_MOSAIC;
     shadowOAM[PLAYER_OAMINDEX].attr1 = ATTR1_SMALL | ATTR1_X(player.x - hOff);
     shadowOAM[PLAYER_OAMINDEX].attr2 = ATTR2_TILEID((player.direction - 1) * 2 + player.isAnimating * 8, player.currentFrame * 2) | ATTR2_PALROW(1);
 }

@@ -226,42 +226,43 @@ drawHouses:
 .L21:
 	mov	r3, r4
 	mov	r1, #48
-	add	ip, r4, #192
+	add	lr, r4, #192
 .L25:
 	ldr	r2, [r3]
-	ldr	lr, [r3, #16]
+	ldr	ip, [r3, #16]
 	ldrb	r0, [r3, #44]	@ zero_extendqisi2
-	add	lr, r2, lr
-	cmp	lr, r6
+	add	ip, r2, ip
+	cmp	ip, r6
 	lsl	fp, r0, #3
 	blt	.L22
-	ldr	lr, [r3, #4]
+	ldr	ip, [r3, #4]
 	ldr	r5, [r3, #20]
-	add	r5, lr, r5
+	add	r5, ip, r5
 	cmp	r5, r9
 	sub	r2, r2, r6
 	blt	.L22
-	lsl	r2, r2, #23
-	lsr	r2, r2, #23
-	orr	fp, r2, r10
-	ldr	r2, [ip]
-	sub	lr, lr, r9
+	sub	ip, ip, r9
+	and	ip, ip, #255
 	lsl	r5, r0, #3
-	and	lr, lr, #255
-	add	r2, r1, r2
-	strh	lr, [r7, r5]	@ movhi
-	lsl	r2, r2, #2
-	ldr	lr, [sp]
-	and	r2, r2, #1020
+	orr	ip, ip, #4096
+	strh	ip, [r7, r5]	@ movhi
+	ldr	ip, [lr]
+	add	ip, r1, ip
+	ldr	r5, [sp]
+	lsl	r2, r2, #23
+	lsl	ip, ip, #2
+	lsr	r2, r2, #23
+	and	ip, ip, #1020
 	add	r0, r7, r0, lsl #3
-	orr	r2, r2, lr, lsl #12
-	strh	fp, [r0, #2]	@ movhi
-	strh	r2, [r0, #4]	@ movhi
+	orr	r2, r2, r10
+	orr	ip, ip, r5, lsl #12
+	strh	r2, [r0, #2]	@ movhi
+	strh	ip, [r0, #4]	@ movhi
 .L24:
 	add	r1, r1, #32
 	cmp	r1, #176
 	add	r3, r3, #48
-	add	ip, ip, #4
+	add	lr, lr, #4
 	bne	.L25
 	ldr	r3, [sp, #4]
 	add	r4, r4, #208
@@ -357,34 +358,35 @@ drawCorrectHouse:
 .L39:
 	lsl	r3, r1, #5
 	ldr	r8, [lr, #4]!
-	bic	r2, r1, #1
+	and	r2, r1, #1
+	bic	r7, r1, #1
 	add	r3, r3, #48
-	and	r7, r1, #1
-	add	r2, r2, r1, asr #1
+	add	r7, r7, r1, asr #1
+	add	r2, r2, r2, lsl #1
 	add	r3, r3, r8
-	add	r7, r7, r7, lsl #1
 	lsl	r2, r2, #3
-	lsl	r3, r3, #2
 	lsl	r7, r7, #3
-	add	r2, r2, #192
+	lsl	r3, r3, #2
+	add	r2, r2, #112
+	add	r7, r7, #192
 	and	r3, r3, #1020
 	add	r1, r1, #1
-	add	r7, r7, #112
-	orr	r2, r2, r6
+	orr	r2, r2, #4096
+	orr	r7, r7, r6
 	orr	r3, r3, r5, lsr #16
 	cmp	r1, #4
-	strh	r7, [ip, #152]	@ movhi
-	strh	r2, [ip, #154]	@ movhi
+	strh	r2, [ip, #152]	@ movhi
+	strh	r7, [ip, #154]	@ movhi
 	strh	r3, [ip, #156]	@ movhi
 	sub	ip, ip, #8
 	bne	.L39
-	mov	r3, #112
 	ldr	r2, .L42+16
+	ldr	r3, .L42+20
 	lsl	r0, r0, #12
 	orr	r0, r0, #704
-	strh	r2, [r4, #122]	@ movhi
+	strh	r2, [r4, #120]	@ movhi
+	strh	r3, [r4, #122]	@ movhi
 	strh	r0, [r4, #124]	@ movhi
-	strh	r3, [r4, #120]	@ movhi
 	pop	{r4, r5, r6, r7, r8, lr}
 	bx	lr
 .L43:
@@ -394,6 +396,7 @@ drawCorrectHouse:
 	.word	.LANCHOR0
 	.word	houses+188
 	.word	-32768
+	.word	4208
 	.word	-16192
 	.size	drawCorrectHouse, .-drawCorrectHouse
 	.global	oldCorrectHouse
