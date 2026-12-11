@@ -95,10 +95,13 @@ void updateEnemies(int count) {
             enemies[i].yVel = -1;
         }
 
-        if (immunityActive == 0 && collided) {
+        if (!shield && immunityActive == 0 && collided) {
             immunityActive = 1;
             immunityColor = 1;
             multiplier -= 25;
+            if (jeapordy) {
+                multiplier -= 10;
+            }
             immunityDelay = 1 * SECOND_FRAMES;
         }
 

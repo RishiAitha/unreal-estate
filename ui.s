@@ -109,36 +109,37 @@ updateUI:
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	ldr	r2, .L8
-	ldr	r3, .L8+4
 	ldr	r2, [r2]
+	add	r1, r2, r2, lsl #2
+	add	r2, r2, r1, lsl #1
+	ldr	r0, .L8+4
+	lsl	r2, r2, #2
+	smull	r1, r0, r2, r0
+	ldr	r3, .L8+8
 	ldr	r3, [r3]
-	ldr	r0, .L8+8
-	add	r2, r2, r2, lsl #1
-	lsl	r2, r2, #4
 	ldr	ip, .L8+12
 	rsb	r3, r3, r3, lsl #3
-	smull	r1, r0, r2, r0
 	lsl	r3, r3, #3
-	smull	r1, ip, r3, ip
+	push	{r4, lr}
 	asr	r1, r2, #31
-	asr	r3, r3, #31
 	add	r2, r0, r2
-	str	lr, [sp, #-4]!
-	rsb	r2, r1, r2, asr #5
+	smull	r4, r0, ip, r3
+	asr	r3, r3, #31
 	ldr	lr, .L8+16
-	sub	r3, r3, ip, asr #5
+	rsb	r2, r1, r2, asr #3
+	sub	r3, r3, r0, asr #5
 	add	r2, r2, #192
 	add	r3, r3, #48
 	str	r2, [lr, #192]
 	str	r3, [lr, #340]
-	ldr	lr, [sp], #4
+	pop	{r4, lr}
 	bx	lr
 .L9:
 	.align	2
 .L8:
 	.word	timer
-	.word	displayMult
 	.word	-2004318071
+	.word	displayMult
 	.word	1374389535
 	.word	.LANCHOR0
 	.size	updateUI, .-updateUI

@@ -34,7 +34,7 @@ void driveStates(void);
 extern State game_states[6];
 extern State current_state;
 
-#define LEVEL_TIMER 60
+#define LEVEL_TIMER 15
 #define MAX_MULT 100
 
 extern int timer;
@@ -55,5 +55,11 @@ extern int immunityColor;
 extern int dialogueNum;
 
 extern int cheatActive;
+
+// Power-Ups
+extern int scoreBoost;
+extern int jeapordy;
+extern int multBoost;
+extern int shield;
 
 #endif

@@ -77,6 +77,12 @@ const int* currentDialogueSizes;
 const char* const* currentButtonOptions;
 const int* currentOptionSizes;
 
+// Power-Ups
+int scoreBoost = 0;
+int jeapordy = 0;
+int multBoost = 0;
+int shield = 0;
+
 void driveStates(void) {
     if (!current_state.initialized && current_state.initState) {
         current_state.initState();
@@ -137,6 +143,8 @@ void initInstructions(void) {
     DMANow(3, instructionsBGTiles, CHARBLOCK + 2, instructionsBGTilesLen / 2);
     DMANow(3, instructionsBGMap, SCREENBLOCK, instructionsBGMapLen / 2);
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
+    REG_BG0HOFF = 0;
+    REG_BG0VOFF = 0;
 }
 
 void doInstructions(void) {
@@ -186,6 +194,12 @@ void initGame(void) {
     REG_BG1CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_LARGE;
     REG_BG1HOFF = hOff;
     REG_BG1VOFF = vOff;
+
+    cheatActive = 0;
+
+    REG_BG0CNT = 0;
+    REG_BG0HOFF = 0;
+    REG_BG0VOFF = 0;
 
     if (!fromPause) {
         hOff = STARTINGHOFF;
@@ -242,10 +256,19 @@ void doGame(void) {
             
             if (chosenHouse == correctHouse) {
                 multiplier += 50;
+                if (jeapordy) {
+                    multiplier += 10;
+                }
+                if (multBoost) {
+                    multiplier += 10;
+                }
                 chooseCorrectHouse();
                 immunityColor = 0;
             } else {
                 multiplier -= 25;
+                if (jeapordy) {
+                    multiplier -= 10;
+                }
                 immunityColor = 1;
             }
 
@@ -270,7 +293,6 @@ void doGame(void) {
             SPRITE_PAL[23] = RED;
             drawGuessFeedback(2);
         }
-        // TOOD: i-frames indicator
     } else {
         if (immunityActive) {
             immunityActive = 0;
@@ -331,6 +353,9 @@ void doGame(void) {
 
     if (multiplier > 0 && scoreDelay >= (MAX_MULT - multiplier)) { // TODO: improve scoring curve
         score += 5;
+        if (scoreBoost) {
+            score += 1;
+        }
         scoreDelay = 0;
     }
 
@@ -432,11 +457,9 @@ void initMenu(void) {
 
     if (current_progress == OPENING) {
         dialogueMax = OPENING_DIALOGUE_COUNT;
-        buttonActive = 1;
+        buttonActive = 0;
         currentDialogueList = openingDialogue;
         currentDialogueSizes = openingDialogueSizes;
-        currentButtonOptions = menu1Options; // TODO: update this to hide
-        currentOptionSizes = menu1OptionSizes;
     } else if (current_progress == MENU1) {
         dialogueMax = MENU1_DIALOGUE_COUNT;
         buttonActive = 1;
@@ -462,7 +485,9 @@ void initMenu(void) {
     DMANow(3, menuSpritesheetTiles, CHARBLOCK + 4, menuSpritesheetTilesLen / 2);
 
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
-
+    REG_BG0HOFF = 0;
+    REG_BG0VOFF = 0;
+    
     drawDialogue(2, 2, currentDialogueList[0], 17, currentDialogueSizes[0], menuMap);
     dialogueCount++;
 
@@ -499,15 +524,21 @@ void doMenu(void) {
             return; 
         }
 
-        if (buttonActive != 0) {
-            // apply powerup
-        }
-
         if (current_progress == OPENING) {
             current_progress = LEVEL1;
         } else if (current_progress == MENU1) {
+            if (buttonPos == 0) {
+                scoreBoost = 1;
+            } else {
+                jeapordy = 1;
+            }
             current_progress = LEVEL2;
         } else if (current_progress == MENU2) {
+            if (buttonPos = 0) {
+                multBoost = 1;
+            } else {
+                shield = 1;
+            }
             current_progress = LEVEL3;
         } else {
             current_state.initialized = 0;
@@ -536,6 +567,8 @@ void initWin(void) {
     hideSprites();
 
     REG_BG0CNT = BG_CHARBLOCK(2) | BG_SCREENBLOCK(0) | BG_SIZE_SMALL;
+    REG_BG0HOFF = 0;
+    REG_BG0VOFF = 0;
 
     drawNumberSprites(100, 90, highScore, 6, 5);
 

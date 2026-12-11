@@ -186,6 +186,12 @@ extern int immunityColor;
 extern int dialogueNum;
 
 extern int cheatActive;
+
+
+extern int scoreBoost;
+extern int jeapordy;
+extern int multBoost;
+extern int shield;
 # 5 "ui.c" 2
 
 Sprite sidebarPanels[3];
@@ -217,7 +223,7 @@ void initializeUI(void) {
 }
 
 void updateUI(void) {
-    timerDisplay[1].x = (192 + ((48 * timer) / 60));
+    timerDisplay[1].x = (192 + ((44 * timer) / 15));
     multDisplay[1].y = (48 - ((56 * displayMult) / 100));
 }
 

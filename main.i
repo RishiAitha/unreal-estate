@@ -375,6 +375,12 @@ extern int immunityColor;
 extern int dialogueNum;
 
 extern int cheatActive;
+
+
+extern int scoreBoost;
+extern int jeapordy;
+extern int multBoost;
+extern int shield;
 # 6 "main.c" 2
 # 1 "startBG.h" 1
 # 22 "startBG.h"
