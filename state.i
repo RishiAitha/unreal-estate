@@ -596,30 +596,30 @@ void drawEnemies(int count);
 
 
 
-extern const char* const openingDialogue[3];
-extern const int openingDialogueSizes[3];
+extern const char* const openingDialogue[6];
+extern const int openingDialogueSizes[6];
 
 
 
 
-extern const char* const menu1Dialogue[3];
-extern const int menu1DialogueSizes[3];
+extern const char* const menu1Dialogue[6];
+extern const int menu1DialogueSizes[6];
 extern const char* const menu1Options[2];
 extern const int menu1OptionSizes[2];
 
 
 
 
-extern const char* const menu2Dialogue[3];
-extern const int menu2DialogueSizes[3];
+extern const char* const menu2Dialogue[5];
+extern const int menu2DialogueSizes[5];
 extern const char* const menu2Options[2];
 extern const int menu2OptionSizes[2];
 
 
 
 
-extern const char* const endingDialogue[3];
-extern const int endingDialogueSizes[3];
+extern const char* const endingDialogue[6];
+extern const int endingDialogueSizes[6];
 # 32 "state.c" 2
 
 
@@ -1087,26 +1087,26 @@ void initMenu(void) {
     DMANow(3, menuMap, ((SB*) 0x6000000), 2048 / 2);
 
     if (current_progress == OPENING) {
-        dialogueMax = 3;
+        dialogueMax = 6;
         buttonActive = 0;
         currentDialogueList = openingDialogue;
         currentDialogueSizes = openingDialogueSizes;
     } else if (current_progress == MENU1) {
-        dialogueMax = 3;
+        dialogueMax = 6;
         buttonActive = 1;
         currentDialogueList = menu1Dialogue;
         currentDialogueSizes = menu1DialogueSizes;
         currentButtonOptions = menu1Options;
         currentOptionSizes = menu1OptionSizes;
     } else if (current_progress == MENU2) {
-        dialogueMax = 3;
+        dialogueMax = 5;
         buttonActive = 1;
         currentDialogueList = menu2Dialogue;
         currentDialogueSizes = menu2DialogueSizes;
         currentButtonOptions = menu2Options;
         currentOptionSizes = menu2OptionSizes;
     } else {
-        dialogueMax = 3;
+        dialogueMax = 6;
         buttonActive = 0;
         currentDialogueList = endingDialogue;
         currentDialogueSizes = endingDialogueSizes;

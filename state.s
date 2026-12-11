@@ -402,7 +402,7 @@ initMenu:
 	ldrb	r3, [r4, #48]	@ zero_extendqisi2
 	cmp	r3, r5
 	bne	.L37
-	mov	r2, #3
+	mov	r2, #6
 	ldr	r1, .L44+28
 	str	r3, [r4, #28]
 	ldr	r3, .L44+32
@@ -443,8 +443,8 @@ initMenu:
 	cmp	r3, #2
 	beq	.L42
 	cmp	r3, #4
-	mov	r3, #3
 	beq	.L43
+	mov	r3, #6
 	ldr	r2, .L44+60
 	str	r2, [r4, #52]
 	ldr	r2, .L44+64
@@ -453,7 +453,7 @@ initMenu:
 	str	r3, [r4, #24]
 	b	.L38
 .L42:
-	mov	r3, #3
+	mov	r3, #6
 	ldr	r2, .L44+68
 	str	r2, [r4, #52]
 	ldr	r2, .L44+72
@@ -466,6 +466,7 @@ initMenu:
 	str	r3, [r4, #24]
 	b	.L38
 .L43:
+	mov	r3, #5
 	ldr	r2, .L44+84
 	str	r2, [r4, #52]
 	ldr	r2, .L44+88
