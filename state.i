@@ -453,7 +453,7 @@ extern const unsigned short instructionsBGPal[256];
 # 11 "state.c" 2
 # 1 "winBG.h" 1
 # 22 "winBG.h"
-extern const unsigned short winBGTiles[5904];
+extern const unsigned short winBGTiles[6144];
 
 
 extern const unsigned short winBGMap[1024];
@@ -1331,7 +1331,7 @@ void initWin(void) {
     playMusic();
 
     DMANow(3, winBGPal, ((unsigned short *)0x5000000), 512 / 2);
-    DMANow(3, winBGTiles, ((CB*) 0x6000000) + 2, 11808 / 2);
+    DMANow(3, winBGTiles, ((CB*) 0x6000000) + 2, 12288 / 2);
     DMANow(3, winBGMap, ((SB*) 0x6000000), 2048 / 2);
 
     DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);

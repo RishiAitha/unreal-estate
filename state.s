@@ -1956,37 +1956,37 @@ initWin:
 	mov	lr, pc
 	bx	r4
 	ldr	r6, .L276+8
+	mov	r3, #6144
 	mov	r0, #3
-	ldr	r3, .L276+12
-	ldr	r2, .L276+16
-	ldr	r1, .L276+20
+	ldr	r2, .L276+12
+	ldr	r1, .L276+16
 	mov	lr, pc
 	bx	r4
 	mov	r3, #1024
 	mov	r2, #100663296
 	mov	r0, #3
-	ldr	r1, .L276+24
+	ldr	r1, .L276+20
 	mov	lr, pc
 	bx	r4
 	mov	r2, r6
 	mov	r3, #256
 	mov	r0, #3
-	ldr	r1, .L276+28
+	ldr	r1, .L276+24
 	mov	lr, pc
 	bx	r4
 	mov	r0, #3
-	ldr	r2, .L276+32
-	ldr	r1, .L276+36
+	ldr	r2, .L276+28
+	ldr	r1, .L276+32
 	mov	r3, #16384
 	mov	lr, pc
 	bx	r4
-	ldr	r3, .L276+40
+	ldr	r3, .L276+36
 	mov	lr, pc
 	bx	r3
 	mov	r3, #0
 	mov	lr, #8
 	mov	ip, #5
-	ldr	r2, .L276+44
+	ldr	r2, .L276+40
 	ldr	r2, [r2, #160]
 	strh	lr, [r5, #8]	@ movhi
 	strh	r3, [r5, #16]	@ movhi
@@ -1996,16 +1996,16 @@ initWin:
 	strh	lr, [r6, #4]	@ movhi
 	mov	r0, #92
 	str	ip, [sp]
-	ldr	r7, .L276+48
+	ldr	r7, .L276+44
 	mov	lr, pc
 	bx	r7
-	ldr	r3, .L276+52
+	ldr	r3, .L276+48
 	mov	lr, pc
 	bx	r3
 	mov	r3, #512
 	mov	r2, #117440512
 	mov	r0, #3
-	ldr	r1, .L276+56
+	ldr	r1, .L276+52
 	mov	lr, pc
 	bx	r4
 	add	sp, sp, #12
@@ -2018,7 +2018,6 @@ initWin:
 	.word	DMANow
 	.word	winBGPal
 	.word	83886592
-	.word	5904
 	.word	100696064
 	.word	winBGTiles
 	.word	winBGMap
