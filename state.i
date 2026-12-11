@@ -53,7 +53,9 @@ extern int timerDelay;
 extern int scoreDelay;
 extern int immunityDelay;
 extern int bgShiftDelay;
+extern int bg2ShiftDelay;
 extern int bg1hOff;
+extern int bg2hOff;
 extern int immunityActive;
 extern int immunityColor;
 extern int textDelay;
@@ -417,16 +419,26 @@ extern const unsigned short startBG1Map[1024];
 
 extern const unsigned short startBG1Pal[256];
 # 9 "state.c" 2
+# 1 "startBG2.h" 1
+# 22 "startBG2.h"
+extern const unsigned short startBG2Tiles[272];
+
+
+extern const unsigned short startBG2Map[1024];
+
+
+extern const unsigned short startBG2Pal[256];
+# 10 "state.c" 2
 # 1 "instructionsBG.h" 1
 # 22 "instructionsBG.h"
-extern const unsigned short instructionsBGTiles[5776];
+extern const unsigned short instructionsBGTiles[5840];
 
 
 extern const unsigned short instructionsBGMap[1024];
 
 
 extern const unsigned short instructionsBGPal[256];
-# 10 "state.c" 2
+# 11 "state.c" 2
 # 1 "winBG.h" 1
 # 22 "winBG.h"
 extern const unsigned short winBGTiles[5904];
@@ -436,7 +448,7 @@ extern const unsigned short winBGMap[1024];
 
 
 extern const unsigned short winBGPal[256];
-# 11 "state.c" 2
+# 12 "state.c" 2
 # 1 "pause.h" 1
 # 22 "pause.h"
 extern const unsigned short pauseTiles[4896];
@@ -446,7 +458,7 @@ extern const unsigned short pauseMap[1024];
 
 
 extern const unsigned short pausePal[256];
-# 12 "state.c" 2
+# 13 "state.c" 2
 # 1 "level1BG.h" 1
 # 22 "level1BG.h"
 extern const unsigned short level1BGTiles[400];
@@ -456,7 +468,7 @@ extern const unsigned short level1BGMap[4096];
 
 
 extern const unsigned short level1BGPal[256];
-# 13 "state.c" 2
+# 14 "state.c" 2
 # 1 "level2BG.h" 1
 # 22 "level2BG.h"
 extern const unsigned short level2BGTiles[400];
@@ -466,7 +478,7 @@ extern const unsigned short level2BGMap[4096];
 
 
 extern const unsigned short level2BGPal[256];
-# 14 "state.c" 2
+# 15 "state.c" 2
 # 1 "level3BG.h" 1
 # 22 "level3BG.h"
 extern const unsigned short level3BGTiles[656];
@@ -476,7 +488,7 @@ extern const unsigned short level3BGMap[4096];
 
 
 extern const unsigned short level3BGPal[256];
-# 15 "state.c" 2
+# 16 "state.c" 2
 # 1 "cheatBG.h" 1
 # 22 "cheatBG.h"
 extern const unsigned short cheatBGTiles[144];
@@ -486,14 +498,14 @@ extern const unsigned short cheatBGMap[4096];
 
 
 extern const unsigned short cheatBGPal[256];
-# 16 "state.c" 2
+# 17 "state.c" 2
 # 1 "gameCollisionMap.h" 1
 # 21 "gameCollisionMap.h"
 extern const unsigned short gameCollisionMapBitmap[131072];
 
 
 extern const unsigned short gameCollisionMapPal[256];
-# 17 "state.c" 2
+# 18 "state.c" 2
 
 # 1 "menu.h" 1
 # 22 "menu.h"
@@ -504,7 +516,7 @@ extern const unsigned short menuMap[1024];
 
 
 extern const unsigned short menuPal[256];
-# 19 "state.c" 2
+# 20 "state.c" 2
 
 # 1 "spritesheet.h" 1
 # 21 "spritesheet.h"
@@ -512,35 +524,35 @@ extern const unsigned short spritesheetTiles[16384];
 
 
 extern const unsigned short spritesheetPal[256];
-# 21 "state.c" 2
+# 22 "state.c" 2
 # 1 "spritesheet1.h" 1
 # 21 "spritesheet1.h"
 extern const unsigned short spritesheet1Tiles[16384];
 
 
 extern const unsigned short spritesheet1Pal[256];
-# 22 "state.c" 2
+# 23 "state.c" 2
 # 1 "spritesheet2.h" 1
 # 21 "spritesheet2.h"
 extern const unsigned short spritesheet2Tiles[16384];
 
 
 extern const unsigned short spritesheet2Pal[256];
-# 23 "state.c" 2
+# 24 "state.c" 2
 # 1 "menuSpritesheet.h" 1
 # 21 "menuSpritesheet.h"
 extern const unsigned short menuSpritesheetTiles[16384];
 
 
 extern const unsigned short menuSpritesheetPal[256];
-# 24 "state.c" 2
+# 25 "state.c" 2
 
 # 1 "player.h" 1
 # 15 "player.h"
 void initializePlayer(void);
 void updatePlayer(int);
 void drawPlayer(void);
-# 26 "state.c" 2
+# 27 "state.c" 2
 # 1 "houses.h" 1
 # 11 "houses.h"
 extern int correctHouse;
@@ -551,7 +563,7 @@ void drawHouses(int palRow);
 
 void chooseCorrectHouse(void);
 void drawCorrectHouse(int palRow);
-# 27 "state.c" 2
+# 28 "state.c" 2
 # 1 "ui.h" 1
 
 
@@ -565,7 +577,7 @@ void updateUI(void);
 void drawUI(void);
 void drawGuessFeedback(int type);
 void drawButton(int x, int y);
-# 28 "state.c" 2
+# 29 "state.c" 2
 # 1 "enemy.h" 1
 
 
@@ -575,7 +587,7 @@ void drawButton(int x, int y);
 void initializeEnemies(int count);
 void updateEnemies(int count);
 void drawEnemies(int count);
-# 29 "state.c" 2
+# 30 "state.c" 2
 
 # 1 "dialogue.h" 1
 
@@ -608,7 +620,7 @@ extern const int menu2OptionSizes[2];
 
 extern const char* const endingDialogue[3];
 extern const int endingDialogueSizes[3];
-# 31 "state.c" 2
+# 32 "state.c" 2
 
 
 
@@ -646,7 +658,9 @@ int timerDelay = 0;
 int scoreDelay = 0;
 int immunityDelay = 0;
 int bgShiftDelay = 0;
+int bg2ShiftDelay = 0;
 int bg1hOff = 0;
+int bg2hOff = 0;
 int textDelay = 0;
 
 
@@ -676,7 +690,7 @@ void driveStates(void) {
 }
 
 void initStart(void) {
-    (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << 12);
+    (*(volatile unsigned short *)0x4000000) = ((0) & 7) | (1 << (8 + (0 % 4))) | (1 << (8 + (1 % 4))) | (1 << (8 + (2 % 4))) | (1 << 12);
 
     DMANow(3, startBGPal, ((unsigned short *)0x5000000), 512 / 2);
     DMANow(3, startBGTiles, ((CB*) 0x6000000) + 2, 11264 / 2);
@@ -686,6 +700,10 @@ void initStart(void) {
     DMANow(3, startBG1Tiles, ((CB*) 0x6000000) + 3, 1696 / 2);
     DMANow(3, startBG1Map, ((SB*) 0x6000000) + 1, 2048 / 2);
     (*(volatile unsigned short*) 0x400000A) = ((3) << 2) | ((1) << 8) | (0 << 14);
+
+    DMANow(3, startBG2Tiles, ((CB*) 0x6000000) + 1, 544 / 2);
+    DMANow(3, startBG2Map, ((SB*) 0x6000000) + 2, 2048 / 2);
+    (*(volatile unsigned short*) 0x400000C) = ((1) << 2) | ((2) << 8) | (0 << 14);
 
     DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);
     DMANow(3, spritesheetTiles, ((CB*) 0x6000000) + 4, 32768 / 2);
@@ -718,7 +736,17 @@ void doStart(void) {
     }
     bgShiftDelay++;
 
+    if (bg2ShiftDelay == 60 * 20) {
+        bg2hOff += 1;
+        bg2ShiftDelay = 0;
+    }
+    if (bg2hOff >= 255) {
+        bg2hOff = 0;
+    }
+    bg2ShiftDelay++;
+
     (*(volatile unsigned short*) 0x04000014) = bg1hOff;
+    (*(volatile unsigned short*) 0x04000018) = bg2hOff;
 }
 
 void initInstructions(void) {
@@ -726,7 +754,7 @@ void initInstructions(void) {
     hideSprites();
 
     DMANow(3, instructionsBGPal, ((unsigned short *)0x5000000), 512 / 2);
-    DMANow(3, instructionsBGTiles, ((CB*) 0x6000000) + 2, 11552 / 2);
+    DMANow(3, instructionsBGTiles, ((CB*) 0x6000000) + 2, 11680 / 2);
     DMANow(3, instructionsBGMap, ((SB*) 0x6000000), 2048 / 2);
 
     DMANow(3, spritesheetPal, ((u16 *)0x5000200), 512 / 2);

@@ -1,6 +1,18 @@
 # Unreal Estate
 ## Rishi Aitha
 
+### Overview
+
+#### Unreal Estate
+- You play as an inter-planetary real estate agent! The housing market is booming, so your clients need help fast.
+- After talking to your manager, you'll enter three different levels (Moon, Mars, Jupiter) and have to find houses for your clients to increase your score!
+- Each client will give specifications about the home's color, front, roof, and sides, and you need to locate the matching one in the city.
+- Correct guesses will increase your popularity gauge, which will increase your score accordingly.
+- Incorrect guesses will decrease the gauge, along with running into any enemy "Haymos".
+- Between levels, you will be offered power-ups from your manager. Choose which one you prefer and see how much it helps you out!
+- You can also use the cheat to instantly know where the next house is.
+- After completing all three levels, your final score is shown and you win! You can try to play the game through again to get a higher score if you want.
+
 #### Controls
 - START to select/advance dialogue
 - LEFT and RIGHT to choose menu option
@@ -18,6 +30,27 @@
     - From pause: SELECT for game
     - From win: START for main menu
     - To win: navigate through all game and menu states till the end is reached
+
+#### Requirements
+- There are many animated sprites
+
+#### Extra Credit Considerations
+- I'll just write anything relatively complicated here, as the suggestions are relatively open:
+    - I use several 512x512 backgrounds for the levels
+    - I use EVERY single available sprite to generate a full city of houses and other elements
+        - This randomization is relatively complicated and took quite a decent bit of effort (again, not sure what exactly is needed)
+    - Sprites for reference:
+        - Player - 0
+        - Character - 1
+        - Timer - 2 to 4
+        - Guess Feedback (Effect) - 5
+        - Score - 6 to 10
+        - Score Label - 11
+        - Popularity Gauge (Multiplier) - 12 to 14
+        - Correct House Components - 15 to 19
+        - Sidebar Panels - 20 to 22
+        - Enemies - 23 to 26
+        - Houses - 27 to 128
 
 #### Bugs
 - There is weird behavior with the enemies where they move offscreen or instantly teleport, and I can't figure out why

@@ -6,6 +6,7 @@
 
 #include "startBG.h"
 #include "startBG1.h"
+#include "startBG2.h"
 #include "instructionsBG.h"
 #include "winBG.h"
 #include "pause.h"
@@ -65,7 +66,9 @@ int timerDelay = 0;
 int scoreDelay = 0;
 int immunityDelay = 0;
 int bgShiftDelay = 0;
+int bg2ShiftDelay = 0;
 int bg1hOff = 0;
+int bg2hOff = 0;
 int textDelay = 0;
 
 // Menu Management
@@ -95,7 +98,7 @@ void driveStates(void) {
 }
 
 void initStart(void) {
-    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | SPRITE_ENABLE;
+    REG_DISPCTL = MODE(0) | BG_ENABLE(0) | BG_ENABLE(1) | BG_ENABLE(2) | SPRITE_ENABLE;
 
     DMANow(3, startBGPal, BG_PALETTE, startBGPalLen / 2);
     DMANow(3, startBGTiles, CHARBLOCK + 2, startBGTilesLen / 2);
@@ -105,6 +108,10 @@ void initStart(void) {
     DMANow(3, startBG1Tiles, CHARBLOCK + 3, startBG1TilesLen / 2);
     DMANow(3, startBG1Map, SCREENBLOCK + 1, startBG1MapLen / 2);
     REG_BG1CNT = BG_CHARBLOCK(3) | BG_SCREENBLOCK(1) | BG_SIZE_SMALL;
+
+    DMANow(3, startBG2Tiles, CHARBLOCK + 1, startBG2TilesLen / 2);
+    DMANow(3, startBG2Map, SCREENBLOCK + 2, startBG2MapLen / 2);
+    REG_BG2CNT = BG_CHARBLOCK(1) | BG_SCREENBLOCK(2) | BG_SIZE_SMALL;
 
     DMANow(3, spritesheetPal, SPRITE_PAL, spritesheetPalLen / 2);
     DMANow(3, spritesheetTiles, CHARBLOCK + 4, spritesheetTilesLen / 2);
@@ -137,7 +144,17 @@ void doStart(void) {
     }
     bgShiftDelay++;
 
+    if (bg2ShiftDelay == SECOND_FRAMES * 20) {
+        bg2hOff += 1;
+        bg2ShiftDelay = 0;
+    }
+    if (bg2hOff >= 255) {
+        bg2hOff = 0;
+    }
+    bg2ShiftDelay++;
+
     REG_BG1HOFF = bg1hOff;
+    REG_BG2HOFF = bg2hOff;
 }
 
 void initInstructions(void) {
