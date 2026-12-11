@@ -33,6 +33,19 @@
 
 #### Requirements
 - There are many animated sprites
+- The start screen has two parallax backgrounds that move independently
+    - Additionally, the cheat uses a secondary background
+- Tilemap modification is used for the dialogue display system
+    - Tiles for each character are placed into appropriate spots to spell text
+- Palette modification is used for effects in-game
+    - The player's car turns green or red depending on their guess/if they hit something
+    - This also indicates i-frames
+- There are states START, INSTRUCTIONS, GAME, PAUSE, MENU, and WIN
+- The WIN state is reachable by finishing all three levels, then you can return to start and play again
+- SOUNDS IN PROGRESS
+- There is a cheat (toggled with LSHOULDER) which adds an indicator on screen to show which is the correct house
+- The instructions menu and dialogue system allows the player to know how to play without help
+- There are very few bugs
 
 #### Extra Credit Considerations
 - I'll just write anything relatively complicated here, as the suggestions are relatively open:
