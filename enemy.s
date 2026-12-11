@@ -137,14 +137,37 @@ updateEnemies:
 	subs	ip, r0, #0
 	bxle	lr
 	push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
-	mov	r7, #0
 	sub	sp, sp, #28
-	ldr	r4, .L76
-	ldr	r5, .L76+4
-	ldr	fp, .L76+8
-	ldr	r10, .L76+12
+	mov	r7, #0
+	ldr	r4, .L69
+	ldr	r5, .L69+4
+	ldr	fp, .L69+8
+	ldr	r10, .L69+12
 	str	ip, [sp, #16]
-.L42:
+	b	.L41
+.L68:
+	cmn	r8, #16
+	bge	.L19
+	cmp	r6, #1
+	beq	.L20
+.L21:
+	cmn	r9, #16
+	bge	.L30
+	cmp	r6, #3
+	beq	.L31
+.L32:
+	add	r0, r4, #8
+	ldm	r4, {r2, r3}
+	ldm	r0, {r0, r1}
+	add	r3, r3, r1
+	ldr	r1, [sp, #16]
+	add	r7, r7, #1
+	add	r2, r2, r0
+	cmp	r1, r7
+	stm	r4, {r2, r3}
+	add	r4, r4, #48
+	beq	.L67
+.L41:
 	ldr	r3, [r4, #20]
 	sub	r3, r3, #5
 	ldm	r4, {r8, r9}
@@ -161,41 +184,14 @@ updateEnemies:
 	add	ip, r8, #2
 	str	ip, [sp]
 	sub	r2, r2, #5
-	ldr	ip, .L76+16
+	ldr	ip, .L69+16
 	add	r0, r0, #2
 	add	r1, r1, #2
 	sub	r3, r3, #5
 	mov	lr, pc
 	bx	ip
 	subs	r2, r0, #0
-	bne	.L18
-	cmn	r8, #16
-	bge	.L19
-	cmp	r6, #1
-	beq	.L20
-.L21:
-	cmn	r9, #16
-	bge	.L30
-	cmp	r6, #3
-	beq	.L31
-.L73:
-	ldr	r1, [r4, #12]
-.L32:
-	ldm	r4, {r2, r3}
-	ldr	r0, [r4, #8]
-	add	r3, r3, r1
-	ldr	r1, [sp, #16]
-	add	r7, r7, #1
-	add	r2, r2, r0
-	cmp	r1, r7
-	stm	r4, {r2, r3}
-	add	r4, r4, #48
-	bne	.L42
-	add	sp, sp, #28
-	@ sp needed
-	pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
-	bx	lr
-.L18:
+	beq	.L68
 	cmp	r6, #1
 	beq	.L20
 	cmp	r6, #2
@@ -203,34 +199,36 @@ updateEnemies:
 	cmp	r6, #3
 	beq	.L31
 	cmp	r6, #4
-	beq	.L37
-.L75:
-	ldr	r1, [r4, #12]
-.L35:
+	beq	.L42
+.L25:
 	ldr	r3, [fp]
-	ldr	r0, [r10]
+	ldr	r1, [r10]
 	subs	r2, r2, #0
-	orr	r3, r3, r0
+	orr	r3, r3, r1
 	movne	r2, #1
 	cmp	r3, #0
 	movne	r2, #0
 	cmp	r2, #0
 	beq	.L32
 	mov	r0, #1
-	ldr	r2, .L76+20
-	ldr	r3, .L76+24
+	ldr	r3, .L69+20
+	mov	lr, pc
+	bx	r3
+	mov	r1, #1
+	ldr	r2, .L69+24
+	ldr	r3, .L69+28
 	ldr	r2, [r2]
-	ldr	ip, .L76+28
+	ldr	r0, .L69+32
 	cmp	r2, #0
 	ldr	r2, [r3]
-	str	r0, [ip]
-	str	r0, [r10]
-	sub	r0, r2, #25
+	str	r1, [r0]
+	str	r1, [r10]
+	sub	r1, r2, #25
 	subne	r2, r2, #35
-	str	r0, [r3]
+	str	r1, [r3]
 	strne	r2, [r3]
 	mov	r2, #60
-	ldr	r3, .L76+32
+	ldr	r3, .L69+36
 	str	r2, [r3]
 	b	.L32
 .L19:
@@ -245,13 +243,13 @@ updateEnemies:
 	mov	r3, #1
 	strb	r3, [r4, #28]
 	mov	r3, #256
-	ldr	r6, .L76+36
+	ldr	r6, .L69+40
 	str	r3, [r4]
 	str	r2, [sp, #20]
 	ldr	r8, [r4, #4]
 	mov	lr, pc
 	bx	r6
-	ldr	r9, .L76+40
+	ldr	r9, .L69+44
 	smull	r1, r3, r9, r0
 	sub	r3, r3, r0, asr #31
 	add	r3, r3, r3, lsl #1
@@ -259,12 +257,11 @@ updateEnemies:
 	add	r0, r0, r0, lsl #1
 	lsl	r3, r0, #4
 	add	r3, r3, #4
-	ldr	r2, [sp, #20]
 	cmp	r3, r8
 	str	r3, [r4, #4]
-	streq	r2, [sp, #20]
-	bne	.L29
-.L28:
+	ldr	r2, [sp, #20]
+	bne	.L28
+.L29:
 	mov	lr, pc
 	bx	r6
 	smull	r2, r3, r9, r0
@@ -276,30 +273,28 @@ updateEnemies:
 	add	r0, r0, #4
 	cmp	r0, r8
 	str	r0, [r4, #4]
-	beq	.L28
+	beq	.L29
 	ldr	r2, [sp, #20]
-.L29:
+.L28:
 	mvn	r0, #0
 	mov	r1, #0
-.L24:
 	str	r0, [r4, #8]
 	str	r1, [r4, #12]
-	mov	r1, #0
-	b	.L35
+	b	.L25
 .L30:
 	cmp	r9, #256
-	ble	.L73
+	ble	.L32
 	cmp	r6, #4
-	bne	.L75
-.L37:
+	bne	.L32
+.L42:
 	mov	r3, #3
-	ldr	r6, .L76+36
+	ldr	r6, .L69+40
 	strb	r3, [r4, #28]
 	str	r2, [sp, #20]
 	ldr	r8, [r4]
 	mov	lr, pc
 	bx	r6
-	ldr	r9, .L76+40
+	ldr	r9, .L69+44
 	smull	r1, r3, r9, r0
 	sub	r3, r3, r0, asr #31
 	add	r3, r3, r3, lsl #1
@@ -307,12 +302,11 @@ updateEnemies:
 	add	r0, r0, r0, lsl #1
 	lsl	r3, r0, #4
 	add	r3, r3, #4
-	ldr	r2, [sp, #20]
 	cmp	r3, r8
 	str	r3, [r4]
-	streq	r2, [sp, #20]
-	bne	.L39
-.L38:
+	ldr	r2, [sp, #20]
+	bne	.L38
+.L39:
 	mov	lr, pc
 	bx	r6
 	smull	r2, r3, r9, r0
@@ -324,27 +318,30 @@ updateEnemies:
 	add	r0, r0, #4
 	cmp	r0, r8
 	str	r0, [r4]
-	beq	.L38
+	beq	.L39
 	ldr	r2, [sp, #20]
-.L39:
-	mov	r3, #256
-	mvn	r1, #0
-	str	r3, [r4, #4]
-	mov	r3, #0
-	str	r1, [r4, #12]
-	str	r3, [r4, #8]
-	b	.L35
+.L38:
+	mov	r0, #256
+	mov	r1, #0
+	mvn	r3, #0
+	stmib	r4, {r0, r1, r3}
+	b	.L25
+.L67:
+	add	sp, sp, #28
+	@ sp needed
+	pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+	bx	lr
 .L20:
 	mov	r3, #2
 	strb	r3, [r4, #28]
 	mvn	r3, #15
-	ldr	r6, .L76+36
+	ldr	r6, .L69+40
 	str	r3, [r4]
 	str	r2, [sp, #20]
 	ldr	r8, [r4, #4]
 	mov	lr, pc
 	bx	r6
-	ldr	r9, .L76+40
+	ldr	r9, .L69+44
 	smull	r1, r3, r9, r0
 	sub	r3, r3, r0, asr #31
 	add	r3, r3, r3, lsl #1
@@ -352,12 +349,11 @@ updateEnemies:
 	add	r0, r0, r0, lsl #1
 	lsl	r3, r0, #4
 	add	r3, r3, #4
-	ldr	r2, [sp, #20]
 	cmp	r3, r8
 	str	r3, [r4, #4]
-	streq	r2, [sp, #20]
-	bne	.L25
-.L23:
+	ldr	r2, [sp, #20]
+	bne	.L23
+.L24:
 	mov	lr, pc
 	bx	r6
 	smull	r2, r3, r9, r0
@@ -369,21 +365,23 @@ updateEnemies:
 	add	r0, r0, #4
 	cmp	r0, r8
 	str	r0, [r4, #4]
-	beq	.L23
+	beq	.L24
 	ldr	r2, [sp, #20]
-.L25:
+.L23:
 	mov	r0, #1
 	mov	r1, #0
-	b	.L24
+	str	r0, [r4, #8]
+	str	r1, [r4, #12]
+	b	.L25
 .L31:
 	mov	r3, #4
-	ldr	r6, .L76+36
+	ldr	r6, .L69+40
 	strb	r3, [r4, #28]
 	str	r2, [sp, #20]
 	ldr	r8, [r4]
 	mov	lr, pc
 	bx	r6
-	ldr	r9, .L76+40
+	ldr	r9, .L69+44
 	smull	r1, r3, r9, r0
 	sub	r3, r3, r0, asr #31
 	add	r3, r3, r3, lsl #1
@@ -391,12 +389,11 @@ updateEnemies:
 	add	r0, r0, r0, lsl #1
 	lsl	r3, r0, #4
 	add	r3, r3, #4
-	ldr	r2, [sp, #20]
 	cmp	r3, r8
 	str	r3, [r4]
-	streq	r2, [sp, #20]
-	bne	.L36
-.L34:
+	ldr	r2, [sp, #20]
+	bne	.L34
+.L35:
 	mov	lr, pc
 	bx	r6
 	smull	r2, r3, r9, r0
@@ -408,24 +405,23 @@ updateEnemies:
 	add	r0, r0, #4
 	cmp	r0, r8
 	str	r0, [r4]
-	beq	.L34
+	beq	.L35
 	ldr	r2, [sp, #20]
-.L36:
+.L34:
 	mvn	r3, #15
-	mov	r1, #1
-	str	r3, [r4, #4]
-	mov	r3, #0
-	str	r1, [r4, #12]
-	str	r3, [r4, #8]
-	b	.L35
-.L77:
+	mov	ip, #0
+	mov	lr, #1
+	stmib	r4, {r3, ip, lr}
+	b	.L25
+.L70:
 	.align	2
-.L76:
+.L69:
 	.word	.LANCHOR0
 	.word	player
 	.word	shield
 	.word	immunityActive
 	.word	collision
+	.word	playSFX
 	.word	jeapordy
 	.word	multiplier
 	.word	immunityColor
@@ -444,44 +440,72 @@ drawEnemies:
 	@ frame_needed = 0, uses_anonymous_args = 0
 	cmp	r0, #0
 	bxle	lr
-	ldr	r2, .L86
-	ldr	r3, .L86+4
-	ldr	r1, .L86+8
-	push	{r4, r5, r6, lr}
-	ldr	ip, .L86+12
-	ldrh	r5, [r2]
-	ldrh	r4, [r3]
-	ldr	lr, .L86+16
-	add	r0, r1, r0, lsl #3
-.L80:
-	ldr	r2, [ip]
-	ldrb	r3, [ip, #28]	@ zero_extendqisi2
-	ldr	r6, [ip, #4]
-	sub	r2, r2, r4
+	push	{r4, r5, r6, r7, r8, r9, r10, lr}
+	mov	r6, #512
+	ldr	r2, .L83
+	ldr	r3, .L83+4
+	ldr	lr, [r2]
+	ldr	r7, [r3]
+	ldr	ip, .L83+8
+	lsl	r4, lr, #16
+	lsl	r5, r7, #16
+	ldr	r2, .L83+12
+	lsr	r5, r5, #16
+	lsr	r4, r4, #16
+	add	r0, ip, r0, lsl #3
+.L76:
+	ldr	r3, [r2]
+	sub	r1, r3, lr
+	cmp	r1, #239
+	movle	r8, #0
+	movgt	r8, #1
+	ldr	r9, [r2, #16]
+	add	r1, r1, r9
+	cmp	r1, #0
+	orrle	r8, r8, #1
+	cmp	r8, #0
+	bne	.L73
+	ldr	r1, [r2, #4]
+	sub	r9, r1, r5
+	sub	r1, r1, r7
+	cmp	r1, #159
+	movle	r8, #0
+	movgt	r8, #1
+	ldr	r10, [r2, #20]
+	add	r1, r1, r10
+	cmp	r1, #0
+	orrle	r8, r8, #1
+	sub	r3, r3, r4
+	lsl	r3, r3, #23
+	lsr	r3, r3, #23
+	cmp	r8, #0
+	and	r9, r9, #255
+	orr	r3, r3, #16384
+	bne	.L73
+	strh	r3, [ip, #186]	@ movhi
+	ldrb	r3, [r2, #28]	@ zero_extendqisi2
 	add	r3, r3, #7
-	sub	r6, r6, r5
-	and	r2, r2, lr
 	lsl	r3, r3, #1
-	and	r6, r6, #255
-	orr	r2, r2, #16384
 	orr	r3, r3, #20480
-	strh	r6, [r1, #184]	@ movhi
-	strh	r2, [r1, #186]	@ movhi
-	strh	r3, [r1, #188]	@ movhi
-	add	r1, r1, #8
-	cmp	r0, r1
-	add	ip, ip, #48
-	bne	.L80
-	pop	{r4, r5, r6, lr}
+	strh	r9, [ip, #184]	@ movhi
+	strh	r3, [ip, #188]	@ movhi
+.L75:
+	add	ip, ip, #8
+	cmp	ip, r0
+	add	r2, r2, #48
+	bne	.L76
+	pop	{r4, r5, r6, r7, r8, r9, r10, lr}
 	bx	lr
-.L87:
+.L73:
+	strh	r6, [ip, #184]	@ movhi
+	b	.L75
+.L84:
 	.align	2
-.L86:
-	.word	vOff
+.L83:
 	.word	hOff
+	.word	vOff
 	.word	shadowOAM
 	.word	.LANCHOR0
-	.word	511
 	.size	drawEnemies, .-drawEnemies
 	.global	enemies
 	.bss

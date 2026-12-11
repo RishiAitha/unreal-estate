@@ -1035,7 +1035,7 @@ void driveStates(void);
 void setupInterrupts(void);
 void interruptHandler(void);
 void playMusic(void);
-void playSFX(void);
+void playSFX(int type);
 
 extern State game_states[6];
 extern State current_state;
@@ -1069,8 +1069,12 @@ extern int cheatActive;
 extern int musicStartTime;
 extern int songTimerInterval;
 extern int currentMusicLength;
-extern const signed char *currentSongData;
+extern const signed char* currentSongData;
 extern int vBlankCount;
+extern int sfxStartTime;
+extern int sfxTimerInterval;
+extern int currentSfxLength;
+extern const signed char* currentSfxData;
 
 
 extern int scoreBoost;
@@ -1176,6 +1180,7 @@ void updateEnemies(int count) {
         }
 
         if (!shield && immunityActive == 0 && collided) {
+            playSFX(1);
             immunityActive = 1;
             immunityColor = 1;
             multiplier -= 25;
@@ -1192,6 +1197,14 @@ void updateEnemies(int count) {
 
 void drawEnemies(int count) {
     for (int i = 0; i < count; i++) {
+        int screenX = enemies[i].x - hOff;
+        int screenY = enemies[i].y - vOff;
+
+        if (screenX + enemies[i].width <= 0 || screenX >= 240 || screenY + enemies[i].height <= 0 || screenY >= 160) {
+            shadowOAM[23 + i].attr0 = (2<<8);
+            continue;
+        }
+
         shadowOAM[23 + i].attr0 = (0<<13) | (0<<14) | ((enemies[i].y - vOff) & 0xFF);
         shadowOAM[23 + i].attr1 = (1<<14) | ((enemies[i].x - hOff) & 0x1FF);
         shadowOAM[23 + i].attr2 = ((((0) * (32) + (16 + (2 * (enemies[i].direction - 1))))) & 0x3FF) | (((5) & 0xF) <<12);

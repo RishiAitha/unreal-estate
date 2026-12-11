@@ -39,7 +39,7 @@ void driveStates(void);
 void setupInterrupts(void);
 void interruptHandler(void);
 void playMusic(void);
-void playSFX(void);
+void playSFX(int type);
 
 extern State game_states[6];
 extern State current_state;
@@ -73,8 +73,12 @@ extern int cheatActive;
 extern int musicStartTime;
 extern int songTimerInterval;
 extern int currentMusicLength;
-extern const signed char *currentSongData;
+extern const signed char* currentSongData;
 extern int vBlankCount;
+extern int sfxStartTime;
+extern int sfxTimerInterval;
+extern int currentSfxLength;
+extern const signed char* currentSfxData;
 
 
 extern int scoreBoost;
@@ -742,9 +746,42 @@ int musicStartTime = 0;
 int songTimerInterval = 0;
 int vBlankCount = 0;
 int currentMusicLength = 0;
-const signed char *currentSongData;
+const signed char* currentSongData;
+
+int sfxStartTime = 0;
+int sfxTimerInterval = 0;
+int currentSfxLength = 0;
+const signed char* currentSfxData;
+
+void playSFX(int type) {
+    int oldIme = *(unsigned short*)0x4000208;
+    *(unsigned short*)0x4000208 = 0;
+    *(volatile unsigned short*)0x4000106 = 0;
+    ((DMAChannel*)0x040000B0)[2].ctrl = 0;
+    (*(volatile u16*)0x04000082) |= 0x8000;
+
+    if (type == 0) {
+        currentSfxLength = (59.727) * correctEffect_length / correctEffect_sampleRate;
+        sfxTimerInterval = ((1 << 16) - ((16777216) / (correctEffect_sampleRate)));
+        currentSfxData = correctEffect_data;
+    } else {
+        currentSfxLength = (59.727) * wrongEffect_length / wrongEffect_sampleRate;
+        sfxTimerInterval = ((1 << 16) - ((16777216) / (wrongEffect_sampleRate)));
+        currentSfxData = wrongEffect_data;
+    }
+
+    *(volatile unsigned short*)0x4000104 = sfxTimerInterval;
+    *(volatile unsigned short*)0x4000106 = (1<<7);
+
+    DMANow(2, currentSfxData, (volatile unsigned int*)0x040000A4, (3 << 28) | (2 << 21) | (1 << 26) | (1 << 25));
+
+    sfxStartTime = vBlankCount;
+    *(unsigned short*)0x4000208 = oldIme;
+}
 
 void playMusic(void) {
+    int oldIme = *(unsigned short*)0x4000208;
+    *(unsigned short*)0x4000208 = 0;
     *(volatile unsigned short*)0x4000102 = 0;
 
     if (current_state.state != GAME) {
@@ -771,14 +808,21 @@ void playMusic(void) {
     DMANow(1, currentSongData, (volatile unsigned int*)0x040000A0, (3 << 28) | (2 << 21) | (1 << 26) | (1 << 25));
 
     musicStartTime = vBlankCount;
+    *(unsigned short*)0x4000208 = oldIme;
 }
 
 void interruptHandler(void) {
     *(unsigned short*)0x4000208 = 0;
     if (*(volatile unsigned short*)0x4000202 & 1 << 0) {
         vBlankCount++;
-        if ((vBlankCount - musicStartTime) > currentMusicLength) {
+        if ((vBlankCount - musicStartTime) >= currentMusicLength) {
             playMusic();
+        }
+        if (currentSfxLength > 0 && (vBlankCount - sfxStartTime) >= currentSfxLength) {
+            *(volatile unsigned short*)0x4000106 = 0;
+            ((DMAChannel*)0x040000B0)[2].ctrl = 0;
+            (*(volatile u16*)0x04000082) |= 0x8000;
+            currentSfxLength = 0;
         }
     }
 
@@ -807,7 +851,7 @@ void initStart(void) {
 
     (*(volatile u16*)0x04000080) = 0;
     (*(volatile u16*)0x04000084) = 0x0080;
-    (*(volatile u16*)0x04000082) = 0x0002 | 0x0004 | 0x0300 | 0x0000 | 0x0800;
+    (*(volatile u16*)0x04000082) = 0x0002 | 0x0004 | 0x0000 | 0x0300 | 0x3000 | 0x0000 | 0x4000 | 0x0800 | 0x8000;
 
     setupInterrupts();
 
@@ -1003,6 +1047,7 @@ void doGame(void) {
             int chosenHouse = (player.x / 48) + (((player.y + 8) / 48) * 5) - 5;
 
             if (chosenHouse == correctHouse) {
+                playSFX(0);
                 multiplier += 50;
                 if (jeapordy) {
                     multiplier += 10;
@@ -1013,6 +1058,7 @@ void doGame(void) {
                 chooseCorrectHouse();
                 immunityColor = 0;
             } else {
+                playSFX(1);
                 multiplier -= 25;
                 if (jeapordy) {
                     multiplier -= 10;

@@ -96,6 +96,7 @@ void updateEnemies(int count) {
         }
 
         if (!shield && immunityActive == 0 && collided) {
+            playSFX(1);
             immunityActive = 1;
             immunityColor = 1;
             multiplier -= 25;
@@ -112,6 +113,14 @@ void updateEnemies(int count) {
 
 void drawEnemies(int count) {
     for (int i = 0; i < count; i++) {
+        int screenX = enemies[i].x - hOff;
+        int screenY = enemies[i].y - vOff;
+
+        if (screenX + enemies[i].width <= 0 || screenX >= SCREENWIDTH || screenY + enemies[i].height <= 0 || screenY >= SCREENHEIGHT) {
+            shadowOAM[ENEMIES_OAMINDEX + i].attr0 = ATTR0_HIDE;
+            continue;
+        }
+
         shadowOAM[ENEMIES_OAMINDEX + i].attr0 = ATTR0_4BPP | ATTR0_SQUARE | ATTR0_Y(enemies[i].y - vOff);
         shadowOAM[ENEMIES_OAMINDEX + i].attr1 = ATTR1_SMALL | ATTR1_X(enemies[i].x - hOff);
         shadowOAM[ENEMIES_OAMINDEX + i].attr2 = ATTR2_TILEID(16 + (2 * (enemies[i].direction - 1)), 0) | ATTR2_PALROW(5);

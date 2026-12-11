@@ -101,9 +101,42 @@ int musicStartTime = 0;
 int songTimerInterval = 0;
 int vBlankCount = 0;
 int currentMusicLength = 0;
-const signed char *currentSongData;
+const signed char* currentSongData;
+
+int sfxStartTime = 0;
+int sfxTimerInterval = 0;
+int currentSfxLength = 0;
+const signed char* currentSfxData;
+
+void playSFX(int type) {
+    int oldIme = REG_IME;
+    REG_IME = 0;
+    REG_TM1CNT = 0;
+    DMA[2].ctrl = 0;
+    REG_SOUNDCNT_H |= DSB_FIFO_RESET;
+
+    if (type == 0) {
+        currentSfxLength = VBLANK_FREQ * correctEffect_length / correctEffect_sampleRate;
+        sfxTimerInterval = TIMER_INTERVAL(correctEffect_sampleRate);
+        currentSfxData = correctEffect_data;
+    } else {
+        currentSfxLength = VBLANK_FREQ * wrongEffect_length / wrongEffect_sampleRate;
+        sfxTimerInterval = TIMER_INTERVAL(wrongEffect_sampleRate);
+        currentSfxData = wrongEffect_data;
+    }
+
+    REG_TM1D = sfxTimerInterval;
+    REG_TM1CNT = TIMER_ON;
+
+    DMANow(2, currentSfxData, REG_FIFO_B, DMA_AT_REFRESH | DMA_DESTINATION_FIXED | DMA_32 | DMA_REPEAT);
+
+    sfxStartTime = vBlankCount;
+    REG_IME = oldIme;
+}
 
 void playMusic(void) {
+    int oldIme = REG_IME;
+    REG_IME = 0;
     REG_TM0CNT = 0;
 
     if (current_state.state != GAME) {
@@ -130,14 +163,21 @@ void playMusic(void) {
     DMANow(1, currentSongData, REG_FIFO_A, DMA_AT_REFRESH | DMA_DESTINATION_FIXED | DMA_32 | DMA_REPEAT);
 
     musicStartTime = vBlankCount;
+    REG_IME = oldIme;
 }
 
 void interruptHandler(void) {
     REG_IME = 0;
     if (REG_IF & INT_VBLANK) {
         vBlankCount++;
-        if ((vBlankCount - musicStartTime) > currentMusicLength) {
+        if ((vBlankCount - musicStartTime) >= currentMusicLength) {
             playMusic();
+        }
+        if (currentSfxLength > 0 && (vBlankCount - sfxStartTime) >= currentSfxLength) {
+            REG_TM1CNT = 0;
+            DMA[2].ctrl = 0;
+            REG_SOUNDCNT_H |= DSB_FIFO_RESET;
+            currentSfxLength = 0;
         }
     }
     
@@ -166,7 +206,7 @@ void initStart(void) {
 
     REG_SOUNDCNT_L = 0;
     REG_SOUNDCNT_X = SND_ENABLED;
-    REG_SOUNDCNT_H = SND_OUTPUT_RATIO_100 | DSA_OUTPUT_RATIO_100 | DSA_OUTPUT_TO_BOTH | DSA_TIMER0 | DSA_FIFO_RESET;
+    REG_SOUNDCNT_H = SND_OUTPUT_RATIO_100 | DSA_OUTPUT_RATIO_100 | DSB_OUTPUT_RATIO_50 | DSA_OUTPUT_TO_BOTH | DSB_OUTPUT_TO_BOTH | DSA_TIMER0 | DSB_TIMER1 | DSA_FIFO_RESET | DSB_FIFO_RESET;
 
     setupInterrupts();
 
@@ -362,6 +402,7 @@ void doGame(void) {
             int chosenHouse = (player.x / 48) + (((player.y + 8) / 48) * 5) - 5;
             
             if (chosenHouse == correctHouse) {
+                playSFX(0);
                 multiplier += 50;
                 if (jeapordy) {
                     multiplier += 10;
@@ -372,6 +413,7 @@ void doGame(void) {
                 chooseCorrectHouse();
                 immunityColor = 0;
             } else {
+                playSFX(1);
                 multiplier -= 25;
                 if (jeapordy) {
                     multiplier -= 10;

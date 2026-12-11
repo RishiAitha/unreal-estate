@@ -50,7 +50,7 @@
     - This also indicates i-frames
 - There are states START, INSTRUCTIONS, GAME, PAUSE, MENU, and WIN
 - The WIN state is reachable by finishing all three levels, then you can return to start and play again
-- SOUNDS IN PROGRESS
+- There are four looping music tracks (from the internet) for the menu/levels and two single-play sound effects for success and failure
 - There is a cheat (toggled with LSHOULDER) which adds an indicator on screen to show which is the correct house
 - The instructions menu and dialogue system allows the player to know how to play without help
 - There are very few bugs
@@ -74,7 +74,7 @@
         - Houses - 27 to 128
 
 #### Bugs
-- There is weird behavior with the enemies where they move offscreen or instantly teleport, and I can't figure out why
+- There aren't any as far as I'm aware!
 
 ### Final Submission
 

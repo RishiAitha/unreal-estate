@@ -354,7 +354,7 @@ void driveStates(void);
 void setupInterrupts(void);
 void interruptHandler(void);
 void playMusic(void);
-void playSFX(void);
+void playSFX(int type);
 
 extern State game_states[6];
 extern State current_state;
@@ -388,8 +388,12 @@ extern int cheatActive;
 extern int musicStartTime;
 extern int songTimerInterval;
 extern int currentMusicLength;
-extern const signed char *currentSongData;
+extern const signed char* currentSongData;
 extern int vBlankCount;
+extern int sfxStartTime;
+extern int sfxTimerInterval;
+extern int currentSfxLength;
+extern const signed char* currentSfxData;
 
 
 extern int scoreBoost;
